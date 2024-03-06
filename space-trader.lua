@@ -4,7 +4,8 @@ myPlayer = {
 	commodities = {
 		ore = 0,
 		medical = 0
-	}
+	},
+	planet = "Sol"
 }
 
 myPlanetList = {{
@@ -75,6 +76,10 @@ myWarpCursor = {
 	index = 2,
 	id = "Proxima"
 }
+
+function warp(cursor, planet1, planet2, player)
+	player.planet = planet2
+end
 
 function renderPlanetBuyScreen(cursor, planet)
 	for i, commodity in pairs(commodityList) do
