@@ -64,17 +64,25 @@ commodityList = {
 	}
 }
 
+for i, commodity in pairs(commodityList) do
+	commodityList[commodity.id] = commodity
+end
+
 resaleFactor = 0.5
 
 myBuyCursor = {
-	index = 1,
 	id = "ore",
-	action = "Buy All"
+	action = "Buy All",
+	cursorLevel = "id"
 }
 
 myWarpCursor = {
-	index = 2,
-	id = "Proxima"
+	id = "Proxima",
+	cursorLevel = "id"
+}
+
+globalState = {
+	cursor = myBuyCursor
 }
 
 function warp(cursor, planet1, planet2, player)
@@ -82,14 +90,12 @@ function warp(cursor, planet1, planet2, player)
 end
 
 function renderPlanetBuyScreen(cursor, planet)
-	for i, commodity in pairs(commodityList) do
-		local commodityId = commodity.id
-		print(commodity.name)
-		print("===")
-		print("Stock: " .. planet.commodities[commodityId])
-		print("Cost: " .. planet.commodityRates[commodityId] * commodity.baseCost)
-		print()
-	end
+	local commodityId = cursor.id
+	local commodity = commodityList[cursor.id]
+	print("Commodity: " .. commodity.name)
+	print("Stock: " .. planet.commodities[commodityId])
+	print("Cost: " .. planet.commodityRates[commodityId] * commodity.baseCost)
+	print()
 end
 
 function transactCommodity(cursor, planet, player)
