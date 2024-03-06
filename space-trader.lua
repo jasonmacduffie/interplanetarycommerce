@@ -24,12 +24,12 @@ myPlanetList = {{
 	name = "Proxima",
 	credits = 1e100,
 	commodityRates = {
-		ore = 1.1,
-		medical = 2.5
+		ore = 1.9,
+		medical = 9.5
 	},
 	commodities = {
-		ore = 10,
-		medical = 10
+		ore = 20,
+		medical = 50
 	},
 	shipyard = { "llama", "vulture", "hydra" },
 	outfitter = { "gun1", "gun2" }
@@ -65,7 +65,7 @@ commodityList = {
 
 resaleFactor = 0.5
 
-myPlanetScreen = {
+myBuyScreen = {
 	cursor = {
 		index = 1,
 		id = "ore",
@@ -119,6 +119,6 @@ function transactCommodity(planetScreen, player)
 	seller.credits = seller.credits + unitCost * amount
 end
 
-renderPlanetBuyScreen(myPlanetScreen)
-transactCommodity(myPlanetScreen, myPlayer)
-renderPlanetBuyScreen(myPlanetScreen)
+renderPlanetBuyScreen(myBuyScreen)
+transactCommodity(myBuyScreen, myPlayer)
+renderPlanetBuyScreen(myBuyScreen)
