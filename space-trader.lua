@@ -75,48 +75,48 @@ myPlanetScreen = {
 }
 
 function renderPlanetBuyScreen(planetScreen)
-	local planet = planetScreen["planet"]
-	local cursor = planetScreen["cursor"]
+	local planet = planetScreen.planet
+	local cursor = planetScreen.cursor
 	for i, commodity in pairs(commodityList) do
-		local commodityId = commodity["id"]
-		print(commodity["name"])
+		local commodityId = commodity.id
+		print(commodity.name)
 		print("===")
-		print("Stock: " .. planet["commodities"][commodityId])
-		print("Cost: " .. planet["commodityRates"][commodityId] * commodity["baseCost"])
+		print("Stock: " .. planet.commodities[commodityId])
+		print("Cost: " .. planet.commodityRates[commodityId] * commodity.baseCost)
 		print()
 	end
 end
 
 function transactCommodity(planetScreen, player)
-	local planet = planetScreen["planet"]
-	local cursor = planetScreen["cursor"]
-	local id = cursor["id"]
+	local planet = planetScreen.planet
+	local cursor = planetScreen.cursor
+	local id = cursor.id
 	local amount, buyer, seller, unitCost
-	if (cursor["action"] == "Buy 1") then
+	if (cursor.action == "Buy 1") then
 		amount = 1
 		buyer = player
 		seller = planet
-		unitCost = planet["commodityRates"][id]
-	elseif (cursor["action"] == "Buy All") then
-		amount = planet["commodities"][id]
+		unitCost = planet.commodityRates[id]
+	elseif (cursor.action == "Buy All") then
+		amount = planet.commodities[id]
 		buyer = player
 		seller = planet
-		unitCost = planet["commodityRates"][id]
-	elseif (cursor["action"] == "Sell 1") then
+		unitCost = planet.commodityRates[id]
+	elseif (cursor.action == "Sell 1") then
 		amount = 1
 		buyer = planet
 		seller = player
-		unitCost = planet["commodityRates"][id] * resaleFactor
+		unitCost = planet.commodityRates[id] * resaleFactor
 	else
-		amount = player["commodities"][id]
+		amount = player.commodities[id]
 		buyer = planet
 		seller = player
-		unitCost = planet["commodityRates"][id] * resaleFactor
+		unitCost = planet.commodityRates[id] * resaleFactor
 	end
-	buyer["commodities"][id] = buyer["commodities"][id] + amount
-	seller["commodities"][id] = seller["commodities"][id] - amount
-	buyer["credits"] = buyer["credits"] - unitCost * amount
-	seller["credits"] = seller["credits"] + unitCost * amount
+	buyer.commodities[id] = buyer.commodities[id] + amount
+	seller.commodities[id] = seller.commodities[id] - amount
+	buyer.credits = buyer.credits - unitCost * amount
+	seller.credits = seller.credits + unitCost * amount
 end
 
 renderPlanetBuyScreen(myPlanetScreen)
