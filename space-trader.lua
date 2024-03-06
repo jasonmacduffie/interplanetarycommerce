@@ -36,7 +36,7 @@ commodityList = {
 
 resaleFactor = 0.5
 
-myBuyScreen = {
+myPlanetScreen = {
 	cursor = {
 		index = 1,
 		id = "ore",
@@ -45,9 +45,9 @@ myBuyScreen = {
 	planet = myPlanet
 }
 
-function renderPlanetBuyScreen(buyScreen)
-	local planet = buyScreen["planet"]
-	local cursor = buyScreen["cursor"]
+function renderPlanetBuyScreen(planetScreen)
+	local planet = planetScreen["planet"]
+	local cursor = planetScreen["cursor"]
 	for i, commodity in pairs(commodityList) do
 		local commodityId = commodity["id"]
 		print(commodity["name"])
@@ -58,26 +58,25 @@ function renderPlanetBuyScreen(buyScreen)
 	end
 end
 
-function buyCommodity(buyScreen, player)
-	local planet = buyScreen["planet"]
-	local cursor = buyScreen["cursor"]
-	local commodityId = cursor["id"]
+function transactCommodity(planetScreen, player)
+	local planet = planetScreen["planet"]
+	local cursor = planetScreen["cursor"]
+	local id = cursor["id"]
 	local amount
 	if (cursor["action"] == "Buy 1") then
 		amount = 1
 	else
-		amount = planet["commodities"][commodityId]
+		amount = planet["commodities"][id]
 	end
-	genericBuyCommodity(commodityId, amount, planet["commodityRates"][commodityId], player, planet)
-end
-
-function genericBuyCommodity(id, amount, unitCost, buyer, seller)
+	local unitCost = planet["commodityRates"][id]
+	local buyer = player
+	local seller = planet
 	buyer["commodities"][id] = buyer["commodities"][id] + amount
 	seller["commodities"][id] = seller["commodities"][id] - amount
 	buyer["credits"] = buyer["credits"] - unitCost * amount
 	seller["credits"] = seller["credits"] + unitCost * amount
 end
 
-renderPlanetBuyScreen(myBuyScreen)
-buyCommodity(myBuyScreen, myPlayer)
-renderPlanetBuyScreen(myBuyScreen)
+renderPlanetBuyScreen(myPlanetScreen)
+transactCommodity(myPlanetScreen, myPlayer)
+renderPlanetBuyScreen(myPlanetScreen)
