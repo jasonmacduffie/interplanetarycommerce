@@ -62,15 +62,28 @@ function transactCommodity(planetScreen, player)
 	local planet = planetScreen["planet"]
 	local cursor = planetScreen["cursor"]
 	local id = cursor["id"]
-	local amount
+	local amount, buyer, seller, unitCost
 	if (cursor["action"] == "Buy 1") then
 		amount = 1
-	else
+		buyer = player
+		seller = planet
+		unitCost = planet["commodityRates"][id]
+	elseif (cursor["action"] == "Buy All") then
 		amount = planet["commodities"][id]
+		buyer = player
+		seller = planet
+		unitCost = planet["commodityRates"][id]
+	elseif (cursor["action"] == "Sell 1") then
+		amount = 1
+		buyer = planet
+		seller = player
+		unitCost = planet["commodityRates"][id] * resaleFactor
+	else
+		amount = player["commodities"][id]
+		buyer = planet
+		seller = player
+		unitCost = planet["commodityRates"][id] * resaleFactor
 	end
-	local unitCost = planet["commodityRates"][id]
-	local buyer = player
-	local seller = planet
 	buyer["commodities"][id] = buyer["commodities"][id] + amount
 	seller["commodities"][id] = seller["commodities"][id] - amount
 	buyer["credits"] = buyer["credits"] - unitCost * amount
