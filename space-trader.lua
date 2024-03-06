@@ -7,7 +7,8 @@ myPlayer = {
 	}
 }
 
-myPlanet = {
+myPlanetList = {{
+	name = "Sol",
 	credits = 1e100,
 	commodityRates = {
 		ore = 1.1,
@@ -19,7 +20,35 @@ myPlanet = {
 	},
 	shipyard = { "llama", "vulture", "hydra" },
 	outfitter = { "gun1", "gun2" }
-}
+}, {
+	name = "Proxima",
+	credits = 1e100,
+	commodityRates = {
+		ore = 1.1,
+		medical = 2.5
+	},
+	commodities = {
+		ore = 10,
+		medical = 10
+	},
+	shipyard = { "llama", "vulture", "hydra" },
+	outfitter = { "gun1", "gun2" }
+}, {
+	name = "Alfasen",
+	credits = 1e100,
+	commodityRates = {
+		ore = 1.1,
+		medical = 2.5
+	},
+	commodities = {
+		ore = 10,
+		medical = 10
+	},
+	shipyard = { "llama", "vulture", "hydra" },
+	outfitter = { "gun1", "gun2" }
+}}
+
+myPlanet = myPlanetList[1]
 
 commodityList = {
 	{
