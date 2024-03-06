@@ -65,18 +65,18 @@ commodityList = {
 
 resaleFactor = 0.5
 
-myBuyScreen = {
-	cursor = {
-		index = 1,
-		id = "ore",
-		action = "Buy All"
-	},
-	planet = myPlanet
+myBuyCursor = {
+	index = 1,
+	id = "ore",
+	action = "Buy All"
 }
 
-function renderPlanetBuyScreen(planetScreen)
-	local planet = planetScreen.planet
-	local cursor = planetScreen.cursor
+myWarpCursor = {
+	index = 2,
+	id = "Proxima"
+}
+
+function renderPlanetBuyScreen(cursor, planet)
 	for i, commodity in pairs(commodityList) do
 		local commodityId = commodity.id
 		print(commodity.name)
@@ -87,9 +87,7 @@ function renderPlanetBuyScreen(planetScreen)
 	end
 end
 
-function transactCommodity(planetScreen, player)
-	local planet = planetScreen.planet
-	local cursor = planetScreen.cursor
+function transactCommodity(cursor, planet, player)
 	local id = cursor.id
 	local amount, buyer, seller, unitCost
 	if (cursor.action == "Buy 1") then
@@ -119,6 +117,6 @@ function transactCommodity(planetScreen, player)
 	seller.credits = seller.credits + unitCost * amount
 end
 
-renderPlanetBuyScreen(myBuyScreen)
-transactCommodity(myBuyScreen, myPlayer)
-renderPlanetBuyScreen(myBuyScreen)
+renderPlanetBuyScreen(myBuyCursor, myPlanet)
+transactCommodity(myBuyCursor, myPlanet, myPlayer)
+renderPlanetBuyScreen(myBuyCursor, myPlanet)
