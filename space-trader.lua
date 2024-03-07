@@ -131,22 +131,22 @@ function transactCommodity(cursor, planet, player)
 		amount = 1
 		buyer = player
 		seller = planet
-		unitCost = planet.commodityRates[id]
+		unitCost = planet.commodityRates[id] * commodityList[id].baseCost
 	elseif (action == "Buy All") then
 		amount = planet.commodities[id]
 		buyer = player
 		seller = planet
-		unitCost = planet.commodityRates[id]
+		unitCost = planet.commodityRates[id] * commodityList[id].baseCost
 	elseif (action == "Sell 1") then
 		amount = 1
 		buyer = planet
 		seller = player
-		unitCost = planet.commodityRates[id] * resaleFactor
+		unitCost = planet.commodityRates[id] * commodityList[id].baseCost * resaleFactor
 	else
 		amount = player.commodities[id]
 		buyer = planet
 		seller = player
-		unitCost = planet.commodityRates[id] * resaleFactor
+		unitCost = planet.commodityRates[id] * commodityList[id].baseCost * resaleFactor
 	end
 	buyer.commodities[id] = buyer.commodities[id] + amount
 	seller.commodities[id] = seller.commodities[id] - amount
@@ -190,7 +190,9 @@ repeat
 			cursor.selections[cursor.level] = 1
 		end
 	elseif (inputCommand == "a") then
-		exitGame = false
+		if (cursor.id == "buy") then
+			transactCommodity(cursor, globalState.planet, globalState.player)
+		end
 	elseif (inputCommand == "b") then
 		exitGame = false
 	elseif (inputCommand == "x") then
