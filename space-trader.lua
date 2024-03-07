@@ -97,6 +97,20 @@ function warp(cursor, planet1, planet2, player)
 	player.planet = planet2
 end
 
+function printCursor(cursor)
+	local maxOptions = #cursor.options
+	for i=maxOptions, 1, -1 do
+		local optionList = cursor.options[i]
+		if (i == cursor.level) then
+			io.write("O  < ")
+		else
+			io.write("   < ")
+		end
+		io.write(optionList[cursor.selections[i]])
+		print(" >")
+	end
+end
+
 function renderPlanetBuyScreen(cursor, planet)
 	local commodityId = getSelection(cursor, 3)
 	local commodity = commodityList[commodityId]
@@ -144,6 +158,7 @@ end
 local exitGame = false
 repeat
 	local cursor = globalState.cursor
+	printCursor(globalState.cursor)
 	io.write("> ")
 	local inputCommand = io.read()
 	if (inputCommand == "exit") then
