@@ -71,27 +71,35 @@ end
 resaleFactor = 0.5
 
 myBuyCursor = {
-	id = "ore",
-	action = "Buy All",
-	cursorLevel = "id"
-}
-
-myWarpCursor = {
-	id = "Proxima",
-	cursorLevel = "id"
+	level = 1,
+	options = {
+		{ "Commodities" },
+		{ "Buy All", "Buy 1", "Sell All", "Sell 1" },
+		{ "ore", "medical" }
+	},
+	selections = {
+		1,
+		1,
+		1
+	}
 }
 
 globalState = {
 	cursor = myBuyCursor
 }
 
+function getSelection(cursor, level)
+	local options = cursor.options[level]
+	return options[cursor.selections[level]]
+end
+
 function warp(cursor, planet1, planet2, player)
 	player.planet = planet2
 end
 
 function renderPlanetBuyScreen(cursor, planet)
-	local commodityId = cursor.id
-	local commodity = commodityList[cursor.id]
+	local commodityId = getSelection(cursor, 3)
+	local commodity = commodityList[commodityId]
 	print("Commodity: " .. commodity.name)
 	print("Stock: " .. planet.commodities[commodityId])
 	print("Cost: " .. planet.commodityRates[commodityId] * commodity.baseCost)
@@ -99,19 +107,20 @@ function renderPlanetBuyScreen(cursor, planet)
 end
 
 function transactCommodity(cursor, planet, player)
-	local id = cursor.id
+	local id = getSelection(cursor, 3)
+	local action = getSelection(cursor, 2)
 	local amount, buyer, seller, unitCost
-	if (cursor.action == "Buy 1") then
+	if (action == "Buy 1") then
 		amount = 1
 		buyer = player
 		seller = planet
 		unitCost = planet.commodityRates[id]
-	elseif (cursor.action == "Buy All") then
+	elseif (action == "Buy All") then
 		amount = planet.commodities[id]
 		buyer = player
 		seller = planet
 		unitCost = planet.commodityRates[id]
-	elseif (cursor.action == "Sell 1") then
+	elseif (action == "Sell 1") then
 		amount = 1
 		buyer = planet
 		seller = player
@@ -128,10 +137,11 @@ function transactCommodity(cursor, planet, player)
 	seller.credits = seller.credits + unitCost * amount
 end
 
--- renderPlanetBuyScreen(myBuyCursor, myPlanet)
--- transactCommodity(myBuyCursor, myPlanet, myPlayer)
--- renderPlanetBuyScreen(myBuyCursor, myPlanet)
+renderPlanetBuyScreen(myBuyCursor, myPlanet)
+transactCommodity(myBuyCursor, myPlanet, myPlayer)
+renderPlanetBuyScreen(myBuyCursor, myPlanet)
 
+--[[
 local exitGame = false
 repeat
 	local cursor = globalState.cursor
@@ -162,3 +172,4 @@ repeat
 		exitGame = false
 	end
 until (exitGame)
+]]
