@@ -157,16 +157,16 @@ repeat
 			cursor.level = cursor.level - 1
 		end
 	elseif (inputCommand == "left") then
-		if (cursorXIndex > 1) then
-			cursorXIndex = cursorXIndex - 1
+		if (cursor.selections[cursor.level] > 1) then
+			cursor.selections[cursor.level] = cursor.selections[cursor.level] - 1
 		else
-			cursorXIndex = cursorXIndeXMAXIUM
+			cursor.selections[cursor.level] = #cursor.options[cursor.level]
 		end
 	elseif (inputCommand == "right") then
-		if (cursorXIndex < cursorXIndeXMaximum) then
-			cursorXIndex = cursorXIndex + 1
+		if (cursor.selections[cursor.level] < #cursor.options[cursor.level]) then
+			cursor.selections[cursor.level] = cursor.selections[cursor.level] + 1
 		else
-			cursorXIndex = 1
+			cursor.selections[cursor.level] = 1
 		end
 	elseif (inputCommand == "a") then
 		exitGame = false
