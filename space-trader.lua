@@ -71,9 +71,10 @@ end
 resaleFactor = 0.5
 
 myBuyCursor = {
+	id = "buy",
 	level = 1,
 	options = {
-		{ "Commodities" },
+		{ "Buy/Sell Commodities" },
 		{ "Buy All", "Buy 1", "Sell All", "Sell 1" },
 		{ "ore", "medical" }
 	},
@@ -85,7 +86,9 @@ myBuyCursor = {
 }
 
 globalState = {
-	cursor = myBuyCursor
+	cursor = myBuyCursor,
+	planet = myPlanet,
+	player = myPlayer
 }
 
 function getSelection(cursor, level)
@@ -111,13 +114,13 @@ function printCursor(cursor)
 	end
 end
 
-function renderPlanetBuyScreen(cursor, planet)
+function renderPlanetBuyScreen(cursor, planet, player)
 	local commodityId = getSelection(cursor, 3)
 	local commodity = commodityList[commodityId]
-	print("Commodity: " .. commodity.name)
 	print("Stock: " .. planet.commodities[commodityId])
-	print("Cost: " .. planet.commodityRates[commodityId] * commodity.baseCost)
-	print()
+	print("Unit Cost: " .. planet.commodityRates[commodityId] * commodity.baseCost)
+	print("In Inventory: " .. player.commodities[commodityId])
+	print("Credits: " .. player.credits)
 end
 
 function transactCommodity(cursor, planet, player)
@@ -158,6 +161,9 @@ end
 local exitGame = false
 repeat
 	local cursor = globalState.cursor
+	if (cursor.id == "buy") then
+		renderPlanetBuyScreen(cursor, globalState.planet, globalState.player)
+	end
 	printCursor(globalState.cursor)
 	io.write("> ")
 	local inputCommand = io.read()
