@@ -137,31 +137,37 @@ function transactCommodity(cursor, planet, player)
 	seller.credits = seller.credits + unitCost * amount
 end
 
-renderPlanetBuyScreen(myBuyCursor, myPlanet)
-transactCommodity(myBuyCursor, myPlanet, myPlayer)
-renderPlanetBuyScreen(myBuyCursor, myPlanet)
+--renderPlanetBuyScreen(myBuyCursor, myPlanet)
+--transactCommodity(myBuyCursor, myPlanet, myPlayer)
+--renderPlanetBuyScreen(myBuyCursor, myPlanet)
 
---[[
 local exitGame = false
 repeat
 	local cursor = globalState.cursor
---	local cursorLevelIndex = cursorLevelList[cursor.level]
 	io.write("> ")
 	local inputCommand = io.read()
 	if (inputCommand == "exit") then
 		exitGame = true
 	elseif (inputCommand == "up") then
-		if (cursorLevelIndex < cursor.maxLevel) then
-			cursor.level = cursorLevelList[cursorLevelIndex + 1]
+		if (cursor.level < #cursor.options) then
+			cursor.level = cursor.level + 1
 		end
 	elseif (inputCommand == "down") then
-		if (cursorLevelIndex > cursor.minLevel) then
-			cursor.level = cursorLevelList[cursorLevelIndex - 1]
+		if (cursor.level > 1) then
+			cursor.level = cursor.level - 1
 		end
 	elseif (inputCommand == "left") then
-		exitGame = false
+		if (cursorXIndex > 1) then
+			cursorXIndex = cursorXIndex - 1
+		else
+			cursorXIndex = cursorXIndeXMAXIUM
+		end
 	elseif (inputCommand == "right") then
-		exitGame = false
+		if (cursorXIndex < cursorXIndeXMaximum) then
+			cursorXIndex = cursorXIndex + 1
+		else
+			cursorXIndex = 1
+		end
 	elseif (inputCommand == "a") then
 		exitGame = false
 	elseif (inputCommand == "b") then
@@ -172,4 +178,3 @@ repeat
 		exitGame = false
 	end
 until (exitGame)
-]]
