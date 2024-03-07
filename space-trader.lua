@@ -126,13 +126,22 @@ function changeCursor(globalState, pageId)
 				getNeighbors(globalState, globalState.planet)
 			},
 			selections = {
+				2,
 				1,
-				1,
-				2
+				1
 			}
 		}
 	else
-		globalState.cursor = makeNewNewsCursor()
+		globalState.cursor = {
+			id = "news",
+			level = 1,
+			options = {
+				{ "buy", "warp", "news" }
+			},
+			selections = {
+				3
+			}
+		}
 	end
 end
 
