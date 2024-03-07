@@ -15,6 +15,7 @@ myPlanetList = {{
 		ore = 1.1,
 		medical = 2.5
 	},
+	commodityList = { "ore", "medical" },
 	commodities = {
 		ore = 10,
 		medical = 10
@@ -28,6 +29,7 @@ myPlanetList = {{
 		ore = 1.9,
 		medical = 9.5
 	},
+	commodityList = { "ore", "medical" },
 	commodities = {
 		ore = 20,
 		medical = 50
@@ -41,6 +43,7 @@ myPlanetList = {{
 		ore = 1.1,
 		medical = 2.5
 	},
+	commodityList = { "ore", "medical" },
 	commodities = {
 		ore = 10,
 		medical = 10
@@ -70,22 +73,6 @@ end
 
 resaleFactor = 0.5
 
---function makeNewBuyCursor()
-myBuyCursor = {
-	id = "buy",
-	level = 1,
-	options = {
-		{ "buy", "warp", "news" },
-		{ "Buy All", "Buy 1", "Sell All", "Sell 1" },
-		{ "ore", "medical" }
-	},
-	selections = {
-		1,
-		1,
-		1
-	}
-}
-
 globalState = {
 	cursor = myBuyCursor,
 	planet = myPlanet,
@@ -106,9 +93,35 @@ end
 
 function changeCursor(globalState, pageId)
 	if (pageId == "buy") then
-		globalState.cursor = makeNewBuyCursor()
+		globalState.cursor = {
+			id = "buy",
+			level = 1,
+			options = {
+				{ "buy", "warp", "news" },
+				{ "Buy All", "Buy 1", "Sell All", "Sell 1" },
+				globalState.planet.commodityList
+			},
+			selections = {
+				1,
+				1,
+				1
+			}
+		}
 	elseif (pageId == "warp") then
-		globalState.cursor = makeNewWarpCursor()
+		globalState.cursor = {
+			id = "warp",
+			level = 1,
+			options = {
+				{ "buy", "warp", "news" },
+				{ "Warp Here" },
+				getNeighbors(globalState.planet)
+			},
+			selections = {
+				1,
+				1,
+				2
+			}
+		}
 	else
 		globalState.cursor = makeNewNewsCursor()
 	end
@@ -178,6 +191,7 @@ function transactCommodity(cursor, planet, player)
 end
 
 local exitGame = false
+changeCursor(globalState, "buy")
 repeat
 	local cursor = globalState.cursor
 	if (cursor.id == "buy") then
