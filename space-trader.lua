@@ -21,7 +21,8 @@ myPlanetList = {{
 		medical = 10
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	outfitter = { "gun1", "gun2" }
+	outfitter = { "gun1", "gun2" },
+	coordinates = { x = 100, y = 100 }
 }, {
 	name = "Proxima",
 	credits = 1e100,
@@ -35,7 +36,8 @@ myPlanetList = {{
 		medical = 50
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	outfitter = { "gun1", "gun2" }
+	outfitter = { "gun1", "gun2" },
+	coordinates = { x = 120, y = 110 }
 }, {
 	name = "Alfasen",
 	credits = 1e100,
@@ -49,8 +51,14 @@ myPlanetList = {{
 		medical = 10
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	outfitter = { "gun1", "gun2" }
+	outfitter = { "gun1", "gun2" },
+	coordinates = { x = 170, y = 130 }
 }}
+
+myPlanetConnections = {
+	{ "Sol", "Proxima" },
+	{ "Proxima", "Alfasen" }
+}
 
 myPlanet = myPlanetList[1]
 
@@ -76,19 +84,20 @@ resaleFactor = 0.5
 globalState = {
 	cursor = myBuyCursor,
 	planet = myPlanet,
-	player = myPlayer
+	player = myPlayer,
+	planets = myPlanetList,
+	planetConnections = myPlanetConnections
 }
 
-function makeNewBuyCursor()
-	return 0
-end
-
-function makeNewWarpCursor()
-	return 0
-end
-
-function makeNewNewsCursor()
-	return 0
+function getNeighbors(globalState, planetId)
+	local result = {}
+	for i, con in pairs(globalState.planetConnections) do
+		if (con[1] == planetId) then
+			table.insert(result, con[2])
+		elseif (con[2] == planetId) then
+			table.insert(result, con[1])
+		end
+	end
 end
 
 function changeCursor(globalState, pageId)
@@ -114,7 +123,7 @@ function changeCursor(globalState, pageId)
 			options = {
 				{ "buy", "warp", "news" },
 				{ "Warp Here" },
-				getNeighbors(globalState.planet)
+				getNeighbors(globalState, globalState.planet)
 			},
 			selections = {
 				1,
