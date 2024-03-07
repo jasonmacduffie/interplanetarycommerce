@@ -70,11 +70,12 @@ end
 
 resaleFactor = 0.5
 
+--function makeNewBuyCursor()
 myBuyCursor = {
 	id = "buy",
 	level = 1,
 	options = {
-		{ "Buy/Sell Commodities" },
+		{ "buy", "warp", "news" },
 		{ "Buy All", "Buy 1", "Sell All", "Sell 1" },
 		{ "ore", "medical" }
 	},
@@ -90,6 +91,28 @@ globalState = {
 	planet = myPlanet,
 	player = myPlayer
 }
+
+function makeNewBuyCursor()
+	return 0
+end
+
+function makeNewWarpCursor()
+	return 0
+end
+
+function makeNewNewsCursor()
+	return 0
+end
+
+function changeCursor(globalState, pageId)
+	if (pageId == "buy") then
+		globalState.cursor = makeNewBuyCursor()
+	elseif (pageId == "warp") then
+		globalState.cursor = makeNewWarpCursor()
+	else
+		globalState.cursor = makeNewNewsCursor()
+	end
+end
 
 function getSelection(cursor, level)
 	local options = cursor.options[level]
@@ -154,10 +177,6 @@ function transactCommodity(cursor, planet, player)
 	seller.credits = seller.credits + unitCost * amount
 end
 
---renderPlanetBuyScreen(myBuyCursor, myPlanet)
---transactCommodity(myBuyCursor, myPlanet, myPlayer)
---renderPlanetBuyScreen(myBuyCursor, myPlanet)
-
 local exitGame = false
 repeat
 	local cursor = globalState.cursor
@@ -183,11 +202,17 @@ repeat
 		else
 			cursor.selections[cursor.level] = #cursor.options[cursor.level]
 		end
+		if (cursor.level == 1) then
+			changeCursor(globalState, cursor.options[1][cursor.selections[1]])
+		end
 	elseif (inputCommand == "right") then
 		if (cursor.selections[cursor.level] < #cursor.options[cursor.level]) then
 			cursor.selections[cursor.level] = cursor.selections[cursor.level] + 1
 		else
 			cursor.selections[cursor.level] = 1
+		end
+		if (cursor.level == 1) then
+			changeCursor(globalState, cursor.options[1][cursor.selections[1]])
 		end
 	elseif (inputCommand == "a") then
 		if (cursor.id == "buy") then
