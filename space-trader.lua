@@ -98,6 +98,7 @@ function getNeighbors(globalState, planetId)
 			table.insert(result, con[1])
 		end
 	end
+	return result
 end
 
 function changeCursor(globalState, pageId)
@@ -123,7 +124,7 @@ function changeCursor(globalState, pageId)
 			options = {
 				{ "buy", "warp", "news" },
 				{ "Warp Here" },
-				getNeighbors(globalState, globalState.planet)
+				getNeighbors(globalState, globalState.planet.name)
 			},
 			selections = {
 				2,
