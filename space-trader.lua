@@ -108,6 +108,36 @@ globalState = {
 
 math.randomseed(12345)
 
+function engageEnemy(globalState)
+	local cursor = globalState.cursor
+	local action = getSelection(cursor, 2)
+	if (action == "Flee") then
+		local flightChance = 1 - math.max(1, globalState.ship.speed / globalState.enemyShip.speed)
+		if (math.random() < flightChance) then
+			continueWarp(globalState)
+		else
+			performAttack(globalState.enemyShip, globalState.ship)
+			if (globalState.ship.hullHealth <= 0) then
+				gameOverScreen()
+				return
+			end
+		end
+	elseif (action == "Surrender") then
+		surrenderEnemy(globalState)
+	else
+		performAttack(globalState.ship, globalState.enemyShip)
+		if (globalState.enemyShip.hullHealth <= 0) then
+			continueWarp(globalState)
+		else
+			performAttack(globalState.enemyShip, globalState.ship)
+			if (globalState.ship.hullHealth <= 0) then
+				gameOverScreen()
+				return
+			end
+		end
+	end
+end
+
 function hasContraband(player)
 	for i, stock in pairs(player.commodities) do
 		if (stock > 0 and not commodityList[i].legal) then
@@ -364,6 +394,8 @@ function processInput()
 			transactCommodity(cursor, globalState.planet, globalState.player)
 		elseif (cursor.id == "warp") then
 			initiateWarp(cursor, globalState.planet, globalState.player)
+		elseif (cursor.id == "pirate" or cursor.id == "cop") then
+			engageEnemy(globalState)
 		end
 	elseif (inputCommand == "b") then
 		exitGame = false
