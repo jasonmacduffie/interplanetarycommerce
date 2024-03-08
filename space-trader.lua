@@ -1,23 +1,33 @@
 
-myPlayer = {
-	credits = 0,
-	commodities = {
-		ore = 0,
-		medical = 0
+function newGame()
+	local player = {
+		credits = 0,
+		commodities = {
+			ore = 0,
+			medical = 0
+		}
 	}
-}
 
-myShip = {
-	model = "llama",
-	hullHealth = 25,
-	hullStrength = 25,
-	attack = 10,
-	speed = 10,
-	fuel = 10,
-	maxFuel = 10
-}
+	local ship = {
+		model = "llama",
+		hullHealth = 25,
+		hullStrength = 25,
+		attack = 10,
+		speed = 10,
+		fuel = 10,
+		maxFuel = 10
+	}
 
-myPlanetList = {{
+	local planet = planetList[1]
+
+	globalState = {
+		planet = planet,
+		player = player,
+		ship = ship
+	}
+end
+
+planetList = {{
 	name = "Sol",
 	credits = 1e100,
 	commodityRates = {
@@ -67,16 +77,14 @@ myPlanetList = {{
 	lawfulRating = 0.75
 }}
 
-for i, planet in pairs(myPlanetList) do
-	myPlanetList[planet.name] = planet
+for i, planet in pairs(planetList) do
+	planetList[planet.name] = planet
 end
 
-myPlanetConnections = {
+local planetConnections = {
 	{ "Sol", "Proxima" },
 	{ "Proxima", "Alfasen" }
 }
-
-myPlanet = myPlanetList[1]
 
 commodityList = {
 	{
@@ -114,13 +122,7 @@ end
 
 resaleFactor = 0.5
 
-globalState = {
-	planet = myPlanet,
-	player = myPlayer,
-	planets = myPlanetList,
-	ship = myShip,
-	planetConnections = myPlanetConnections
-}
+newGame()
 
 math.randomseed(12345)
 
@@ -270,7 +272,7 @@ end
 
 function initiateWarp(cursor, planet, player)
 	local id = getSelection(cursor, 3)
-	local targetPlanet = globalState.planets[id]
+	local targetPlanet = planetList[id]
 	local distance = calculatePlanetDistance(planet, targetPlanet)
 	local maxIters = math.ceil(distance / 10)
 	globalState.cursor = nil
@@ -285,7 +287,7 @@ end
 
 function getNeighbors(globalState, planetId)
 	local result = {}
-	for i, con in pairs(globalState.planetConnections) do
+	for i, con in pairs(planetConnections) do
 		if (con[1] == planetId) then
 			table.insert(result, con[2])
 		elseif (con[2] == planetId) then
@@ -372,7 +374,7 @@ end
 
 function renderPlanetWarpScreen(globalState)
 	local id = getSelection(globalState.cursor, 3)
-	local targetPlanet = globalState.planets[id]
+	local targetPlanet = planetList[id]
 	local distance = calculatePlanetDistance(globalState.planet, targetPlanet)
 	print("Distance: " .. tostring(distance) .. " Miles")
 end
