@@ -57,7 +57,7 @@ function engageEnemy()
 		else
 			performAttack(warp.enemyShip, player.ship)
 			if (player.ship.hullHealth <= 0) then
-				gameOver = true
+				changeCursor("gameOver")
 				return
 			end
 		end
@@ -219,7 +219,7 @@ function changeCursor(pageId)
 				1
 			}
 		}
-	else
+	elseif (pageId == "services") then
 		cursor = {
 			id = "services",
 			level = 1,
@@ -229,6 +229,19 @@ function changeCursor(pageId)
 			},
 			selections = {
 				3,
+				1
+			}
+		}
+	else
+		cursor = {
+			id = "gameOver",
+			level = 1,
+			options = {
+				{ "gameOver" },
+				{ "Try Again" }
+			},
+			selections = {
+				1,
 				1
 			}
 		}
@@ -323,4 +336,3 @@ end
 newGame()
 math.randomseed(12345)
 exitGame = false
-gameOver = false
