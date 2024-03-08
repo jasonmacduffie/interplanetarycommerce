@@ -294,6 +294,8 @@ function attemptAction()
 		engageEnemy()
 	elseif (page.id == "services") then
 		purchaseServices()
+	elseif (page.id == "gameOver") then
+		newGame()
 	end
 end
 
