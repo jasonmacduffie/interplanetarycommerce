@@ -5,7 +5,15 @@ myPlayer = {
 		ore = 0,
 		medical = 0
 	},
-	planet = "Sol"
+	planet = "Sol",
+}
+
+myShip = {
+	model = "llama",
+	hullHealth = 100,
+	hullStrength = 100,
+	attack = 10,
+	speed = 10
 }
 
 myPlanetList = {{
@@ -55,6 +63,10 @@ myPlanetList = {{
 	coordinates = { x = 170, y = 130 }
 }}
 
+for i, planet in pairs(myPlanetList) do
+	myPlanetList[planet.name] = planet
+end
+
 myPlanetConnections = {
 	{ "Sol", "Proxima" },
 	{ "Proxima", "Alfasen" }
@@ -81,13 +93,55 @@ end
 
 resaleFactor = 0.5
 
+myWarp = {}
+
 globalState = {
 	cursor = myBuyCursor,
 	planet = myPlanet,
 	player = myPlayer,
 	planets = myPlanetList,
-	planetConnections = myPlanetConnections
+	ship = myShip,
+	planetConnections = myPlanetConnections,
+	warp = myWarp
 }
+
+math.randomseed(12345)
+
+function continueWarp(globalState)
+	local warp = globalState.warp
+	local source = warp.source
+	local target = warp.target
+	local copCheckChance = math.max(source.lawfulRating, target.lawfulRating) * 0.25
+	local pirateCheckChance = (1 - math.min(source.lawfulRating, target.lawfulRating)) * 0.25
+	if (globalState.warp.iter <= globalState.warp.maxIters) then
+		if (math.random() < copCheckChance) then
+			enterCopCheck(globalState)
+		elseif (math.random() < pirateCheckChance) then
+			enterPirateCheck(globalState)
+		else
+			endglobalState.warp.iter = globalState.warp.iter + 1
+		end
+	end	
+end
+
+function initiateWarp(cursor, planet, player)
+	local id = getSelection(cursor, 3)
+	local targetPlanet = globalState.planets[id]
+	local x1, y1, x2, y2, distance, maxIters
+	x1 = planet.coordinates.x
+	y1 = planet.coordinates.y
+	x2 = targetPlanet.coordinates.x
+	y2 = targetPlanet.coordinates.y
+	distance = math.sqrt((y2-y1)*(y2-y1)+(x2-x1)*(x2-x1))
+	maxIters = math.ceil(distance / 10)
+	globalState.warp = {
+		source=planet,
+		target=targetPlanet,
+		maxIters=maxIters,
+		iter=1
+	}
+	continueWarp(globalState)
+end
 
 function getNeighbors(globalState, planetId)
 	local result = {}
@@ -149,10 +203,6 @@ end
 function getSelection(cursor, level)
 	local options = cursor.options[level]
 	return options[cursor.selections[level]]
-end
-
-function warp(cursor, planet1, planet2, player)
-	player.planet = planet2
 end
 
 function printCursor(cursor)
@@ -250,6 +300,8 @@ repeat
 	elseif (inputCommand == "a") then
 		if (cursor.id == "buy") then
 			transactCommodity(cursor, globalState.planet, globalState.player)
+		elseif (cursor.id == "warp") then
+			initiateWarp(cursor, globalState.planet, globalState.player)
 		end
 	elseif (inputCommand == "b") then
 		exitGame = false
