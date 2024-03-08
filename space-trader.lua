@@ -10,8 +10,8 @@ myPlayer = {
 
 myShip = {
 	model = "llama",
-	hullHealth = 100,
-	hullStrength = 100,
+	hullHealth = 25,
+	hullStrength = 25,
 	attack = 10,
 	speed = 10
 }
@@ -108,11 +108,22 @@ globalState = {
 
 math.randomseed(12345)
 
+function gameOverScreen()
+	print("THE GAME IS OVER")
+end
+
+function performAttack(ship1, ship2)
+	local hitChance = 0.75
+	if (math.random() < hitChance) then
+		ship2.hullHealth = ship2.hullHealth - ship1.attack
+	end
+end
+
 function engageEnemy(globalState)
 	local cursor = globalState.cursor
 	local action = getSelection(cursor, 2)
 	if (action == "Flee") then
-		local flightChance = 1 - math.max(1, globalState.ship.speed / globalState.enemyShip.speed)
+		local flightChance = 1 - math.min(0.8, globalState.ship.speed / globalState.enemyShip.speed)
 		if (math.random() < flightChance) then
 			continueWarp(globalState)
 		else
@@ -150,8 +161,8 @@ end
 function enterPirateCheck(globalState)
 	globalState.enemyShip = {
 		model = "llama",
-		hullHealth = 100,
-		hullStrength = 100,
+		hullHealth = 25,
+		hullStrength = 25,
 		attack = 10,
 		speed = 10
 	}
