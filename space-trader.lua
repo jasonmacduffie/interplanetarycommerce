@@ -221,16 +221,20 @@ function continueWarp(globalState)
 	end
 end
 
+function calculatePlanetDistance(planet1, planet2)
+	local x1, y1, x2, y2
+	x1 = planet1.coordinates.x
+	y1 = planet1.coordinates.y
+	x2 = planet2.coordinates.x
+	y2 = planet2.coordinates.y
+	return math.sqrt((y2-y1)*(y2-y1)+(x2-x1)*(x2-x1))
+end
+
 function initiateWarp(cursor, planet, player)
 	local id = getSelection(cursor, 3)
 	local targetPlanet = globalState.planets[id]
-	local x1, y1, x2, y2, distance, maxIters
-	x1 = planet.coordinates.x
-	y1 = planet.coordinates.y
-	x2 = targetPlanet.coordinates.x
-	y2 = targetPlanet.coordinates.y
-	distance = math.sqrt((y2-y1)*(y2-y1)+(x2-x1)*(x2-x1))
-	maxIters = math.ceil(distance / 10)
+	local distance = calculatePlanetDistance(planet, targetPlanet)
+	local maxIters = math.ceil(distance / 10)
 	globalState.cursor = nil
 	globalState.warp = {
 		source=planet,
@@ -259,7 +263,7 @@ function changeCursor(globalState, pageId)
 			id = "buy",
 			level = 1,
 			options = {
-				{ "buy", "warp", "news" },
+				{ "buy", "warp", "services" },
 				{ "Buy All", "Buy 1", "Sell All", "Sell 1" },
 				globalState.planet.commodityList
 			},
@@ -274,7 +278,7 @@ function changeCursor(globalState, pageId)
 			id = "warp",
 			level = 1,
 			options = {
-				{ "buy", "warp", "news" },
+				{ "buy", "warp", "services" },
 				{ "Warp Here" },
 				getNeighbors(globalState, globalState.planet.name)
 			},
@@ -286,13 +290,15 @@ function changeCursor(globalState, pageId)
 		}
 	else
 		globalState.cursor = {
-			id = "news",
+			id = "services",
 			level = 1,
 			options = {
-				{ "buy", "warp", "news" }
+				{ "buy", "warp", "services" },
+				{ "Repair Ship", "Refuel Ship" }
 			},
 			selections = {
-				3
+				3,
+				1
 			}
 		}
 	end
@@ -315,6 +321,16 @@ function printCursor(cursor)
 		io.write(optionList[cursor.selections[i]])
 		print(" >")
 	end
+end
+
+function renderPlanetServicesScreen(globalState)
+end
+
+function renderPlanetWarpScreen(globalState)
+	local id = getSelection(globalState.cursor, 3)
+	local targetPlanet = globalState.planets[id]
+	local distance = calculatePlanetDistance(globalState.planet, targetPlanet)
+	print("Distance: " .. tostring(distance) .. " Miles")
 end
 
 function renderPlanetBuyScreen(cursor, planet, player)
@@ -368,6 +384,10 @@ function processInput()
 	end
 	if (cursor.id == "buy") then
 		renderPlanetBuyScreen(cursor, globalState.planet, globalState.player)
+	elseif (cursor.id == "warp") then
+		renderPlanetWarpScreen(globalState)
+	elseif (cursor.id == "services") then
+		renderPlanetServicesScreen(globalState)
 	end
 	printCursor(globalState.cursor)
 	io.write("> ")
