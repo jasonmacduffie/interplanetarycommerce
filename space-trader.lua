@@ -4,8 +4,7 @@ myPlayer = {
 	commodities = {
 		ore = 0,
 		medical = 0
-	},
-	planet = "Sol",
+	}
 }
 
 myShip = {
