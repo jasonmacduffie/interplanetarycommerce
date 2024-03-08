@@ -14,7 +14,7 @@ install:
 
 cli: build/cli-game.lua
 
-build/cli-game.lua: constants.lua space-trader.lua
+build/cli-game.lua: constants.lua space-trader.lua cli-io.lua
 	echo "Building cli-game.lua"
 	mkdir -p build
-	cat constants.lua space-trader.lua > build/cli-game.lua
+	cat constants.lua space-trader.lua cli-io.lua > build/cli-game.lua
