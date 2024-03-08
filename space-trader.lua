@@ -16,10 +16,6 @@ function newGame()
 	changeCursor("buy")
 end
 
-function gameOverScreen()
-	print("THE GAME IS OVER")
-end
-
 function performAttack(ship1, ship2)
 	local hitChance = 0.75
 	if (math.random() < hitChance) then
