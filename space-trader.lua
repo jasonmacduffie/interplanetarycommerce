@@ -11,7 +11,9 @@ function newGame()
 	}
 
 	globalState = {
-		player = player
+		player = player,
+		warp = nil,
+		cursor = nil
 	}
 	
 	changeCursor(globalState, "buy")
