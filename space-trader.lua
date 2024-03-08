@@ -5,17 +5,13 @@ function newGame()
 		commodities = {
 			ore = 0,
 			medical = 0
-		}
+		},
+		ship = newShip("llama")
+		planet = planetList[1]
 	}
 
-	local ship = newShip("llama")
-
-	local planet = planetList[1]
-
 	globalState = {
-		planet = planet,
-		player = player,
-		ship = ship
+		player = player
 	}
 	
 	changeCursor(globalState, "buy")
@@ -50,10 +46,10 @@ function purchaseServices(globalState)
 	local action = getSelection(cursor, 2)
 	local cost = serviceList[action].cost
 	if (action == "Repair Ship") then
-		globalState.ship.hullHealth = globalState.ship.hullStrength
+		globalState.player.ship.hullHealth = globalState.player.ship.hullStrength
 		globalState.player.credits = globalState.player.credits - cost
 	elseif (action == "Refuel Ship") then
-		globalState.ship.fuel = globalState.ship.maxFuel
+		globalState.player.ship.fuel = globalState.player.ship.maxFuel
 		globalState.player.credits = globalState.player.credits - cost
 	end
 end
@@ -62,12 +58,12 @@ function engageEnemy(globalState)
 	local cursor = globalState.cursor
 	local action = getSelection(cursor, 2)
 	if (action == "Flee") then
-		local flightChance = 1 - math.min(0.8, globalState.ship.speed / globalState.enemyShip.speed)
+		local flightChance = 1 - math.min(0.8, globalState.player.ship.speed / globalState.enemyShip.speed)
 		if (math.random() < flightChance) then
 			continueWarp(globalState, true)
 		else
-			performAttack(globalState.enemyShip, globalState.ship)
-			if (globalState.ship.hullHealth <= 0) then
+			performAttack(globalState.enemyShip, globalState.player.ship)
+			if (globalState.player.ship.hullHealth <= 0) then
 				gameOverScreen()
 				return
 			end
@@ -76,12 +72,12 @@ function engageEnemy(globalState)
 		globalState.player.credits = globalState.player.credits * 0.1
 		continueWarp(globalState, true)
 	else
-		performAttack(globalState.ship, globalState.enemyShip)
+		performAttack(globalState.player.ship, globalState.enemyShip)
 		if (globalState.enemyShip.hullHealth <= 0) then
 			continueWarp(globalState, true)
 		else
-			performAttack(globalState.enemyShip, globalState.ship)
-			if (globalState.ship.hullHealth <= 0) then
+			performAttack(globalState.enemyShip, globalState.player.ship)
+			if (globalState.player.ship.hullHealth <= 0) then
 				gameOverScreen()
 				return
 			end
@@ -153,12 +149,12 @@ function continueWarp(globalState, guaranteeSafe)
 			enterPirateCheck(globalState)
 		else
 			globalState.cursor = nil
-			globalState.ship.fuel = globalState.ship.fuel - 1
+			globalState.player.ship.fuel = globalState.player.ship.fuel - 1
 			globalState.warp.iter = globalState.warp.iter + 1
 		end
 	else
 		changeCursor(globalState, "buy")
-		globalState.planet = target
+		globalState.player.planet = target
 		globalState.warp = nil
 	end
 end
@@ -207,7 +203,7 @@ function changeCursor(globalState, pageId)
 			options = {
 				{ "buy", "warp", "services" },
 				{ "Buy All", "Buy 1", "Sell All", "Sell 1" },
-				globalState.planet.commodityList
+				globalState.player.planet.commodityList
 			},
 			selections = {
 				1,
@@ -222,7 +218,7 @@ function changeCursor(globalState, pageId)
 			options = {
 				{ "buy", "warp", "services" },
 				{ "Warp Here" },
-				getNeighbors(globalState, globalState.planet.name)
+				getNeighbors(globalState, globalState.player.planet.name)
 			},
 			selections = {
 				2,
