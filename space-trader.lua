@@ -14,6 +14,8 @@ function newGame()
 	page = nil
 	
 	changeCursor("buy")
+
+	return true
 end
 
 function performAttack(ship1, ship2)
@@ -46,6 +48,7 @@ function purchaseServices()
 		player.ship.fuel = player.ship.maxFuel
 		player.credits = player.credits - cost
 	end
+	return true
 end
 
 function engageEnemy()
@@ -58,7 +61,7 @@ function engageEnemy()
 			performAttack(warp.enemyShip, player.ship)
 			if (player.ship.hullHealth <= 0) then
 				changeCursor("gameOver")
-				return
+				return true
 			end
 		end
 	elseif (action == "Surrender") then
@@ -76,6 +79,7 @@ function engageEnemy()
 			end
 		end
 	end
+	return true
 end
 
 function hasContraband(player)
@@ -174,6 +178,7 @@ function initiateWarp()
 		iter=1
 	}
 	continueWarp(true)
+	return true
 end
 
 function getNeighbors(planetId)
@@ -283,19 +288,21 @@ function transactCommodity()
 	seller.commodities[id] = seller.commodities[id] - amount
 	buyer.credits = buyer.credits - unitCost * amount
 	seller.credits = seller.credits + unitCost * amount
+	return true
 end
 
 function attemptAction()
+	local actionSuccessful
 	if (page.id == "buy") then
-		transactCommodity()
+		actionSuccessful = transactCommodity()
 	elseif (page.id == "warp") then
-		initiateWarp()
+		actionSuccessful = initiateWarp()
 	elseif (page.id == "pirate" or page.id == "cop") then
-		engageEnemy()
+		actionSuccessful = engageEnemy()
 	elseif (page.id == "services") then
-		purchaseServices()
+		actionSuccessful = purchaseServices()
 	elseif (page.id == "gameOver") then
-		newGame()
+		actionSuccessful = newGame()
 	end
 end
 
