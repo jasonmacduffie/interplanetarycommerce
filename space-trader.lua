@@ -134,7 +134,8 @@ function engageEnemy(globalState)
 			end
 		end
 	elseif (action == "Surrender") then
-		surrenderEnemy(globalState)
+		globalState.player.credits = globalState.player.credits * 0.1
+		continueWarp(globalState)
 	else
 		performAttack(globalState.ship, globalState.enemyShip)
 		if (globalState.enemyShip.hullHealth <= 0) then
@@ -400,7 +401,7 @@ function processInput()
 		if (cursor.level == 1) then
 			changeCursor(globalState, cursor.options[1][cursor.selections[1]])
 		end
-	elseif (inputCommand == "a") then
+	elseif (inputCommand == "a" and cursor.level == 2) then
 		if (cursor.id == "buy") then
 			transactCommodity(cursor, globalState.planet, globalState.player)
 		elseif (cursor.id == "warp") then
