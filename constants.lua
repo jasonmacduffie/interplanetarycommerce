@@ -12,7 +12,7 @@ for i, ship in pairs(shipList) do
 end
 
 planetList = {{
-	name = "Sol",
+	name = "Mercury",
 	credits = 1e100,
 	commodityRates = {
 		ore = 1.1,
@@ -24,11 +24,10 @@ planetList = {{
 		medical = 10
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	outfitter = { "gun1", "gun2" },
 	coordinates = { x = 100, y = 100 },
 	lawfulRating = 0.75
 }, {
-	name = "Proxima",
+	name = "Venus",
 	credits = 1e100,
 	commodityRates = {
 		ore = 1.9,
@@ -40,11 +39,11 @@ planetList = {{
 		medical = 50
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	outfitter = { "gun1", "gun2" },
 	coordinates = { x = 120, y = 110 },
 	lawfulRating = 0.75
-}, {
-	name = "Alfasen",
+}, 
+{
+	name = "Earth",
 	credits = 1e100,
 	commodityRates = {
 		ore = 1.1,
@@ -56,18 +55,72 @@ planetList = {{
 		medical = 10
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	outfitter = { "gun1", "gun2" },
 	coordinates = { x = 170, y = 130 },
 	lawfulRating = 0.75
-}}
+},
+{
+	name = "Mars",
+	credits = 1e100,
+	commodityRates = {
+		ore = 1.1,
+		medical = 2.5
+	},
+	commodityList = { "ore", "medical" },
+	commodities = {
+		ore = 10,
+		medical = 10
+	},
+	shipyard = { "llama", "vulture", "hydra" },
+	coordinates = { x = 170, y = 130 },
+	lawfulRating = 0.75
+},
+{
+	name = "Jupiter",
+	credits = 1e100,
+	commodityRates = {
+		ore = 1.1,
+		medical = 2.5
+	},
+	commodityList = { "ore", "medical" },
+	commodities = {
+		ore = 10,
+		medical = 10
+	},
+	shipyard = { "llama", "vulture", "hydra" },
+	coordinates = { x = 170, y = 130 },
+	lawfulRating = 0.75
+},
+{
+	name = "Saturn",
+	credits = 1e100,
+	commodityRates = {
+		ore = 1.1,
+		medical = 2.5
+	},
+	commodityList = { "ore", "medical" },
+	commodities = {
+		ore = 10,
+		medical = 10
+	},
+	shipyard = { "llama", "vulture", "hydra" },
+	coordinates = { x = 170, y = 130 },
+	lawfulRating = 0.75
+}
+}
 
 for i, planet in pairs(planetList) do
 	planetList[planet.name] = planet
 end
 
 local planetConnections = {
-	{ "Sol", "Proxima" },
-	{ "Proxima", "Alfasen" }
+	{ "Mercury", "Venus" },
+	{ "Mercury", "Earth" },
+	{ "Mercury", "Mars" },
+	{ "Venus", "Earth" },
+	{ "Venus", "Mars" },
+	{ "Earth", "Mars" },
+	{ "Mars", "Jupiter" },
+	{ "Jupiter", "Saturn" }
 }
 
 commodityList = {
