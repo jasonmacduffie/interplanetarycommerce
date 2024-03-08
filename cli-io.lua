@@ -53,51 +53,7 @@ function processInput()
 	printCursor(cursor)
 	io.write("> ")
 	local inputCommand = io.read()
-	if (inputCommand == "exit") then
-		exitGame = true
-	elseif (inputCommand == "up") then
-		if (cursor.level < #cursor.options) then
-			cursor.level = cursor.level + 1
-		end
-	elseif (inputCommand == "down") then
-		if (cursor.level > 1) then
-			cursor.level = cursor.level - 1
-		end
-	elseif (inputCommand == "left") then
-		if (cursor.selections[cursor.level] > 1) then
-			cursor.selections[cursor.level] = cursor.selections[cursor.level] - 1
-		else
-			cursor.selections[cursor.level] = #cursor.options[cursor.level]
-		end
-		if (cursor.level == 1) then
-			changeCursor(cursor.options[1][cursor.selections[1]])
-		end
-	elseif (inputCommand == "right") then
-		if (cursor.selections[cursor.level] < #cursor.options[cursor.level]) then
-			cursor.selections[cursor.level] = cursor.selections[cursor.level] + 1
-		else
-			cursor.selections[cursor.level] = 1
-		end
-		if (cursor.level == 1) then
-			changeCursor(cursor.options[1][cursor.selections[1]])
-		end
-	elseif (inputCommand == "a" and cursor.level == 2) then
-		if (cursor.id == "buy") then
-			transactCommodity()
-		elseif (cursor.id == "warp") then
-			initiateWarp()
-		elseif (cursor.id == "pirate" or cursor.id == "cop") then
-			engageEnemy()
-		elseif (cursor.id == "services") then
-			purchaseServices()
-		end
-	elseif (inputCommand == "b") then
-		exitGame = false
-	elseif (inputCommand == "x") then
-		exitGame = false
-	elseif (inputCommand == "y") then
-		exitGame = false
-	end
+	onButtonPress(inputCommand)
 end
 
 repeat
