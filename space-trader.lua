@@ -97,6 +97,21 @@ for i, commodity in pairs(commodityList) do
 	commodityList[commodity.id] = commodity
 end
 
+serviceList = {
+	{
+		id = "Repair Ship",
+		cost = 100
+	},
+	{
+		id = "Refuel Ship",
+		cost = 102
+	}
+}
+
+for i, service in pairs(serviceList) do
+	serviceList[service.id] = service
+end
+
 resaleFactor = 0.5
 
 globalState = {
@@ -117,6 +132,19 @@ function performAttack(ship1, ship2)
 	local hitChance = 0.75
 	if (math.random() < hitChance) then
 		ship2.hullHealth = ship2.hullHealth - ship1.attack
+	end
+end
+
+function purchaseServices(globalState)
+	local cursor = globalState.cursor
+	local action = getSelection(cursor, 2)
+	local cost = serviceList[action].cost
+	if (action == "Repair Ship") then
+		globalState.ship.hullHealth = globalState.ship.hullStrength
+		globalState.player.credits = globalState.player.credits - cost
+	elseif (action == "Refuel Ship") then
+		globalState.ship.fuel = globalState.ship.maxFuel
+		globalState.player.credits = globalState.player.credits - cost
 	end
 end
 
@@ -335,15 +363,11 @@ end
 
 function renderPlanetServicesScreen(globalState)
 	local serviceId = getSelection(globalState.cursor, 2)
-	local serviceCost
-	if (serviceId == "Repair Ship") then
-		serviceCost = 100
-	else
-		serviceCost = 102
-	end
+	local serviceCost = serviceList[serviceId].cost
 	print("Hull Condition: " .. string.format("%d", math.floor(100 * globalState.ship.hullHealth / globalState.ship.hullStrength)) .. "%")
 	print("Fuel: " .. tostring(globalState.ship.fuel) .. " / " .. tostring(globalState.ship.maxFuel))
 	print("Service Cost: " .. tostring(serviceCost))
+	print("Credits: " .. globalState.player.credits)
 end
 
 function renderPlanetWarpScreen(globalState)
@@ -447,6 +471,8 @@ function processInput()
 			initiateWarp(cursor, globalState.planet, globalState.player)
 		elseif (cursor.id == "pirate" or cursor.id == "cop") then
 			engageEnemy(globalState)
+		elseif (cursor.id == "services") then
+			purchaseServices(globalState)
 		end
 	elseif (inputCommand == "b") then
 		exitGame = false
