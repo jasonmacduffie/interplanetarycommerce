@@ -58,11 +58,11 @@ function engageEnemy(globalState)
 	local cursor = globalState.cursor
 	local action = getSelection(cursor, 2)
 	if (action == "Flee") then
-		local flightChance = 1 - math.min(0.8, globalState.player.ship.speed / globalState.enemyShip.speed)
+		local flightChance = 1 - math.min(0.8, globalState.player.ship.speed / globalState.warp.enemyShip.speed)
 		if (math.random() < flightChance) then
 			continueWarp(globalState, true)
 		else
-			performAttack(globalState.enemyShip, globalState.player.ship)
+			performAttack(globalState.warp.enemyShip, globalState.player.ship)
 			if (globalState.player.ship.hullHealth <= 0) then
 				gameOverScreen()
 				return
@@ -72,11 +72,11 @@ function engageEnemy(globalState)
 		globalState.player.credits = globalState.player.credits * 0.1
 		continueWarp(globalState, true)
 	else
-		performAttack(globalState.player.ship, globalState.enemyShip)
-		if (globalState.enemyShip.hullHealth <= 0) then
+		performAttack(globalState.player.ship, globalState.warp.enemyShip)
+		if (globalState.warp.enemyShip.hullHealth <= 0) then
 			continueWarp(globalState, true)
 		else
-			performAttack(globalState.enemyShip, globalState.player.ship)
+			performAttack(globalState.warp.enemyShip, globalState.player.ship)
 			if (globalState.player.ship.hullHealth <= 0) then
 				gameOverScreen()
 				return
@@ -95,7 +95,7 @@ function hasContraband(player)
 end
 
 function enterPirateCheck(globalState)
-	globalState.enemyShip = newShip("llama")
+	globalState.warp.enemyShip = newShip("llama")
 	globalState.cursor = {
 		id = "pirate",
 		level = 2,
