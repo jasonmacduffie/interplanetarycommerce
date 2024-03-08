@@ -1,4 +1,16 @@
 
+shipList = {{
+		model = "llama",
+		hullStrength = 25,
+		attack = 10,
+		speed = 10,
+		maxFuel = 10
+}}
+
+for i, ship in pairs(shipList) do
+	shipList[ship.model] = ship
+end
+
 planetList = {{
 	name = "Sol",
 	credits = 1e100,

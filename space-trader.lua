@@ -8,15 +8,7 @@ function newGame()
 		}
 	}
 
-	local ship = {
-		model = "llama",
-		hullHealth = 25,
-		hullStrength = 25,
-		attack = 10,
-		speed = 10,
-		fuel = 10,
-		maxFuel = 10
-	}
+	local ship = newShip("llama")
 
 	local planet = planetList[1]
 
@@ -38,6 +30,19 @@ function performAttack(ship1, ship2)
 	if (math.random() < hitChance) then
 		ship2.hullHealth = ship2.hullHealth - ship1.attack
 	end
+end
+
+function newShip(shipId)
+	local result = {}
+	local proto = shipList[shipId]
+	result.model = shipId
+	result.hullHealth = proto.hullStrength
+	result.hullStrength = proto.hullStrength
+	result.attack = proto.attack
+	result.speed = proto.speed
+	result.fuel = proto.maxFuel
+	result.maxFuel = proto.maxFuel
+	return result
 end
 
 function purchaseServices(globalState)
@@ -94,13 +99,7 @@ function hasContraband(player)
 end
 
 function enterPirateCheck(globalState)
-	globalState.enemyShip = {
-		model = "llama",
-		hullHealth = 25,
-		hullStrength = 25,
-		attack = 10,
-		speed = 10
-	}
+	globalState.enemyShip = newShip("llama")
 	globalState.cursor = {
 		id = "pirate",
 		level = 2,
