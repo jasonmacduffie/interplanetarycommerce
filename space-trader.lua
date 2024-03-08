@@ -334,6 +334,8 @@ function printCursor(cursor)
 end
 
 function renderPlanetServicesScreen(globalState)
+	print("Hull Condition: " .. string.format("%d", math.floor(100 * globalState.ship.hullHealth / globalState.ship.hullStrength)) .. "%")
+	print("Fuel: " .. tostring(globalState.ship.fuel) .. " / " .. tostring(globalState.ship.maxFuel))
 end
 
 function renderPlanetWarpScreen(globalState)
