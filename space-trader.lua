@@ -168,7 +168,10 @@ function calculatePlanetDistance(planet1, planet2)
 	return math.sqrt((y2-y1)*(y2-y1)+(x2-x1)*(x2-x1))
 end
 
-function initiateWarp(cursor, planet, player)
+function initiateWarp(globalState)
+	local cursor = globalState.cursor
+	local planet = globalState.player.planet
+	local player = globalState.player
 	local id = getSelection(cursor, 3)
 	local targetPlanet = planetList[id]
 	local distance = calculatePlanetDistance(planet, targetPlanet)
@@ -247,7 +250,10 @@ function getSelection(cursor, level)
 	return options[cursor.selections[level]]
 end
 
-function transactCommodity(cursor, planet, player)
+function transactCommodity(globalState)
+	local cursor = globalState.cursor
+	local planet = globalState.player.planet
+	local player = globalState.player
 	local id = getSelection(cursor, 3)
 	local action = getSelection(cursor, 2)
 	local amount, buyer, seller, unitCost

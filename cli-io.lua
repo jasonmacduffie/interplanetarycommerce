@@ -84,9 +84,9 @@ function processInput()
 		end
 	elseif (inputCommand == "a" and cursor.level == 2) then
 		if (cursor.id == "buy") then
-			transactCommodity(cursor, globalState.player.planet, globalState.player)
+			transactCommodity(globalState)
 		elseif (cursor.id == "warp") then
-			initiateWarp(cursor, globalState.player.planet, globalState.player)
+			initiateWarp(globalState)
 		elseif (cursor.id == "pirate" or cursor.id == "cop") then
 			engageEnemy(globalState)
 		elseif (cursor.id == "services") then
