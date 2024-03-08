@@ -30,7 +30,8 @@ myPlanetList = {{
 	},
 	shipyard = { "llama", "vulture", "hydra" },
 	outfitter = { "gun1", "gun2" },
-	coordinates = { x = 100, y = 100 }
+	coordinates = { x = 100, y = 100 },
+	lawfulRating = 0.75
 }, {
 	name = "Proxima",
 	credits = 1e100,
@@ -45,7 +46,8 @@ myPlanetList = {{
 	},
 	shipyard = { "llama", "vulture", "hydra" },
 	outfitter = { "gun1", "gun2" },
-	coordinates = { x = 120, y = 110 }
+	coordinates = { x = 120, y = 110 },
+	lawfulRating = 0.75
 }, {
 	name = "Alfasen",
 	credits = 1e100,
@@ -60,7 +62,8 @@ myPlanetList = {{
 	},
 	shipyard = { "llama", "vulture", "hydra" },
 	outfitter = { "gun1", "gun2" },
-	coordinates = { x = 170, y = 130 }
+	coordinates = { x = 170, y = 130 },
+	lawfulRating = 0.75
 }}
 
 for i, planet in pairs(myPlanetList) do
@@ -78,12 +81,14 @@ commodityList = {
 	{
 		id = "ore",
 		name = "Ore",
-		baseCost = 100
+		baseCost = 100,
+		legal = true
 	},
 	{
 		id = "medical",
 		name = "Medical Supplies",
-		baseCost = 1000
+		baseCost = 1000,
+		legal = true
 	}
 }
 
@@ -107,6 +112,15 @@ globalState = {
 
 math.randomseed(12345)
 
+function hasContraband(player)
+	for i, stock in pairs(player.commodities) do
+		if (stock > 0 and not commodityList[i].legal) then
+			return true
+		end
+	end
+	return false
+end
+
 function continueWarp(globalState)
 	local warp = globalState.warp
 	local source = warp.source
@@ -114,12 +128,12 @@ function continueWarp(globalState)
 	local copCheckChance = math.max(source.lawfulRating, target.lawfulRating) * 0.25
 	local pirateCheckChance = (1 - math.min(source.lawfulRating, target.lawfulRating)) * 0.25
 	if (globalState.warp.iter <= globalState.warp.maxIters) then
-		if (math.random() < copCheckChance) then
+		if (math.random() < copCheckChance and hasContraband(globalState.player)) then
 			enterCopCheck(globalState)
 		elseif (math.random() < pirateCheckChance) then
 			enterPirateCheck(globalState)
 		else
-			endglobalState.warp.iter = globalState.warp.iter + 1
+			globalState.warp.iter = globalState.warp.iter + 1
 		end
 	end	
 end
