@@ -334,8 +334,16 @@ function printCursor(cursor)
 end
 
 function renderPlanetServicesScreen(globalState)
+	local serviceId = getSelection(globalState.cursor, 2)
+	local serviceCost
+	if (serviceId == "Repair Ship") then
+		serviceCost = 100
+	else
+		serviceCost = 102
+	end
 	print("Hull Condition: " .. string.format("%d", math.floor(100 * globalState.ship.hullHealth / globalState.ship.hullStrength)) .. "%")
 	print("Fuel: " .. tostring(globalState.ship.fuel) .. " / " .. tostring(globalState.ship.maxFuel))
+	print("Service Cost: " .. tostring(serviceCost))
 end
 
 function renderPlanetWarpScreen(globalState)
