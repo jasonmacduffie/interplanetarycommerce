@@ -99,7 +99,6 @@ end
 resaleFactor = 0.5
 
 globalState = {
-	cursor = myBuyCursor,
 	planet = myPlanet,
 	player = myPlayer,
 	planets = myPlanetList,
@@ -174,7 +173,7 @@ function continueWarp(globalState)
 			globalState.warp.iter = globalState.warp.iter + 1
 		end
 	else
-		globalState.cursor = myBuyCursor
+		changeCursor(globalState, "buy")
 		globalState.planet = target
 		globalState.warp = nil
 	end
