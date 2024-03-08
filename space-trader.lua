@@ -170,6 +170,7 @@ function continueWarp(globalState)
 		elseif (math.random() < pirateCheckChance) then
 			enterPirateCheck(globalState)
 		else
+			globalState.cursor = nil
 			globalState.warp.iter = globalState.warp.iter + 1
 		end
 	else
@@ -189,6 +190,7 @@ function initiateWarp(cursor, planet, player)
 	y2 = targetPlanet.coordinates.y
 	distance = math.sqrt((y2-y1)*(y2-y1)+(x2-x1)*(x2-x1))
 	maxIters = math.ceil(distance / 10)
+	globalState.cursor = nil
 	globalState.warp = {
 		source=planet,
 		target=targetPlanet,
@@ -319,6 +321,10 @@ changeCursor(globalState, "buy")
 
 function processInput()
 	local cursor = globalState.cursor
+	if (globalState.warp == nil) then
+		print(globalState.planet.name)
+		print("===")
+	end
 	if (cursor.id == "buy") then
 		renderPlanetBuyScreen(cursor, globalState.planet, globalState.player)
 	end
@@ -369,7 +375,7 @@ function processInput()
 end
 
 repeat
-	if (globalState.warp ~= nil) then
+	if (globalState.warp ~= nil and globalState.cursor == nil) then
 		continueWarp(globalState)
 	else
 		processInput()
