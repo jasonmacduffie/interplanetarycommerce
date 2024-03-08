@@ -121,6 +121,40 @@ function hasContraband(player)
 	return false
 end
 
+function enterPirateCheck(globalState)
+	globalState.cursor = {
+		id = "pirate",
+		level = 2,
+		options = {
+			{ "pirate" },
+			{ "Flee", "Surrender", "Attack" },
+			{ "pirate" }
+		},
+		selections = {
+			1,
+			1,
+			1
+		}
+	}
+end
+
+function enterCopCheck(globalState)
+	globalState.cursor = {
+		id = "cop",
+		level = 2,
+		options = {
+			{ "cop" },
+			{ "Flee", "Surrender", "Attack" },
+			{ "cop" }
+		},
+		selections = {
+			1,
+			1,
+			1
+		}
+	}
+end
+
 function continueWarp(globalState)
 	local warp = globalState.warp
 	local source = warp.source
