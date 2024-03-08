@@ -98,16 +98,13 @@ end
 
 resaleFactor = 0.5
 
-myWarp = {}
-
 globalState = {
 	cursor = myBuyCursor,
 	planet = myPlanet,
 	player = myPlayer,
 	planets = myPlanetList,
 	ship = myShip,
-	planetConnections = myPlanetConnections,
-	warp = myWarp
+	planetConnections = myPlanetConnections
 }
 
 math.randomseed(12345)
@@ -122,6 +119,13 @@ function hasContraband(player)
 end
 
 function enterPirateCheck(globalState)
+	globalState.enemyShip = {
+		model = "llama",
+		hullHealth = 100,
+		hullStrength = 100,
+		attack = 10,
+		speed = 10
+	}
 	globalState.cursor = {
 		id = "pirate",
 		level = 2,
@@ -169,7 +173,11 @@ function continueWarp(globalState)
 		else
 			globalState.warp.iter = globalState.warp.iter + 1
 		end
-	end	
+	else
+		globalState.cursor = myBuyCursor
+		globalState.planet = target
+		globalState.warp = nil
+	end
 end
 
 function initiateWarp(cursor, planet, player)
@@ -309,7 +317,8 @@ end
 
 local exitGame = false
 changeCursor(globalState, "buy")
-repeat
+
+function processInput()
 	local cursor = globalState.cursor
 	if (cursor.id == "buy") then
 		renderPlanetBuyScreen(cursor, globalState.planet, globalState.player)
@@ -357,5 +366,13 @@ repeat
 		exitGame = false
 	elseif (inputCommand == "y") then
 		exitGame = false
+	end
+end
+
+repeat
+	if (globalState.warp ~= nil) then
+		continueWarp(globalState)
+	else
+		processInput()
 	end
 until (exitGame)
