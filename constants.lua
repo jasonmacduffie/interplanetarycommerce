@@ -25,7 +25,7 @@ planetList = {{
 	},
 	shipyard = { "llama", "vulture", "hydra" },
 	coordinates = { x = 100, y = 100 },
-	lawfulRating = 0.75
+	lawfulRating = 0.5
 }, {
 	name = "Venus",
 	credits = 1e100,
@@ -39,7 +39,7 @@ planetList = {{
 		medical = 50
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 120, y = 110 },
+	coordinates = { x = 200, y = 200 },
 	lawfulRating = 0.75
 }, 
 {
@@ -55,8 +55,8 @@ planetList = {{
 		medical = 10
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 170, y = 130 },
-	lawfulRating = 0.75
+	coordinates = { x = 300, y = 300 },
+	lawfulRating = 0.9
 },
 {
 	name = "Mars",
@@ -71,8 +71,8 @@ planetList = {{
 		medical = 10
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 170, y = 130 },
-	lawfulRating = 0.75
+	coordinates = { x = 400, y = 400 },
+	lawfulRating = 0.85
 },
 {
 	name = "Jupiter",
@@ -87,8 +87,8 @@ planetList = {{
 		medical = 10
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 170, y = 130 },
-	lawfulRating = 0.75
+	coordinates = { x = 2000, y = 2000 },
+	lawfulRating = 0.5
 },
 {
 	name = "Saturn",
@@ -103,8 +103,8 @@ planetList = {{
 		medical = 10
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 170, y = 130 },
-	lawfulRating = 0.75
+	coordinates = { x = 3000, y = 3000 },
+	lawfulRating = 0.3
 }
 }
 
