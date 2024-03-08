@@ -285,6 +285,18 @@ function transactCommodity()
 	seller.credits = seller.credits + unitCost * amount
 end
 
+function attemptAction()
+	if (page.id == "buy") then
+		transactCommodity()
+	elseif (page.id == "warp") then
+		initiateWarp()
+	elseif (page.id == "pirate" or page.id == "cop") then
+		engageEnemy()
+	elseif (page.id == "services") then
+		purchaseServices()
+	end
+end
+
 function onButtonPress(inputCommand)
 	if (inputCommand == "exit") then
 		exitGame = true
@@ -315,15 +327,7 @@ function onButtonPress(inputCommand)
 			changeCursor(page.options[1][page.selections[1]])
 		end
 	elseif (inputCommand == "a" and page.level == 2) then
-		if (page.id == "buy") then
-			transactCommodity()
-		elseif (page.id == "warp") then
-			initiateWarp()
-		elseif (page.id == "pirate" or page.id == "cop") then
-			engageEnemy()
-		elseif (page.id == "services") then
-			purchaseServices()
-		end
+		attemptAction()
 	elseif (inputCommand == "b") then
 		exitGame = false
 	elseif (inputCommand == "x") then
