@@ -16,8 +16,8 @@ end
 function renderPlanetServicesScreen(globalState)
 	local serviceId = getSelection(globalState.cursor, 2)
 	local serviceCost = serviceList[serviceId].cost
-	print("Hull Condition: " .. string.format("%d", math.floor(100 * globalState.ship.hullHealth / globalState.ship.hullStrength)) .. "%")
-	print("Fuel: " .. tostring(globalState.ship.fuel) .. " / " .. tostring(globalState.ship.maxFuel))
+	print("Hull Condition: " .. string.format("%d", math.floor(100 * globalState.player.ship.hullHealth / globalState.player.ship.hullStrength)) .. "%")
+	print("Fuel: " .. tostring(globalState.player.ship.fuel) .. " / " .. tostring(globalState.player.ship.maxFuel))
 	print("Service Cost: " .. tostring(serviceCost))
 	print("Credits: " .. globalState.player.credits)
 end
@@ -25,7 +25,7 @@ end
 function renderPlanetWarpScreen(globalState)
 	local id = getSelection(globalState.cursor, 3)
 	local targetPlanet = planetList[id]
-	local distance = calculatePlanetDistance(globalState.planet, targetPlanet)
+	local distance = calculatePlanetDistance(globalState.player.planet, targetPlanet)
 	print("Distance: " .. tostring(distance) .. " Miles")
 end
 
@@ -41,11 +41,11 @@ end
 function processInput()
 	local cursor = globalState.cursor
 	if (globalState.warp == nil) then
-		print(globalState.planet.name)
+		print(globalState.player.planet.name)
 		print("===")
 	end
 	if (cursor.id == "buy") then
-		renderPlanetBuyScreen(cursor, globalState.planet, globalState.player)
+		renderPlanetBuyScreen(cursor, globalState.player.planet, globalState.player)
 	elseif (cursor.id == "warp") then
 		renderPlanetWarpScreen(globalState)
 	elseif (cursor.id == "services") then
@@ -84,9 +84,9 @@ function processInput()
 		end
 	elseif (inputCommand == "a" and cursor.level == 2) then
 		if (cursor.id == "buy") then
-			transactCommodity(cursor, globalState.planet, globalState.player)
+			transactCommodity(cursor, globalState.player.planet, globalState.player)
 		elseif (cursor.id == "warp") then
-			initiateWarp(cursor, globalState.planet, globalState.player)
+			initiateWarp(cursor, globalState.player.planet, globalState.player)
 		elseif (cursor.id == "pirate" or cursor.id == "cop") then
 			engageEnemy(globalState)
 		elseif (cursor.id == "services") then

@@ -6,7 +6,7 @@ function newGame()
 			ore = 0,
 			medical = 0
 		},
-		ship = newShip("llama")
+		ship = newShip("llama"),
 		planet = planetList[1]
 	}
 
