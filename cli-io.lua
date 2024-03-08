@@ -13,19 +13,19 @@ function printCursor(cursor)
 	end
 end
 
-function renderPlanetServicesScreen(globalState)
-	local serviceId = getSelection(globalState.cursor, 2)
+function renderPlanetServicesScreen()
+	local serviceId = getSelection(cursor, 2)
 	local serviceCost = serviceList[serviceId].cost
-	print("Hull Condition: " .. string.format("%d", math.floor(100 * globalState.player.ship.hullHealth / globalState.player.ship.hullStrength)) .. "%")
-	print("Fuel: " .. tostring(globalState.player.ship.fuel) .. " / " .. tostring(globalState.player.ship.maxFuel))
+	print("Hull Condition: " .. string.format("%d", math.floor(100 * player.ship.hullHealth / player.ship.hullStrength)) .. "%")
+	print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel))
 	print("Service Cost: " .. tostring(serviceCost))
-	print("Credits: " .. globalState.player.credits)
+	print("Credits: " .. player.credits)
 end
 
-function renderPlanetWarpScreen(globalState)
-	local id = getSelection(globalState.cursor, 3)
+function renderPlanetWarpScreen()
+	local id = getSelection(cursor, 3)
 	local targetPlanet = planetList[id]
-	local distance = calculatePlanetDistance(globalState.player.planet, targetPlanet)
+	local distance = calculatePlanetDistance(player.planet, targetPlanet)
 	print("Distance: " .. tostring(distance) .. " Miles")
 end
 
@@ -39,19 +39,18 @@ function renderPlanetBuyScreen(cursor, planet, player)
 end
 
 function processInput()
-	local cursor = globalState.cursor
-	if (globalState.warp == nil) then
-		print(globalState.player.planet.name)
+	if (warp == nil) then
+		print(player.planet.name)
 		print("===")
 	end
 	if (cursor.id == "buy") then
-		renderPlanetBuyScreen(cursor, globalState.player.planet, globalState.player)
+		renderPlanetBuyScreen(cursor, player.planet, player)
 	elseif (cursor.id == "warp") then
-		renderPlanetWarpScreen(globalState)
+		renderPlanetWarpScreen()
 	elseif (cursor.id == "services") then
-		renderPlanetServicesScreen(globalState)
+		renderPlanetServicesScreen()
 	end
-	printCursor(globalState.cursor)
+	printCursor(cursor)
 	io.write("> ")
 	local inputCommand = io.read()
 	if (inputCommand == "exit") then
@@ -71,7 +70,7 @@ function processInput()
 			cursor.selections[cursor.level] = #cursor.options[cursor.level]
 		end
 		if (cursor.level == 1) then
-			changeCursor(globalState, cursor.options[1][cursor.selections[1]])
+			changeCursor(cursor.options[1][cursor.selections[1]])
 		end
 	elseif (inputCommand == "right") then
 		if (cursor.selections[cursor.level] < #cursor.options[cursor.level]) then
@@ -80,17 +79,17 @@ function processInput()
 			cursor.selections[cursor.level] = 1
 		end
 		if (cursor.level == 1) then
-			changeCursor(globalState, cursor.options[1][cursor.selections[1]])
+			changeCursor(cursor.options[1][cursor.selections[1]])
 		end
 	elseif (inputCommand == "a" and cursor.level == 2) then
 		if (cursor.id == "buy") then
-			transactCommodity(globalState)
+			transactCommodity()
 		elseif (cursor.id == "warp") then
-			initiateWarp(globalState)
+			initiateWarp()
 		elseif (cursor.id == "pirate" or cursor.id == "cop") then
-			engageEnemy(globalState)
+			engageEnemy()
 		elseif (cursor.id == "services") then
-			purchaseServices(globalState)
+			purchaseServices()
 		end
 	elseif (inputCommand == "b") then
 		exitGame = false
@@ -102,8 +101,8 @@ function processInput()
 end
 
 repeat
-	if (globalState.warp ~= nil and globalState.cursor == nil) then
-		continueWarp(globalState, false)
+	if (warp ~= nil and cursor == nil) then
+		continueWarp(false)
 	else
 		processInput()
 	end

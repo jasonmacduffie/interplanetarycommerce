@@ -1,6 +1,6 @@
 
 function newGame()
-	local player = {
+	player = {
 		credits = 0,
 		commodities = {
 			ore = 0,
@@ -10,13 +10,10 @@ function newGame()
 		planet = planetList[1]
 	}
 
-	globalState = {
-		player = player,
-		warp = nil,
-		cursor = nil
-	}
+	warp = nil
+	cursor = nil
 	
-	changeCursor(globalState, "buy")
+	changeCursor("buy")
 end
 
 function gameOverScreen()
@@ -43,43 +40,41 @@ function newShip(shipId)
 	return result
 end
 
-function purchaseServices(globalState)
-	local cursor = globalState.cursor
+function purchaseServices()
 	local action = getSelection(cursor, 2)
 	local cost = serviceList[action].cost
 	if (action == "Repair Ship") then
-		globalState.player.ship.hullHealth = globalState.player.ship.hullStrength
-		globalState.player.credits = globalState.player.credits - cost
+		player.ship.hullHealth = player.ship.hullStrength
+		player.credits = player.credits - cost
 	elseif (action == "Refuel Ship") then
-		globalState.player.ship.fuel = globalState.player.ship.maxFuel
-		globalState.player.credits = globalState.player.credits - cost
+		player.ship.fuel = player.ship.maxFuel
+		player.credits = player.credits - cost
 	end
 end
 
-function engageEnemy(globalState)
-	local cursor = globalState.cursor
+function engageEnemy()
 	local action = getSelection(cursor, 2)
 	if (action == "Flee") then
-		local flightChance = 1 - math.min(0.8, globalState.player.ship.speed / globalState.warp.enemyShip.speed)
+		local flightChance = 1 - math.min(0.8, player.ship.speed / warp.enemyShip.speed)
 		if (math.random() < flightChance) then
-			continueWarp(globalState, true)
+			continueWarp(true)
 		else
-			performAttack(globalState.warp.enemyShip, globalState.player.ship)
-			if (globalState.player.ship.hullHealth <= 0) then
+			performAttack(warp.enemyShip, player.ship)
+			if (player.ship.hullHealth <= 0) then
 				gameOverScreen()
 				return
 			end
 		end
 	elseif (action == "Surrender") then
-		globalState.player.credits = globalState.player.credits * 0.1
-		continueWarp(globalState, true)
+		player.credits = player.credits * 0.1
+		continueWarp(true)
 	else
-		performAttack(globalState.player.ship, globalState.warp.enemyShip)
-		if (globalState.warp.enemyShip.hullHealth <= 0) then
-			continueWarp(globalState, true)
+		performAttack(player.ship, warp.enemyShip)
+		if (warp.enemyShip.hullHealth <= 0) then
+			continueWarp(true)
 		else
-			performAttack(globalState.warp.enemyShip, globalState.player.ship)
-			if (globalState.player.ship.hullHealth <= 0) then
+			performAttack(warp.enemyShip, player.ship)
+			if (player.ship.hullHealth <= 0) then
 				gameOverScreen()
 				return
 			end
@@ -96,9 +91,9 @@ function hasContraband(player)
 	return false
 end
 
-function enterPirateCheck(globalState)
-	globalState.warp.enemyShip = newShip("llama")
-	globalState.cursor = {
+function enterPirateCheck()
+	warp.enemyShip = newShip("llama")
+	cursor = {
 		id = "pirate",
 		level = 2,
 		options = {
@@ -114,8 +109,8 @@ function enterPirateCheck(globalState)
 	}
 end
 
-function enterCopCheck(globalState)
-	globalState.cursor = {
+function enterCopCheck()
+	cursor = {
 		id = "cop",
 		level = 2,
 		options = {
@@ -131,8 +126,7 @@ function enterCopCheck(globalState)
 	}
 end
 
-function continueWarp(globalState, guaranteeSafe)
-	local warp = globalState.warp
+function continueWarp(guaranteeSafe)
 	local source = warp.source
 	local target = warp.target
 	local copCheckChance
@@ -144,20 +138,20 @@ function continueWarp(globalState, guaranteeSafe)
 		copCheckChance = math.max(source.lawfulRating, target.lawfulRating) * 0.25
 		pirateCheckChance = (1 - math.min(source.lawfulRating, target.lawfulRating)) * 0.25
 	end
-	if (globalState.warp.iter <= globalState.warp.maxIters) then
-		if (math.random() < copCheckChance and hasContraband(globalState.player)) then
-			enterCopCheck(globalState)
+	if (warp.iter <= warp.maxIters) then
+		if (math.random() < copCheckChance and hasContraband(player)) then
+			enterCopCheck()
 		elseif (math.random() < pirateCheckChance) then
-			enterPirateCheck(globalState)
+			enterPirateCheck()
 		else
-			globalState.cursor = nil
-			globalState.player.ship.fuel = globalState.player.ship.fuel - 1
-			globalState.warp.iter = globalState.warp.iter + 1
+			cursor = nil
+			player.ship.fuel = player.ship.fuel - 1
+			warp.iter = warp.iter + 1
 		end
 	else
-		changeCursor(globalState, "buy")
-		globalState.player.planet = target
-		globalState.warp = nil
+		changeCursor("buy")
+		player.planet = target
+		warp = nil
 	end
 end
 
@@ -170,25 +164,23 @@ function calculatePlanetDistance(planet1, planet2)
 	return math.sqrt((y2-y1)*(y2-y1)+(x2-x1)*(x2-x1))
 end
 
-function initiateWarp(globalState)
-	local cursor = globalState.cursor
-	local planet = globalState.player.planet
-	local player = globalState.player
+function initiateWarp()
+	local planet = player.planet
 	local id = getSelection(cursor, 3)
 	local targetPlanet = planetList[id]
 	local distance = calculatePlanetDistance(planet, targetPlanet)
 	local maxIters = math.ceil(distance / 10)
-	globalState.cursor = nil
-	globalState.warp = {
+	cursor = nil
+	warp = {
 		source=planet,
 		target=targetPlanet,
 		maxIters=maxIters,
 		iter=1
 	}
-	continueWarp(globalState, true)
+	continueWarp(true)
 end
 
-function getNeighbors(globalState, planetId)
+function getNeighbors(planetId)
 	local result = {}
 	for i, con in pairs(planetConnections) do
 		if (con[1] == planetId) then
@@ -200,15 +192,15 @@ function getNeighbors(globalState, planetId)
 	return result
 end
 
-function changeCursor(globalState, pageId)
+function changeCursor(pageId)
 	if (pageId == "buy") then
-		globalState.cursor = {
+		cursor = {
 			id = "buy",
 			level = 1,
 			options = {
 				{ "buy", "warp", "services" },
 				{ "Buy All", "Buy 1", "Sell All", "Sell 1" },
-				globalState.player.planet.commodityList
+				player.planet.commodityList
 			},
 			selections = {
 				1,
@@ -217,13 +209,13 @@ function changeCursor(globalState, pageId)
 			}
 		}
 	elseif (pageId == "warp") then
-		globalState.cursor = {
+		cursor = {
 			id = "warp",
 			level = 1,
 			options = {
 				{ "buy", "warp", "services" },
 				{ "Warp Here" },
-				getNeighbors(globalState, globalState.player.planet.name)
+				getNeighbors(player.planet.name)
 			},
 			selections = {
 				2,
@@ -232,7 +224,7 @@ function changeCursor(globalState, pageId)
 			}
 		}
 	else
-		globalState.cursor = {
+		cursor = {
 			id = "services",
 			level = 1,
 			options = {
@@ -252,10 +244,8 @@ function getSelection(cursor, level)
 	return options[cursor.selections[level]]
 end
 
-function transactCommodity(globalState)
-	local cursor = globalState.cursor
-	local planet = globalState.player.planet
-	local player = globalState.player
+function transactCommodity()
+	local planet = player.planet
 	local id = getSelection(cursor, 3)
 	local action = getSelection(cursor, 2)
 	local amount, buyer, seller, unitCost
