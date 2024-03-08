@@ -1,20 +1,20 @@
 
-function printCursor(cursor)
-	local maxOptions = #cursor.options
+function printCursor(page)
+	local maxOptions = #page.options
 	for i=maxOptions, 1, -1 do
-		local optionList = cursor.options[i]
-		if (i == cursor.level) then
+		local optionList = page.options[i]
+		if (i == page.level) then
 			io.write("O  < ")
 		else
 			io.write("   < ")
 		end
-		io.write(optionList[cursor.selections[i]])
+		io.write(optionList[page.selections[i]])
 		print(" >")
 	end
 end
 
 function renderPlanetServicesScreen()
-	local serviceId = getSelection(cursor, 2)
+	local serviceId = getSelection(page, 2)
 	local serviceCost = serviceList[serviceId].cost
 	print("Hull Condition: " .. string.format("%d", math.floor(100 * player.ship.hullHealth / player.ship.hullStrength)) .. "%")
 	print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel))
@@ -23,14 +23,14 @@ function renderPlanetServicesScreen()
 end
 
 function renderPlanetWarpScreen()
-	local id = getSelection(cursor, 3)
+	local id = getSelection(page, 3)
 	local targetPlanet = planetList[id]
 	local distance = calculatePlanetDistance(player.planet, targetPlanet)
 	print("Distance: " .. tostring(distance) .. " Miles")
 end
 
-function renderPlanetBuyScreen(cursor, planet, player)
-	local commodityId = getSelection(cursor, 3)
+function renderPlanetBuyScreen(page, planet, player)
+	local commodityId = getSelection(page, 3)
 	local commodity = commodityList[commodityId]
 	print("Stock: " .. planet.commodities[commodityId])
 	print("Unit Cost: " .. planet.commodityRates[commodityId] * commodity.baseCost)
@@ -43,21 +43,21 @@ function processInput()
 		print(player.planet.name)
 		print("===")
 	end
-	if (cursor.id == "buy") then
-		renderPlanetBuyScreen(cursor, player.planet, player)
-	elseif (cursor.id == "warp") then
+	if (page.id == "buy") then
+		renderPlanetBuyScreen(page, player.planet, player)
+	elseif (page.id == "warp") then
 		renderPlanetWarpScreen()
-	elseif (cursor.id == "services") then
+	elseif (page.id == "services") then
 		renderPlanetServicesScreen()
 	end
-	printCursor(cursor)
+	printCursor(page)
 	io.write("> ")
 	local inputCommand = io.read()
 	onButtonPress(inputCommand)
 end
 
 repeat
-	if (warp ~= nil and cursor == nil) then
+	if (warp ~= nil and page == nil) then
 		continueWarp(false)
 	else
 		processInput()

@@ -11,7 +11,7 @@ function newGame()
 	}
 
 	warp = nil
-	cursor = nil
+	page = nil
 	
 	changeCursor("buy")
 end
@@ -37,7 +37,7 @@ function newShip(shipId)
 end
 
 function purchaseServices()
-	local action = getSelection(cursor, 2)
+	local action = getSelection(page, 2)
 	local cost = serviceList[action].cost
 	if (action == "Repair Ship") then
 		player.ship.hullHealth = player.ship.hullStrength
@@ -49,7 +49,7 @@ function purchaseServices()
 end
 
 function engageEnemy()
-	local action = getSelection(cursor, 2)
+	local action = getSelection(page, 2)
 	if (action == "Flee") then
 		local flightChance = 1 - math.min(0.8, player.ship.speed / warp.enemyShip.speed)
 		if (math.random() < flightChance) then
@@ -89,7 +89,7 @@ end
 
 function enterPirateCheck()
 	warp.enemyShip = newShip("llama")
-	cursor = {
+	page = {
 		id = "pirate",
 		level = 2,
 		options = {
@@ -106,7 +106,7 @@ function enterPirateCheck()
 end
 
 function enterCopCheck()
-	cursor = {
+	page = {
 		id = "cop",
 		level = 2,
 		options = {
@@ -140,7 +140,7 @@ function continueWarp(guaranteeSafe)
 		elseif (math.random() < pirateCheckChance) then
 			enterPirateCheck()
 		else
-			cursor = nil
+			page = nil
 			player.ship.fuel = player.ship.fuel - 1
 			warp.iter = warp.iter + 1
 		end
@@ -162,11 +162,11 @@ end
 
 function initiateWarp()
 	local planet = player.planet
-	local id = getSelection(cursor, 3)
+	local id = getSelection(page, 3)
 	local targetPlanet = planetList[id]
 	local distance = calculatePlanetDistance(planet, targetPlanet)
 	local maxIters = math.ceil(distance / 10)
-	cursor = nil
+	page = nil
 	warp = {
 		source=planet,
 		target=targetPlanet,
@@ -190,7 +190,7 @@ end
 
 function changeCursor(pageId)
 	if (pageId == "buy") then
-		cursor = {
+		page = {
 			id = "buy",
 			level = 1,
 			options = {
@@ -205,7 +205,7 @@ function changeCursor(pageId)
 			}
 		}
 	elseif (pageId == "warp") then
-		cursor = {
+		page = {
 			id = "warp",
 			level = 1,
 			options = {
@@ -220,7 +220,7 @@ function changeCursor(pageId)
 			}
 		}
 	elseif (pageId == "services") then
-		cursor = {
+		page = {
 			id = "services",
 			level = 1,
 			options = {
@@ -233,7 +233,7 @@ function changeCursor(pageId)
 			}
 		}
 	else
-		cursor = {
+		page = {
 			id = "gameOver",
 			level = 1,
 			options = {
@@ -248,15 +248,15 @@ function changeCursor(pageId)
 	end
 end
 
-function getSelection(cursor, level)
-	local options = cursor.options[level]
-	return options[cursor.selections[level]]
+function getSelection(page, level)
+	local options = page.options[level]
+	return options[page.selections[level]]
 end
 
 function transactCommodity()
 	local planet = player.planet
-	local id = getSelection(cursor, 3)
-	local action = getSelection(cursor, 2)
+	local id = getSelection(page, 3)
+	local action = getSelection(page, 2)
 	local amount, buyer, seller, unitCost
 	if (action == "Buy 1") then
 		amount = 1
@@ -289,39 +289,39 @@ function onButtonPress(inputCommand)
 	if (inputCommand == "exit") then
 		exitGame = true
 	elseif (inputCommand == "up") then
-		if (cursor.level < #cursor.options) then
-			cursor.level = cursor.level + 1
+		if (page.level < #page.options) then
+			page.level = page.level + 1
 		end
 	elseif (inputCommand == "down") then
-		if (cursor.level > 1) then
-			cursor.level = cursor.level - 1
+		if (page.level > 1) then
+			page.level = page.level - 1
 		end
 	elseif (inputCommand == "left") then
-		if (cursor.selections[cursor.level] > 1) then
-			cursor.selections[cursor.level] = cursor.selections[cursor.level] - 1
+		if (page.selections[page.level] > 1) then
+			page.selections[page.level] = page.selections[page.level] - 1
 		else
-			cursor.selections[cursor.level] = #cursor.options[cursor.level]
+			page.selections[page.level] = #page.options[page.level]
 		end
-		if (cursor.level == 1) then
-			changeCursor(cursor.options[1][cursor.selections[1]])
+		if (page.level == 1) then
+			changeCursor(page.options[1][page.selections[1]])
 		end
 	elseif (inputCommand == "right") then
-		if (cursor.selections[cursor.level] < #cursor.options[cursor.level]) then
-			cursor.selections[cursor.level] = cursor.selections[cursor.level] + 1
+		if (page.selections[page.level] < #page.options[page.level]) then
+			page.selections[page.level] = page.selections[page.level] + 1
 		else
-			cursor.selections[cursor.level] = 1
+			page.selections[page.level] = 1
 		end
-		if (cursor.level == 1) then
-			changeCursor(cursor.options[1][cursor.selections[1]])
+		if (page.level == 1) then
+			changeCursor(page.options[1][page.selections[1]])
 		end
-	elseif (inputCommand == "a" and cursor.level == 2) then
-		if (cursor.id == "buy") then
+	elseif (inputCommand == "a" and page.level == 2) then
+		if (page.id == "buy") then
 			transactCommodity()
-		elseif (cursor.id == "warp") then
+		elseif (page.id == "warp") then
 			initiateWarp()
-		elseif (cursor.id == "pirate" or cursor.id == "cop") then
+		elseif (page.id == "pirate" or page.id == "cop") then
 			engageEnemy()
-		elseif (cursor.id == "services") then
+		elseif (page.id == "services") then
 			purchaseServices()
 		end
 	elseif (inputCommand == "b") then
