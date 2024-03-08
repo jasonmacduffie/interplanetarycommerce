@@ -12,7 +12,9 @@ myShip = {
 	hullHealth = 25,
 	hullStrength = 25,
 	attack = 10,
-	speed = 10
+	speed = 10,
+	fuel = 10,
+	maxFuel = 10
 }
 
 myPlanetList = {{
@@ -124,7 +126,7 @@ function engageEnemy(globalState)
 	if (action == "Flee") then
 		local flightChance = 1 - math.min(0.8, globalState.ship.speed / globalState.enemyShip.speed)
 		if (math.random() < flightChance) then
-			continueWarp(globalState)
+			continueWarp(globalState, true)
 		else
 			performAttack(globalState.enemyShip, globalState.ship)
 			if (globalState.ship.hullHealth <= 0) then
@@ -134,11 +136,11 @@ function engageEnemy(globalState)
 		end
 	elseif (action == "Surrender") then
 		globalState.player.credits = globalState.player.credits * 0.1
-		continueWarp(globalState)
+		continueWarp(globalState, true)
 	else
 		performAttack(globalState.ship, globalState.enemyShip)
 		if (globalState.enemyShip.hullHealth <= 0) then
-			continueWarp(globalState)
+			continueWarp(globalState, true)
 		else
 			performAttack(globalState.enemyShip, globalState.ship)
 			if (globalState.ship.hullHealth <= 0) then
@@ -199,12 +201,19 @@ function enterCopCheck(globalState)
 	}
 end
 
-function continueWarp(globalState)
+function continueWarp(globalState, guaranteeSafe)
 	local warp = globalState.warp
 	local source = warp.source
 	local target = warp.target
-	local copCheckChance = math.max(source.lawfulRating, target.lawfulRating) * 0.25
-	local pirateCheckChance = (1 - math.min(source.lawfulRating, target.lawfulRating)) * 0.25
+	local copCheckChance
+	local pirateCheckChance
+	if (guaranteeSafe) then
+		copCheckChance = 0
+		pirateCheckChance = 0
+	else
+		copCheckChance = math.max(source.lawfulRating, target.lawfulRating) * 0.25
+		pirateCheckChance = (1 - math.min(source.lawfulRating, target.lawfulRating)) * 0.25
+	end
 	if (globalState.warp.iter <= globalState.warp.maxIters) then
 		if (math.random() < copCheckChance and hasContraband(globalState.player)) then
 			enterCopCheck(globalState)
@@ -212,6 +221,7 @@ function continueWarp(globalState)
 			enterPirateCheck(globalState)
 		else
 			globalState.cursor = nil
+			globalState.ship.fuel = globalState.ship.fuel - 1
 			globalState.warp.iter = globalState.warp.iter + 1
 		end
 	else
@@ -242,7 +252,7 @@ function initiateWarp(cursor, planet, player)
 		maxIters=maxIters,
 		iter=1
 	}
-	continueWarp(globalState)
+	continueWarp(globalState, true)
 end
 
 function getNeighbors(globalState, planetId)
@@ -439,7 +449,7 @@ end
 
 repeat
 	if (globalState.warp ~= nil and globalState.cursor == nil) then
-		continueWarp(globalState)
+		continueWarp(globalState, false)
 	else
 		processInput()
 	end
