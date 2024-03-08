@@ -11,3 +11,10 @@ build/tic80spacetrader.lua: header.lua space-trader.lua tic80-loop.lua data.lua
 
 install:
 	cp build/tic80spacetrader.lua ~/.local/share/com.nesbox.tic/TIC-80/tic80spacetrader.lua
+
+cli: build/cli-game.lua
+
+build/cli-game.lua: constants.lua space-trader.lua
+	echo "Building cli-game.lua"
+	mkdir -p build
+	cat constants.lua space-trader.lua > build/cli-game.lua
