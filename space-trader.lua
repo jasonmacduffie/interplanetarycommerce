@@ -1,7 +1,7 @@
 
 function newGame()
 	player = {
-		credits = 0,
+		credits = 1000,
 		commodities = {
 			ore = 0,
 			medical = 0
@@ -294,12 +294,12 @@ function transactCommodity()
 		amount = 1
 		buyer = planet
 		seller = player
-		unitCost = planet.commodityRates[id] * commodityList[id].baseCost * resaleFactor
+		unitCost = planet.commodityRates[id] * commodityList[id].baseCost * commodityResaleFactor
 	else
 		amount = player.commodities[id]
 		buyer = planet
 		seller = player
-		unitCost = planet.commodityRates[id] * commodityList[id].baseCost * resaleFactor
+		unitCost = planet.commodityRates[id] * commodityList[id].baseCost * commodityResaleFactor
 	end
 	if (buyer.credits >= unitCost * amount and seller.commodities[id] >= amount) then
 		buyer.commodities[id] = buyer.commodities[id] + amount

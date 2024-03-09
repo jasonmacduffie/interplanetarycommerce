@@ -1,6 +1,7 @@
 
 shipList = {{
 		model = "llama",
+		cost = 10000,
 		hullStrength = 25,
 		attack = 10,
 		speed = 10,
@@ -157,4 +158,5 @@ for i, service in pairs(serviceList) do
 	serviceList[service.id] = service
 end
 
-resaleFactor = 0.5
+commodityResaleFactor = 0.5
+shipResaleFactor = 0.5
