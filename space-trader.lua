@@ -333,7 +333,11 @@ function onButtonPress(inputCommand)
 			page.level = page.level + 1
 		end
 	elseif (inputCommand == "down") then
-		if (page.level > 1) then
+		local minLevel = 1
+		if (#page.options[1] <= 1) then
+			minLevel = 2
+		end
+		if (page.level > minLevel) then
 			page.level = page.level - 1
 		end
 	elseif (inputCommand == "left") then
