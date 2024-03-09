@@ -39,6 +39,13 @@ function newShip(shipId)
 	return result
 end
 
+function performSystemAction()
+	local action = getSelection(page, 2)
+	if (action == "Save Game") then
+		writeSave()
+	end
+end
+
 function purchaseServices()
 	local action = getSelection(page, 2)
 	local cost = serviceList[action].cost
@@ -336,6 +343,8 @@ function attemptAction()
 		actionSuccessful, msg = purchaseServices()
 	elseif (page.id == "Game Over") then
 		actionSuccessful, msg = newGame()
+	elseif (page.id == "System") then
+		actionSuccessful, msg = performSystemAction()
 	end
 	return actionSuccessful, msg
 end
