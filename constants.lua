@@ -71,17 +71,17 @@ end
 
 serviceList = {
 	{
-		id = "Repair Ship",
+		name = "Repair Ship",
 		cost = 100
 	},
 	{
-		id = "Refuel Ship",
+		name = "Refuel Ship",
 		cost = 102
 	}
 }
 
 for i, service in pairs(serviceList) do
-	serviceList[service.id] = service
+	serviceList[service.name] = service
 end
 
 planetList = {
