@@ -34,7 +34,7 @@ function continueGame(initVals)
 		player.commodities[commodity.name] = initVals[i+1]
 	end
 
-	player.ship = newShip(shipIdFromCode(initVals[11])
+	player.ship = newShip(shipList[initVals[11]])
 	player.planet = planetList[initVals[12]]
 end
 

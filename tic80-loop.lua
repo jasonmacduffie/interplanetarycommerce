@@ -1,4 +1,21 @@
 
+function writeSave()
+	local saveVals = {}
+
+	saveVals[1] = player.credits
+	for i=2,10 do
+		local commodityId = commodityList[i].name
+		saveVals[i] = player.commodities[commodityId]
+	end
+
+	saveVals[11] = shipList[player.ship.model][code]
+	saveVals[12] = player.planet.code
+
+	for i, val in ipairs(saveVals) do
+		pmem(i, val)
+	end
+end
+
 function renderPage(pageId)
 	cls(13)
 
