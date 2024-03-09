@@ -4,6 +4,19 @@ function renderPage(pageId)
 
 	if (page == nil) then return end
 
+	local lrArrowHeight
+	if (page.level == 1) then
+		lrArrowHeight = 110
+	elseif (page.level == 2) then
+		lrArrowHeight = 85
+	else
+		lrArrowHeight = 60
+	end
+
+	spr(481, 20, lrArrowHeight, 0, 2, 0, 0, 1, 1)
+	spr(480, 36, lrArrowHeight, 0, 2, 0, 0, 1, 1)
+	spr(480, 188, lrArrowHeight, 0, 2, 1, 0, 1, 1)
+
 	if (page.id == "buy") then
 		local commodityId = getSelection(page, 3)
 		local commodity = commodityList[commodityId]
