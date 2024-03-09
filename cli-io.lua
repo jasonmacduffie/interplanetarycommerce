@@ -39,11 +39,18 @@ function renderPlanetBuyScreen()
 end
 
 function processInput()
-	if (warp == nil) then
+	if (not gameLoaded) then
+		newGame()
+		gameLoaded = true
+	end
+
+	if (warp == nil and player ~= nil and player.planet ~= nil) then
 		print(player.planet.name)
 		print("===")
 	end
-	if (page.id == "Commodities") then
+	if (page == nil) then
+		return
+	elseif (page.id == "Commodities") then
 		renderPlanetBuyScreen()
 	elseif (page.id == "Warp") then
 		renderPlanetWarpScreen()
