@@ -16,52 +16,62 @@ end
 commodityList = {
 	{
 		name = "Water",
-		baseCost = 100,
+		baseCost = 50,
+		baseStock = 30,
 		legal = true
 	},
 	{
 		name = "Furs",
-		baseCost = 100,
+		baseCost = 300,
+		baseStock = 30,
 		legal = true
 	},
 	{
 		name = "Food",
 		baseCost = 100,
+		baseStock = 60,
 		legal = true
 	},
 	{
 		name = "Ore",
-		baseCost = 100,
+		baseCost = 500,
+		baseStock = 30,
 		legal = true
 	},
 	{
 		name = "Games",
-		baseCost = 100,
+		baseCost = 200,
+		baseStock = 10,
 		legal = true
 	},
 	{
 		name = "Guns",
-		baseCost = 100,
+		baseCost = 900,
+		baseStock = 30,
 		legal = true
 	},
 	{
 		name = "Medicine",
-		baseCost = 100,
+		baseCost = 500,
+		baseStock = 30,
 		legal = true
 	},
 	{
-		name = "Technology",
-		baseCost = 100,
+		name = "Computers",
+		baseCost = 800,
+		baseStock = 60,
 		legal = true
 	},
 	{
 		name = "Narcotics",
-		baseCost = 100,
+		baseCost = 2500,
+		baseStock = 10,
 		legal = true
 	},
 	{
-		name = "Robots",
-		baseCost = 100,
+		name = "Machinery",
+		baseCost = 1000,
+		baseStock = 30,
 		legal = true
 	}
 }
@@ -162,7 +172,7 @@ for i, planet in ipairs(planetList) do
 	for j, commodity in ipairs(commodityList) do
 		table.insert(planet.commodityList, commodity.name)
 		planet.commodityRates[commodity.name] = 1
-		planet.commodities[commodity.name] = 10
+		planet.commodities[commodity.name] = commodity.baseStock
 	end
 end
 
