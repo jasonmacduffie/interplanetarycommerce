@@ -200,33 +200,12 @@ end
 
 function enterPirateCheck()
 	warp.enemyShip = newShip("Llama")
-	page = {
-		id = "Pirate Encounter",
-		level = 2,
-		options = {
-			{ "Pirate Encounter" },
-			{ "Flee", "Surrender", "Attack" }
-		},
-		selections = {
-			1,
-			1
-		}
-	}
+	changeCursor("Pirate Encounter")
 end
 
 function enterCopCheck()
-	page = {
-		id = "Cop Encounter",
-		level = 2,
-		options = {
-			{ "Cop Encounter" },
-			{ "Flee", "Surrender", "Attack" }
-		},
-		selections = {
-			1,
-			1
-		}
-	}
+	warp.enemyShip = newShip("Llama")
+	changeCursor("Cop Encounter")
 end
 
 function continueWarp(guaranteeSafe)
@@ -372,6 +351,32 @@ function changeCursor(pageId)
 			},
 			selections = {
 				5,
+				1
+			}
+		}
+	elseif (pageId == "Pirate Encounter") then
+		page = {
+			id = "Pirate Encounter",
+			level = 2,
+			options = {
+				{ "Pirate Encounter" },
+				{ "Flee", "Surrender", "Attack" }
+			},
+			selections = {
+				1,
+				1
+			}
+		}
+	elseif (pageId == "Cop Encounter") then
+		page = {
+			id = "Cop Encounter",
+			level = 2,
+			options = {
+				{ "Cop Encounter" },
+				{ "Flee", "Surrender", "Attack" }
+			},
+			selections = {
+				1,
 				1
 			}
 		}
