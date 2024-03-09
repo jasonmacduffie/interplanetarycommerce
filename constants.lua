@@ -1,13 +1,177 @@
 
-shipList = {{
-		model = "llama",
+shipList = {
+{
+		model = "Llama",
 		cost = 10000,
 		hullStrength = 25,
 		attack = 10,
 		speed = 10,
 		maxFuel = 10,
 		code = 1
-}}
+},
+{
+		model = "Schroedinger",
+		cost = 15000,
+		hullStrength = 25,
+		attack = 5,
+		speed = 11,
+		maxFuel = 30,
+		code = 2
+},
+{
+		model = "Hyena",
+		cost = 21000,
+		hullStrength = 64,
+		attack = 3,
+		speed = 0,
+		maxFuel = 10,
+		code = 3
+},
+{
+		model = "Shark",
+		cost = 25000,
+		hullStrength = 77,
+		attack = 4,
+		speed = 0,
+		maxFuel = 10,
+		code = 4
+},
+{
+		model = "Vendetta",
+		cost = 30000,
+		hullStrength = 93,
+		attack = 5,
+		speed = 0,
+		maxFuel = 10,
+		code = 5
+},
+{
+		model = "Koala",
+		cost = 37000,
+		hullStrength = 112,
+		attack = 6,
+		speed = 0,
+		maxFuel = 10,
+		code = 6
+},
+{
+		model = "Lancelot",
+		cost = 45000,
+		hullStrength = 135,
+		attack = 7,
+		speed = 0,
+		maxFuel = 10,
+		code = 7
+},
+{
+		model = "Ancestor",
+		cost = 53000,
+		hullStrength = 163,
+		attack = 9,
+		speed = 0,
+		maxFuel = 10,
+		code = 8
+},
+{
+		model = "Gawain",
+		cost = 64000,
+		hullStrength = 196,
+		attack = 10,
+		speed = 0,
+		maxFuel = 10,
+		code = 9
+},
+{
+		model = "Quicksilver",
+		cost = 78000,
+		hullStrength = 237,
+		attack = 13,
+		speed = 0,
+		maxFuel = 10,
+		code = 10
+},
+{
+		model = "Phalanx",
+		cost = 94000,
+		hullStrength = 285,
+		attack = 15,
+		speed = 0,
+		maxFuel = 10,
+		code = 11
+},
+{
+		model = "Mule",
+		cost = 110000,
+		hullStrength = 344,
+		attack = 19,
+		speed = 0,
+		maxFuel = 10,
+		code = 12
+},
+{
+		model = "Admonisher",
+		cost = 130000,
+		hullStrength = 414,
+		attack = 22,
+		speed = 0,
+		maxFuel = 10,
+		code = 13
+},
+{
+		model = "Rhino",
+		cost = 160000,
+		hullStrength = 499,
+		attack = 27,
+		speed = 0,
+		maxFuel = 10,
+		code = 14
+},
+{
+		model = "Starbridge",
+		cost = 200000,
+		hullStrength = 601,
+		attack = 33,
+		speed = 0,
+		maxFuel = 10,
+		code = 15
+},
+{
+		model = "Pacifier",
+		cost = 240000,
+		hullStrength = 724,
+		attack = 40,
+		speed = 0,
+		maxFuel = 10,
+		code = 16
+},
+{
+		model = "Vigilance",
+		cost = 290000,
+		hullStrength = 873,
+		attack = 48,
+		speed = 0,
+		maxFuel = 10,
+		code = 17
+},
+{
+		model = "Zebra",
+		cost = 340000,
+		hullStrength = 1052,
+		attack = 58,
+		speed = 1,
+		maxFuel = 10,
+		code = 18
+},
+{
+		model = "Kestrel",
+		cost = 420000,
+		hullStrength = 1267,
+		attack = 70,
+		speed = 1,
+		maxFuel = 10,
+		code = 19
+}
+}
 
 for i, ship in ipairs(shipList) do
 	shipList[ship.model] = ship
@@ -112,7 +276,7 @@ sun = {
 planetList = {
 {
 	name = "Mercury",
-	shipyard = { "llama", "vulture", "hydra" },
+	shipyard = { "Llama", "Hyena", "Shark" },
 	startingCoordinates = { x = 100, y = 100 },
 	lawfulRating = 0.5,
 	code = 1,
@@ -120,7 +284,7 @@ planetList = {
 },
 {
 	name = "Venus",
-	shipyard = { "llama", "vulture", "hydra" },
+	shipyard = { "Llama", "Hyena", "Shark" },
 	startingCoordinates = { x = 122, y = 122 },
 	lawfulRating = 0.75,
 	code = 2,
@@ -128,7 +292,7 @@ planetList = {
 }, 
 {
 	name = "Earth",
-	shipyard = { "llama", "vulture", "hydra" },
+	shipyard = { "Llama", "Hyena", "Shark" },
 	startingCoordinates = { x = 140, y = 140 },
 	lawfulRating = 0.9,
 	code = 3,
@@ -136,7 +300,7 @@ planetList = {
 },
 {
 	name = "Mars",
-	shipyard = { "llama", "vulture", "hydra" },
+	shipyard = { "Llama", "Hyena", "Shark" },
 	startingCoordinates = { x = 174, y = 174 },
 	lawfulRating = 0.85,
 	code = 4,
@@ -144,7 +308,7 @@ planetList = {
 },
 {
 	name = "Jupiter",
-	shipyard = { "llama", "vulture", "hydra" },
+	shipyard = { "Llama", "Hyena", "Shark" },
 	startingCoordinates = { x = 416, y = 416 },
 	lawfulRating = 0.5,
 	code = 5,
@@ -152,7 +316,7 @@ planetList = {
 },
 {
 	name = "Saturn",
-	shipyard = { "llama", "vulture", "hydra" },
+	shipyard = { "Llama", "Hyena", "Shark" },
 	startingCoordinates = { x = 800, y = 800 },
 	lawfulRating = 0.3,
 	code = 6,
