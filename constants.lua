@@ -97,42 +97,48 @@ planetList = {
 	shipyard = { "llama", "vulture", "hydra" },
 	coordinates = { x = 100, y = 100 },
 	lawfulRating = 0.5,
-	code = 1
+	code = 1,
+	yearTime = 88
 },
 {
 	name = "Venus",
 	shipyard = { "llama", "vulture", "hydra" },
 	coordinates = { x = 122, y = 122 },
 	lawfulRating = 0.75,
-	code = 2
+	code = 2,
+	yearTime = 225
 }, 
 {
 	name = "Earth",
 	shipyard = { "llama", "vulture", "hydra" },
 	coordinates = { x = 140, y = 140 },
 	lawfulRating = 0.9,
-	code = 3
+	code = 3,
+	yearTime = 365
 },
 {
 	name = "Mars",
 	shipyard = { "llama", "vulture", "hydra" },
 	coordinates = { x = 174, y = 174 },
 	lawfulRating = 0.85,
-	code = 4
+	code = 4,
+	yearTime = 687
 },
 {
 	name = "Jupiter",
 	shipyard = { "llama", "vulture", "hydra" },
 	coordinates = { x = 416, y = 416 },
 	lawfulRating = 0.5,
-	code = 5
+	code = 5,
+	yearTime = 4333
 },
 {
 	name = "Saturn",
 	shipyard = { "llama", "vulture", "hydra" },
 	coordinates = { x = 800, y = 800 },
 	lawfulRating = 0.3,
-	code = 6
+	code = 6,
+	yearTime = 10756
 }
 }
 
