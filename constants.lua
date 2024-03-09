@@ -126,10 +126,13 @@ planetList = {
 for i, planet in pairs(planetList) do
 	planetList[planet.name] = planet
 	planet.credits = 1e100
-	planet.commodityList = commodityList
+	planet.commodityList = {}
+	planet.commodities = {}
 	planet.commodityRates = {}
 	for j, commodity in pairs(commodityList) do
+		table.insert(planet.commodityList, commodity.name)
 		planet.commodityRates[commodity.name] = 1
+		planet.commodities[commodity.name] = 10
 	end
 end
 

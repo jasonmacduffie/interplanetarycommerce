@@ -2,13 +2,14 @@
 function newGame()
 	player = {
 		credits = 1000,
-		commodities = {
-			ore = 0,
-			medical = 0
-		},
+		commodities = {},
 		ship = newShip("llama"),
 		planet = planetList[1]
 	}
+
+	for i, commodity in pairs(commodityList) do
+		player.commodities[commodity.name] = 0
+	end
 
 	warp = nil
 	page = nil
