@@ -88,8 +88,8 @@ function engageEnemy()
 		else
 			performAttack(warp.enemyShip, player.ship)
 			if (player.ship.hullHealth <= 0) then
-				gameOverScreen()
-				return
+				changeCursor("Game Over")
+				return true
 			end
 		end
 	end
@@ -112,11 +112,9 @@ function enterPirateCheck()
 		level = 2,
 		options = {
 			{ "Pirate Encounter" },
-			{ "Flee", "Surrender", "Attack" },
-			{ "Pirate Encounter" }
+			{ "Flee", "Surrender", "Attack" }
 		},
 		selections = {
-			1,
 			1,
 			1
 		}
@@ -129,11 +127,9 @@ function enterCopCheck()
 		level = 2,
 		options = {
 			{ "Cop Encounter" },
-			{ "Flee", "Surrender", "Attack" },
-			{ "Cop Encounter" }
+			{ "Flee", "Surrender", "Attack" }
 		},
 		selections = {
-			1,
 			1,
 			1
 		}
@@ -255,10 +251,10 @@ function changeCursor(pageId)
 				1
 			}
 		}
-	else
+	elseif (pageId == "Game Over") then
 		page = {
 			id = "Game Over",
-			level = 1,
+			level = 2,
 			options = {
 				{ "Game Over" },
 				{ "Try Again" }
