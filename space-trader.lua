@@ -302,12 +302,14 @@ function getNeighbors(planetId)
 end
 
 function changeCursor(pageId)
+	local planetOptions = { "Commodities", "Warp", "Services", "Shipyard", "System" }
+
 	if (pageId == "Commodities") then
 		page = {
 			id = "Commodities",
 			level = 1,
 			options = {
-				{ "Commodities", "Warp", "Services", "System" },
+				planetOptions,
 				{ "Buy Max", "Buy 1", "Sell Max", "Sell 1" },
 				player.planet.commodityList
 			},
@@ -322,7 +324,7 @@ function changeCursor(pageId)
 			id = "Warp",
 			level = 1,
 			options = {
-				{ "Commodities", "Warp", "Services", "System" },
+				planetOptions,
 				{ "Warp Here" },
 				getNeighbors(player.planet.name)
 			},
@@ -337,7 +339,7 @@ function changeCursor(pageId)
 			id = "Services",
 			level = 1,
 			options = {
-				{ "Commodities", "Warp", "Services", "System" },
+				planetOptions,
 				{ "Repair Ship", "Refuel Ship", "Sleep 1 Night", "Sleep 10 Nights" }
 			},
 			selections = {
@@ -358,16 +360,31 @@ function changeCursor(pageId)
 				1
 			}
 		}
+	elseif (pageId == "Shipyard") then
+		page = {
+			id = "Shipyard",
+			level = 1,
+			options = {
+				planetOptions,
+				{ "Buy Ship" },
+				player.planet.shipyard
+			},
+			selections = {
+				4,
+				1,
+				1
+			}
+		}
 	elseif (pageId == "System") then
 		page = {
 			id = "System",
 			level = 1,
 			options = {
-				{ "Commodities", "Warp", "Services", "System" },
+				planetOptions,
 				{ "Save Game", "Exit Game", "New Game" }
 			},
 			selections = {
-				4,
+				5,
 				1
 			}
 		}
