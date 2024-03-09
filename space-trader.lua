@@ -80,14 +80,24 @@ function revolvePlanet(planet, days)
 	planet.coordinates.y = y2
 end
 
-function passDays(numDays)
-	for j=1,numDays do
-		for i, planet in ipairs(planetList) do
-			revolvePlanet(planet, 1)
+function updateCommodityRates(planet, days)
+	local updateProbability = 1 - (0.8409 ^ days)
+	for i, commodity in ipairs(commodityList) do
+		if (math.random() < updateProbability) then
+			local newRate = 3 ^ (math.random() * 2 - 1)
+			local newAmount = math.floor((3 ^ (math.random() * 2 - 1)) * commodity.baseStock)
+			planet.commodityRates[commodity.name] = newRate
+			planet.commodities[commodity.name] = newAmount
 		end
-
-		absoluteDay = absoluteDay + 1
 	end
+end
+
+function passDays(numDays)
+	for i, planet in ipairs(planetList) do
+		revolvePlanet(planet, numDays)
+		updateCommodityRates(planet, numDays)
+	end
+	absoluteDay = absoluteDay + numDays
 end
 
 function newShip(shipId)
