@@ -1,32 +1,36 @@
 
+function renderPage(pageId)
+	if (page.id == "buy") then
+		return 1
+	elseif (page.id == "warp") then
+		return 2
+	elseif (page.id == "services") then
+		return 3
+	end
+end
+
 t=0
 
 function TIC()
 	if btnp(0) then
-		onButtonpress("up")
+		onButtonPress("up")
 	elseif btnp(1) then
-		onButtonpress("down")
+		onButtonPress("down")
 	elseif btnp(2) then
-		onButtonpress("left")
+		onButtonPress("left")
 	elseif btnp(3) then
-		onButtonpress("right")
+		onButtonPress("right")
 	elseif btnp(4) then
-		onButtonpress("a")
+		onButtonPress("a")
 	elseif btnp(5) then
-		onButtonpress("b")
+		onButtonPress("b")
 	elseif btnp(6) then
-		onButtonpress("x")
+		onButtonPress("x")
 	elseif btnp(7) then
-		onButtonpress("y")
+		onButtonPress("y")
 	end
 
-	if (page.id == "buy") then
-		renderPlanetBuyScreen()
-	elseif (page.id == "warp") then
-		renderPlanetWarpScreen()
-	elseif (page.id == "services") then
-		renderPlanetServicesScreen()
-	end
+	renderPage()
 
 	if (exitGame) then
 		exit()
