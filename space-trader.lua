@@ -51,6 +51,8 @@ function tryContinueGame(initVals)
 	player.ship = newShip(shipList[initVals[12]].model)
 	player.planet = planetList[initVals[13]]
 
+	absoluteDay = 1
+
 	local days = initVals[14]
 	passDays(days)
 
@@ -465,22 +467,22 @@ function transactCommodity()
 		amount = 1
 		buyer = player
 		seller = planet
-		unitCost = planet.commodityRates[id] * commodityList[id].baseCost
+		unitCost = math.floor(planet.commodityRates[id] * commodityList[id].baseCost)
 	elseif (action == "Buy Max") then
 		buyer = player
 		seller = planet
-		unitCost = planet.commodityRates[id] * commodityList[id].baseCost
+		unitCost = math.floor(planet.commodityRates[id] * commodityList[id].baseCost)
 		amount = math.floor(buyer.credits / unitCost)
 	elseif (action == "Sell 1") then
 		amount = 1
 		buyer = planet
 		seller = player
-		unitCost = planet.commodityRates[id] * commodityList[id].baseCost * commodityResaleFactor
+		unitCost = math.floor(planet.commodityRates[id] * commodityList[id].baseCost * commodityResaleFactor)
 	else
 		amount = math.max(1, player.commodities[id])
 		buyer = planet
 		seller = player
-		unitCost = planet.commodityRates[id] * commodityList[id].baseCost * commodityResaleFactor
+		unitCost = math.floor(planet.commodityRates[id] * commodityList[id].baseCost * commodityResaleFactor)
 	end
 	if (buyer.credits < unitCost * amount) then
 		return false, "You do not have the required credits."
