@@ -29,7 +29,9 @@ end
 t=0
 
 function TIC()
-	if btnp(0) then
+	if (warp ~= nil and page == nil) then
+		continueWarp(false)
+	elseif btnp(0) then
 		onButtonPress("up")
 	elseif btnp(1) then
 		onButtonPress("down")
