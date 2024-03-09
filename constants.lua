@@ -86,6 +86,11 @@ for i, service in ipairs(serviceList) do
 	serviceList[service.name] = service
 end
 
+sun = {
+	name = "Sun",
+	coordinates = { x = 79, y = 79 }
+}
+
 planetList = {
 {
 	name = "Mercury",
