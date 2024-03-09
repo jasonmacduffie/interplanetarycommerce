@@ -562,6 +562,5 @@ function onButtonPress(inputCommand)
 	end
 end
 
-math.randomseed(12345)
 exitGame = false
 gameLoaded = false
