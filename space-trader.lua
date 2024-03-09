@@ -1,5 +1,14 @@
 
+function initializeGlobals()
+	player = { commodities = {} }
+
+	warp = nil
+	page = nil
+end
+
 function newGame()
+	initializeGlobals()
+
 	player = {
 		credits = 1000,
 		commodities = {},
@@ -11,9 +20,6 @@ function newGame()
 		player.commodities[commodity.name] = 0
 	end
 
-	warp = nil
-	page = nil
-	
 	changeCursor("Commodities")
 
 	return true
