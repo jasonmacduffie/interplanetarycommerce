@@ -29,6 +29,10 @@ function renderPage(pageId)
 		end
 	end
 
+	if (warp == nil) then
+		print("Planet: " .. player.planet.name, 150, 10)
+	end
+
 	if (page.id == "Commodities") then
 		local commodityId = getSelection(page, 3)
 		local commodity = commodityList[commodityId]
