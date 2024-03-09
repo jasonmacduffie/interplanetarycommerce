@@ -4,6 +4,7 @@ function initializeGlobals()
 
 	warp = nil
 	page = nil
+	absoluteDay = nil
 end
 
 function newGame()
@@ -21,6 +22,13 @@ function newGame()
 	end
 
 	changeCursor("Commodities")
+
+	for i, planet in ipairs(planetList) do
+		planet.coordinates.x = planet.startingCoordinates.x
+		planet.coordinates.y = planet.startingCoordinates.y
+	end
+
+	absoluteDay = 1
 
 	return true
 end
@@ -41,6 +49,9 @@ function tryContinueGame(initVals)
 
 	player.ship = newShip(shipList[initVals[12]].model)
 	player.planet = planetList[initVals[13]]
+
+	local days = initVals[14]
+	passDays(days)
 
 	changeCursor("Commodities")
 
@@ -74,6 +85,8 @@ function passDays(numDays)
 		for i, planet in ipairs(planetList) do
 			revolvePlanet(planet, 1)
 		end
+
+		absoluteDay = absoluteDay + 1
 	end
 end
 

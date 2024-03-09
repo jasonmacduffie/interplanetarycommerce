@@ -11,6 +11,7 @@ function writeSave()
 
 	saveVals[12] = shipList[player.ship.model].code
 	saveVals[13] = player.planet.code
+	saveVals[14] = absoluteDay
 
 	for i, val in ipairs(saveVals) do
 		pmem(i, val)
