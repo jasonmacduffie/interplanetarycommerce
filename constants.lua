@@ -126,15 +126,53 @@ local planetConnections = {
 
 commodityList = {
 	{
-		id = "ore",
+		name = "Water",
+		baseCost = 100,
+		legal = true
+	},
+	{
+		name = "Furs",
+		baseCost = 100,
+		legal = true
+	},
+	{
+		name = "Food",
+		baseCost = 100,
+		legal = true
+	},
+	{
 		name = "Ore",
 		baseCost = 100,
 		legal = true
 	},
 	{
-		id = "medical",
-		name = "Medical Supplies",
-		baseCost = 1000,
+		name = "Games",
+		baseCost = 100,
+		legal = true
+	},
+	{
+		name = "Guns",
+		baseCost = 100,
+		legal = true
+	},
+	{
+		name = "Medicine",
+		baseCost = 100,
+		legal = true
+	},
+	{
+		name = "Technology",
+		baseCost = 100,
+		legal = true
+	},
+	{
+		name = "Narcotics",
+		baseCost = 100,
+		legal = true
+	},
+	{
+		name = "Robots",
+		baseCost = 100,
 		legal = true
 	}
 }
