@@ -25,17 +25,22 @@ function newGame()
 	return true
 end
 
-function continueGame(initVals)
+function tryContinueGame(initVals)
 	initializeGlobals()
 
-	player.credits = initVals[1]
-
-	for i, commodity in ipairs(commodityList) do
-		player.commodities[commodity.name] = initVals[i+1]
+	if (initVals[1] ~= 101) then
+		newGame()
+		return
 	end
 
-	player.ship = newShip(shipList[initVals[11]])
-	player.planet = planetList[initVals[12]]
+	player.credits = initVals[2]
+
+	for i, commodity in ipairs(commodityList) do
+		player.commodities[commodity.name] = initVals[i+2]
+	end
+
+	player.ship = newShip(shipList[initVals[12]])
+	player.planet = planetList[initVals[13]]
 end
 
 function performAttack(ship1, ship2)
@@ -413,6 +418,6 @@ function onButtonPress(inputCommand)
 	end
 end
 
-newGame()
 math.randomseed(12345)
 exitGame = false
+gameLoaded = false
