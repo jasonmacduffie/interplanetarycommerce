@@ -65,6 +65,18 @@ function performAttack(ship1, ship2)
 	end
 end
 
+function checkPlanetNews(planet)
+	local result = {}
+	for i, commodity in ipairs(commodityList) do
+		if (planet.commodityRates[commodity.name] < 0.67) then
+			table.insert(result, commodity.cheapText)
+		elseif (planet.commodityRates[commodity.name] > 1.5) then
+			table.insert(result, commodity.expensiveText)
+		end
+	end
+	return result
+end
+
 function revolvePlanet(planet, days)
 	local distance = calculatePlanetDistance(planet, sun)
 	local x1 = planet.coordinates.x
