@@ -39,8 +39,12 @@ function tryContinueGame(initVals)
 		player.commodities[commodity.name] = initVals[i+2]
 	end
 
-	player.ship = newShip(shipList[initVals[12]])
+	player.ship = newShip(shipList[initVals[12]].model)
 	player.planet = planetList[initVals[13]]
+
+	changeCursor("Commodities")
+
+	return true
 end
 
 function performAttack(ship1, ship2)

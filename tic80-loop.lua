@@ -5,11 +5,11 @@ function writeSave()
 	saveVals[1] = 101
 	saveVals[2] = player.credits
 	for i=3,11 do
-		local commodityId = commodityList[i].name
+		local commodityId = commodityList[i-2].name
 		saveVals[i] = player.commodities[commodityId]
 	end
 
-	saveVals[12] = shipList[player.ship.model][code]
+	saveVals[12] = shipList[player.ship.model].code
 	saveVals[13] = player.planet.code
 
 	for i, val in ipairs(saveVals) do
