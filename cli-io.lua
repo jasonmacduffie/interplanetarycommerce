@@ -13,6 +13,20 @@ function printCursor(page)
 	end
 end
 
+function renderPlanetShipyardScreen()
+	local shipId = getSelection(page, 3)
+	local cost = shipList[shipId].cost
+	local tradeInCredit = shipResaleFactor * player.ship.cost
+	print("Current ship: " .. shipId)
+	print("Current ship trade-in credit: " .. string.format("%d", tradeInCredit))
+	print("New ship cost: " .. string.format("%d", cost))
+	if (tradeInCredit - cost <= 0) then
+		print("Total cost: " .. string.format("%d", cost - tradeInCredit))
+	else
+		print("Total credit: " .. string.format("%d", tradeInCredit - cost))
+	end
+end
+
 function renderPlanetServicesScreen()
 	local serviceId = getSelection(page, 2)
 	local serviceCost = serviceList[serviceId].cost
@@ -56,6 +70,8 @@ function processInput()
 		renderPlanetWarpScreen()
 	elseif (page.id == "Services") then
 		renderPlanetServicesScreen()
+	elseif (page.id == "Shipyard") then
+		renderPlanetShipyardScreen()
 	end
 	printCursor(page)
 	io.write("> ")
