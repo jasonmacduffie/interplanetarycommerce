@@ -57,7 +57,7 @@ function renderPage(pageId)
 		print("Hull Condition: " .. string.format("%d", math.floor(100 * player.ship.hullHealth / player.ship.hullStrength)) .. "%", 10, 10)
 		print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel), 10, 20)
 		print("Service Cost: " .. tostring(serviceCost), 10, 30)
-		print("Credits: " .. player.credits, 10, 40)
+		print("Credits: " .. string.format("%d", math.floor(player.credits)), 10, 40)
 	end
 end
 

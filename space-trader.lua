@@ -214,7 +214,7 @@ function changeCursor(pageId)
 			level = 1,
 			options = {
 				{ "Commodities", "Warp", "Services", "System" },
-				{ "Buy All", "Buy 1", "Sell All", "Sell 1" },
+				{ "Buy Max", "Buy 1", "Sell Max", "Sell 1" },
 				player.planet.commodityList
 			},
 			selections = {
@@ -295,11 +295,11 @@ function transactCommodity()
 		buyer = player
 		seller = planet
 		unitCost = planet.commodityRates[id] * commodityList[id].baseCost
-	elseif (action == "Buy All") then
-		amount = math.max(1, planet.commodities[id])
+	elseif (action == "Buy Max") then
 		buyer = player
 		seller = planet
 		unitCost = planet.commodityRates[id] * commodityList[id].baseCost
+		amount = math.floor(buyer.credits / unitCost)
 	elseif (action == "Sell 1") then
 		amount = 1
 		buyer = planet
