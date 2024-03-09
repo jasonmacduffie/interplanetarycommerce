@@ -54,6 +54,27 @@ function performAttack(ship1, ship2)
 	end
 end
 
+function revolvePlanet(planet, days)
+	local distance = calculatePlanetDistance(planet, sun)
+	local x1 = planet.coordinates.x
+	local y1 = planet.coordinates.y
+	local centerX = sun.coordinates.x
+	local centerY = sun.coordinates.y
+	local deltaTheta = 6.283185307179586 * (days / planet.yearTime)
+	local theta1 = math.atan((y1 - centerY) / (x1 - centerX))
+	local theta2 = theta1 + deltaTheta
+	local y2 = distance * math.sin(theta2)
+	local x2 = distance * math.cos(theta2)
+	planet.coordinates.x = x2
+	planet.coordinates.y = y2
+end
+
+function passOneDay()
+	for i, planet in ipairs(planetList) do
+		revolvePlanet(planet, 1)
+	end
+end
+
 function newShip(shipId)
 	local result = {}
 	local proto = shipList[shipId]
@@ -220,6 +241,7 @@ function initiateWarp()
 	local distance = calculatePlanetDistance(planet, targetPlanet)
 	local maxIters = math.ceil(distance / 10)
 	if (player.ship.fuel >= maxIters) then
+		passOneDay()
 		page = nil
 		warp = {
 			source=planet,
