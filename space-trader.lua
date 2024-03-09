@@ -170,15 +170,19 @@ function initiateWarp()
 	local targetPlanet = planetList[id]
 	local distance = calculatePlanetDistance(planet, targetPlanet)
 	local maxIters = math.ceil(distance / 10)
-	page = nil
-	warp = {
-		source=planet,
-		target=targetPlanet,
-		maxIters=maxIters,
-		iter=1
-	}
-	continueWarp(true)
-	return true
+	if (player.ship.fuel >= maxIters) then
+		page = nil
+		warp = {
+			source=planet,
+			target=targetPlanet,
+			maxIters=maxIters,
+			iter=1
+		}
+		continueWarp(true)
+		return true
+	else
+		return false
+	end
 end
 
 function getNeighbors(planetId)
@@ -284,11 +288,15 @@ function transactCommodity()
 		seller = player
 		unitCost = planet.commodityRates[id] * commodityList[id].baseCost * resaleFactor
 	end
-	buyer.commodities[id] = buyer.commodities[id] + amount
-	seller.commodities[id] = seller.commodities[id] - amount
-	buyer.credits = buyer.credits - unitCost * amount
-	seller.credits = seller.credits + unitCost * amount
-	return true
+	if (buyer.credits >= unitCost * amount and seller.commodities[id] >= amount) then
+		buyer.commodities[id] = buyer.commodities[id] + amount
+		seller.commodities[id] = seller.commodities[id] - amount
+		buyer.credits = buyer.credits - unitCost * amount
+		seller.credits = seller.credits + unitCost * amount
+		return true
+	else
+		return false
+	end
 end
 
 function attemptAction()
@@ -304,6 +312,7 @@ function attemptAction()
 	elseif (page.id == "gameOver") then
 		actionSuccessful = newGame()
 	end
+	return actionSuccessful
 end
 
 function onButtonPress(inputCommand)
@@ -336,7 +345,10 @@ function onButtonPress(inputCommand)
 			changeCursor(page.options[1][page.selections[1]])
 		end
 	elseif (inputCommand == "a" and page.level == 2) then
-		attemptAction()
+		local actionSuccessful = attemptAction()
+		if (not actionSuccessful) then
+			print("BAD ACTION")
+		end
 	elseif (inputCommand == "b") then
 		exitGame = false
 	elseif (inputCommand == "x") then
