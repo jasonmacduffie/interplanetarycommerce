@@ -39,7 +39,7 @@ planetList = {{
 		medical = 50
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 200, y = 200 },
+	coordinates = { x = 122, y = 122 },
 	lawfulRating = 0.75
 }, 
 {
@@ -55,7 +55,7 @@ planetList = {{
 		medical = 10
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 300, y = 300 },
+	coordinates = { x = 140, y = 140 },
 	lawfulRating = 0.9
 },
 {
@@ -71,7 +71,7 @@ planetList = {{
 		medical = 10
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 400, y = 400 },
+	coordinates = { x = 174, y = 174 },
 	lawfulRating = 0.85
 },
 {
@@ -87,7 +87,7 @@ planetList = {{
 		medical = 10
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 2000, y = 2000 },
+	coordinates = { x = 416, y = 416 },
 	lawfulRating = 0.5
 },
 {
@@ -103,7 +103,7 @@ planetList = {{
 		medical = 10
 	},
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 3000, y = 3000 },
+	coordinates = { x = 800, y = 800 },
 	lawfulRating = 0.3
 }
 }
