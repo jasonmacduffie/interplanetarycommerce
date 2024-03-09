@@ -183,80 +183,80 @@ commodityList = {
 		baseCost = 50,
 		baseStock = 30,
 		legal = true,
-		expensiveText = "I have heard there is a drought on %s.",
-		cheapText = "I have heard there is a new reserve of water found on %s."
+		expensiveText = "I have heard there is a drought.",
+		cheapText = "A new water source was discovered."
 	},
 	{
 		name = "Furs",
 		baseCost = 300,
 		baseStock = 30,
 		legal = true,
-		expensiveText = "It is predicted that the climate on %s will become colder.",
-		cheapText = "It is predicted that the climate on %s will become warmer."
+		expensiveText = "Weather is colder than usual.",
+		cheapText = "Weather is warmer than usual."
 	},
 	{
 		name = "Food",
 		baseCost = 100,
 		baseStock = 60,
 		legal = true,
-		expensiveText = "There are rumors of a famine on %s.",
-		cheapText = "There was a high crop yield this season on %s."
+		expensiveText = "There are rumors of a famine.",
+		cheapText = "There was a high crop yield."
 	},
 	{
 		name = "Ore",
 		baseCost = 500,
 		baseStock = 30,
 		legal = true,
-		expensiveText = "There are rumors of war on %s.",
-		cheapText = "The governments of %s are predicted to sign a peace agreement."
+		expensiveText = "There are rumors of war.",
+		cheapText = "A peace agreement is predicted."
 	},
 	{
 		name = "Games",
 		baseCost = 200,
 		baseStock = 10,
 		legal = true,
-		expensiveText = "The birth rate on %s has increased recently.",
-		cheapText = "The birth rate on %s is steadily decreasing."
+		expensiveText = "The birth rate is rising.",
+		cheapText = "The birth rate is decreasing."
 	},
 	{
 		name = "Guns",
 		baseCost = 900,
 		baseStock = 30,
 		legal = true,
-		expensiveText = "Terrorism on %s is on the rise.",
-		cheapText = "It looks like terrorism on %s is being successfully stamped out."
+		expensiveText = "Terrorism is on the rise.",
+		cheapText = "Terrorism has been stamped out."
 	},
 	{
 		name = "Medicine",
 		baseCost = 500,
 		baseStock = 30,
 		legal = true,
-		expensiveText = "I heard about a terrible plague spreading on %s.",
-		cheapText = "It seems that %s has successfully controlled the recent virus outbreak."
+		expensiveText = "A terrible virus is spreading.",
+		cheapText = "The plague is under control."
 	},
 	{
 		name = "Computers",
 		baseCost = 800,
 		baseStock = 60,
 		legal = true,
-		expensiveText = "There was a technological collapse on %s.",
-		cheapText = "I have heard about a technological boom on %s."
+		expensiveText = "There was a technological collapse.",
+		cheapText = "There was a technological boom."
 	},
 	{
 		name = "Narcotics",
 		baseCost = 2500,
 		baseStock = 10,
 		legal = true,
-		expensiveText = "Drugs addiction rates are high on %s.",
-		cheapText = "Local governments have successfully managed drug addiction on %s."
+		expensiveText = "Drug addiction rates are high.",
+		cheapText = "Drug addiction rates are low."
 	},
 	{
 		name = "Machinery",
 		baseCost = 1000,
 		baseStock = 30,
 		legal = true,
-		expensiveText = "The governments of %s are attempting to rapidly industrialize.",
-		cheapText = "The governments of %s are focusing resources on agriculture instead of industry."
+		expensiveText = "They are rapidly industrializing.",
+		cheapText = "Manufacturing is in decline."
 	}
 }
 
@@ -268,19 +268,19 @@ end
 serviceList = {
 	{
 		name = "Repair Ship",
-		cost = 100
+		cost = 125
 	},
 	{
 		name = "Refuel Ship",
-		cost = 102
+		cost = 75
 	},
 	{
 		name = "Sleep 1 Night",
-		cost = 1
+		cost = 5
 	},
 	{
 		name = "Sleep 10 Nights",
-		cost = 10
+		cost = 50
 	}
 }
 

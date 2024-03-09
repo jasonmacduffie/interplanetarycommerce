@@ -53,7 +53,7 @@ function renderPlanetBuyScreen()
 	local commodityId = getSelection(page, 3)
 	local commodity = commodityList[commodityId]
 	print("Stock: " .. player.planet.commodities[commodityId])
-	print("Unit Cost: " .. player.planet.commodityRates[commodityId] * commodity.baseCost)
+	print("Unit Cost: " .. math.floor(player.planet.commodityRates[commodityId] * commodity.baseCost))
 	print("In Inventory: " .. player.commodities[commodityId])
 	print("Credits: " .. player.credits)
 end

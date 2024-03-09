@@ -73,19 +73,10 @@ function getPlanetNews(planetId)
 	local result = {}
 	for i, commodity in ipairs(commodityList) do
 		if (planet.commodityRates[commodity.name] < 0.67) then
-			table.insert(result, string.format(commodity.cheapText, planet.name))
+			table.insert(result, commodity.cheapText)
 		elseif (planet.commodityRates[commodity.name] > 1.5) then
-			table.insert(result, string.format(commodity.expensiveText, planet.name))
+			table.insert(result, commodity.expensiveText)
 		end
-	end
-	return result
-end
-
-function checkNeighborPlanetNews(planet)
-	local result = {}
-	local neighbors = getNeighbors(planet)
-	for i, neighbor in ipairs(neighbors) do
-		result[neighbor.name] = getPlanetNews(neighbor)
 	end
 	return result
 end
