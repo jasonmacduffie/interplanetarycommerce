@@ -37,11 +37,16 @@ function renderPlanetServicesScreen()
 	print("Credits: " .. player.credits)
 end
 
-function renderPlanetWarpScreen()
+function renderPlanetPlanetsScreen()
 	local id = getSelection(page, 3)
 	local targetPlanet = planetList[id]
 	local distance = calculatePlanetDistance(player.planet, targetPlanet)
 	print("Distance: " .. tostring(distance) .. " Miles")
+	if (news ~= nil and news[id] ~= nil) then
+		for i, article in pairs(news[id]) do
+			print(article)
+		end
+	end
 end
 
 function renderPlanetBuyScreen()
@@ -67,8 +72,8 @@ function processInput()
 		return
 	elseif (page.id == "Commodities") then
 		renderPlanetBuyScreen()
-	elseif (page.id == "Warp") then
-		renderPlanetWarpScreen()
+	elseif (page.id == "Planets") then
+		renderPlanetPlanetsScreen()
 	elseif (page.id == "Services") then
 		renderPlanetServicesScreen()
 	elseif (page.id == "Shipyard") then

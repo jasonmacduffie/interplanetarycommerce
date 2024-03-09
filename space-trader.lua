@@ -3,6 +3,7 @@ function initializeGlobals()
 	player = { commodities = {} }
 
 	warp = nil
+	news = nil
 	page = nil
 	absoluteDay = nil
 end
@@ -65,7 +66,8 @@ function performAttack(ship1, ship2)
 	end
 end
 
-function getPlanetNews(planet)
+function getPlanetNews(planetId)
+	local planet = planetList[planetId]
 	local result = {}
 	for i, commodity in ipairs(commodityList) do
 		if (planet.commodityRates[commodity.name] < 0.67) then
@@ -283,10 +285,17 @@ end
 
 function performPlanetAction()
 	local action = getSelection(page, 2)
+	local target = getSelection(page, 3)
 	local result, msg
 	if (action == "Warp Here") then
 		result, msg = initiateWarp()
 	else
+		if (news == nil) then
+			news = {}
+		end
+		if (news[target] == nil) then
+			news[target] = getPlanetNews(target)
+		end
 		result = true
 	end
 	return result, msg
