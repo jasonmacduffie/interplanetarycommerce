@@ -347,19 +347,6 @@ function changeCursor(pageId)
 				1
 			}
 		}
-	elseif (pageId == "Game Over") then
-		page = {
-			id = "Game Over",
-			level = 2,
-			options = {
-				{ "Game Over" },
-				{ "Try Again" }
-			},
-			selections = {
-				1,
-				1
-			}
-		}
 	elseif (pageId == "Shipyard") then
 		page = {
 			id = "Shipyard",
@@ -385,6 +372,19 @@ function changeCursor(pageId)
 			},
 			selections = {
 				5,
+				1
+			}
+		}
+	elseif (pageId == "Game Over") then
+		page = {
+			id = "Game Over",
+			level = 2,
+			options = {
+				{ "Game Over" },
+				{ "Try Again" }
+			},
+			selections = {
+				1,
 				1
 			}
 		}
@@ -441,14 +441,14 @@ function attemptAction()
 		actionSuccessful, msg = transactCommodity()
 	elseif (page.id == "Warp") then
 		actionSuccessful, msg = initiateWarp()
-	elseif (page.id == "Pirate Encounter" or page.id == "Cop Encounter") then
-		actionSuccessful, msg = engageEnemy()
 	elseif (page.id == "Services") then
 		actionSuccessful, msg = purchaseServices()
-	elseif (page.id == "Game Over") then
-		actionSuccessful, msg = newGame()
 	elseif (page.id == "System") then
 		actionSuccessful, msg = performSystemAction()
+	elseif (page.id == "Pirate Encounter" or page.id == "Cop Encounter") then
+		actionSuccessful, msg = engageEnemy()
+	elseif (page.id == "Game Over") then
+		actionSuccessful, msg = newGame()
 	end
 	return actionSuccessful, msg
 end
