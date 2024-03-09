@@ -14,7 +14,7 @@ function newGame()
 	warp = nil
 	page = nil
 	
-	changeCursor("buy")
+	changeCursor("Commodities")
 
 	return true
 end
@@ -74,7 +74,7 @@ function engageEnemy()
 		else
 			performAttack(warp.enemyShip, player.ship)
 			if (player.ship.hullHealth <= 0) then
-				changeCursor("gameOver")
+				changeCursor("Game Over")
 				return true
 			end
 		end
@@ -108,12 +108,12 @@ end
 function enterPirateCheck()
 	warp.enemyShip = newShip("llama")
 	page = {
-		id = "pirate",
+		id = "Pirate Encounter",
 		level = 2,
 		options = {
-			{ "pirate" },
+			{ "Pirate Encounter" },
 			{ "Flee", "Surrender", "Attack" },
-			{ "pirate" }
+			{ "Pirate Encounter" }
 		},
 		selections = {
 			1,
@@ -125,12 +125,12 @@ end
 
 function enterCopCheck()
 	page = {
-		id = "cop",
+		id = "Cop Encounter",
 		level = 2,
 		options = {
-			{ "cop" },
+			{ "Cop Encounter" },
 			{ "Flee", "Surrender", "Attack" },
-			{ "cop" }
+			{ "Cop Encounter" }
 		},
 		selections = {
 			1,
@@ -163,7 +163,7 @@ function continueWarp(guaranteeSafe)
 			warp.iter = warp.iter + 1
 		end
 	else
-		changeCursor("buy")
+		changeCursor("Commodities")
 		player.planet = target
 		warp = nil
 	end
@@ -212,12 +212,12 @@ function getNeighbors(planetId)
 end
 
 function changeCursor(pageId)
-	if (pageId == "buy") then
+	if (pageId == "Commodities") then
 		page = {
-			id = "buy",
+			id = "Commodities",
 			level = 1,
 			options = {
-				{ "buy", "warp", "services" },
+				{ "Commodities", "Warp", "Services" },
 				{ "Buy All", "Buy 1", "Sell All", "Sell 1" },
 				player.planet.commodityList
 			},
@@ -227,12 +227,12 @@ function changeCursor(pageId)
 				1
 			}
 		}
-	elseif (pageId == "warp") then
+	elseif (pageId == "Warp") then
 		page = {
-			id = "warp",
+			id = "Warp",
 			level = 1,
 			options = {
-				{ "buy", "warp", "services" },
+				{ "Commodities", "Warp", "Services" },
 				{ "Warp Here" },
 				getNeighbors(player.planet.name)
 			},
@@ -242,12 +242,12 @@ function changeCursor(pageId)
 				1
 			}
 		}
-	elseif (pageId == "services") then
+	elseif (pageId == "Services") then
 		page = {
-			id = "services",
+			id = "Services",
 			level = 1,
 			options = {
-				{ "buy", "warp", "services" },
+				{ "Commodities", "Warp", "Services" },
 				{ "Repair Ship", "Refuel Ship" }
 			},
 			selections = {
@@ -257,10 +257,10 @@ function changeCursor(pageId)
 		}
 	else
 		page = {
-			id = "gameOver",
+			id = "Game Over",
 			level = 1,
 			options = {
-				{ "gameOver" },
+				{ "Game Over" },
 				{ "Try Again" }
 			},
 			selections = {
@@ -315,15 +315,15 @@ end
 
 function attemptAction()
 	local actionSuccessful
-	if (page.id == "buy") then
+	if (page.id == "Commodities") then
 		actionSuccessful = transactCommodity()
-	elseif (page.id == "warp") then
+	elseif (page.id == "Warp") then
 		actionSuccessful = initiateWarp()
-	elseif (page.id == "pirate" or page.id == "cop") then
+	elseif (page.id == "Pirate Encounter" or page.id == "Cop Encounter") then
 		actionSuccessful = engageEnemy()
-	elseif (page.id == "services") then
+	elseif (page.id == "Services") then
 		actionSuccessful = purchaseServices()
-	elseif (page.id == "gameOver") then
+	elseif (page.id == "Game Over") then
 		actionSuccessful = newGame()
 	end
 	return actionSuccessful
