@@ -202,7 +202,7 @@ function engageEnemy()
 			end
 		end
 	elseif (action == "Surrender") then
-		player.credits = player.credits * 0.1
+		player.credits = math.ceil(player.credits * 0.1)
 		continueWarp(true)
 	else
 		performAttack(player.ship, warp.enemyShip)

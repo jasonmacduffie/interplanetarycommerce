@@ -111,6 +111,11 @@ function renderPage(pageId)
 			print("Total credit: " .. string.format("%d", tradeInCredit - cost), 10, 40)
 		end
 		print("Credits: " .. player.credits, 10, 50)
+	elseif (page.id == "Pirate Encounter" or page.id == "Cop Encounter" and warp ~= nil) then
+		local intDistance = 10 * (warp.maxIters - warp.iter + 1)
+		print("Distance to destination: " .. string.format("%d", intDistance) .. "m Miles", 10, 10)
+		print("Hull Condition: " .. string.format("%d", math.floor(100 * player.ship.hullHealth / player.ship.hullStrength)) .. "%", 10, 20)
+		print("Surrender Cost: " .. string.format("%d", math.floor(player.credits * 0.9)), 10, 30)
 	end
 end
 
