@@ -463,17 +463,25 @@ function transactCommodity()
 		buyer = player
 		seller = planet
 		unitCost = math.floor(planet.commodityRates[id] * commodityList[id].baseCost)
-		amount = math.floor(buyer.credits / unitCost)
+		if (math.floor(buyer.credits / unitCost) < seller.commodities[id]) then
+			amount = math.floor(buyer.credits / unitCost)
+		else
+			amount = seller.commodities[id]
+		end
 	elseif (action == "Sell 1") then
 		amount = 1
 		buyer = planet
 		seller = player
 		unitCost = math.floor(planet.commodityRates[id] * commodityList[id].baseCost * commodityResaleFactor)
 	else
-		amount = math.max(1, player.commodities[id])
 		buyer = planet
 		seller = player
 		unitCost = math.floor(planet.commodityRates[id] * commodityList[id].baseCost * commodityResaleFactor)
+		if (math.floor(buyer.credits / unitCost) < seller.commodities[id]) then
+			amount = math.floor(buyer.credits / unitCost)
+		else
+			amount = seller.commodities[id]
+		end
 	end
 	if (buyer.credits < unitCost * amount) then
 		return false, "You do not have the required credits."
