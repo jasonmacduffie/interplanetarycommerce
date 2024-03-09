@@ -9,7 +9,7 @@ shipList = {{
 		code = 1
 }}
 
-for i, ship in pairs(shipList) do
+for i, ship in ipairs(shipList) do
 	shipList[ship.model] = ship
 end
 
@@ -66,8 +66,9 @@ commodityList = {
 	}
 }
 
-for i, commodity in pairs(commodityList) do
+for i, commodity in ipairs(commodityList) do
 	commodityList[commodity.name] = commodity
+	commodity.code = i
 end
 
 serviceList = {
@@ -81,7 +82,7 @@ serviceList = {
 	}
 }
 
-for i, service in pairs(serviceList) do
+for i, service in ipairs(serviceList) do
 	serviceList[service.name] = service
 end
 
@@ -130,13 +131,13 @@ planetList = {
 }
 }
 
-for i, planet in pairs(planetList) do
+for i, planet in ipairs(planetList) do
 	planetList[planet.name] = planet
 	planet.credits = 1e100
 	planet.commodityList = {}
 	planet.commodities = {}
 	planet.commodityRates = {}
-	for j, commodity in pairs(commodityList) do
+	for j, commodity in ipairs(commodityList) do
 		table.insert(planet.commodityList, commodity.name)
 		planet.commodityRates[commodity.name] = 1
 		planet.commodities[commodity.name] = 10

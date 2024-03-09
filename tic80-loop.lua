@@ -17,6 +17,14 @@ function writeSave()
 	end
 end
 
+function getCommoditySprite(code)
+	if (code >= 1 and code <= 8) then
+		return 2 * code + 254
+	else
+		return 2 * code + 270
+	end
+end
+
 function renderPage(pageId)
 	cls(13)
 
@@ -62,6 +70,7 @@ function renderPage(pageId)
 		print("Unit Cost: " .. player.planet.commodityRates[commodityId] * commodity.baseCost, 10, 20)
 		print("In Inventory: " .. player.commodities[commodityId], 10, 30)
 		print("Credits: " .. string.format("%d", math.floor(player.credits)), 10, 40)
+		spr(getCommoditySprite(commodity.code), 138, 60, 0, 1, 0, 0, 2, 2)
 	elseif (page.id == "Warp") then
 		local id = getSelection(page, 3)
 		local targetPlanet = planetList[id]
