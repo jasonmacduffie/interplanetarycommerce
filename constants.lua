@@ -6,7 +6,7 @@ shipList = {{
 		attack = 10,
 		speed = 10,
 		maxFuel = 10,
-		code = 0
+		code = 1
 }}
 
 for i, ship in pairs(shipList) do
@@ -91,42 +91,42 @@ planetList = {
 	shipyard = { "llama", "vulture", "hydra" },
 	coordinates = { x = 100, y = 100 },
 	lawfulRating = 0.5,
-	code = 0
+	code = 1
 },
 {
 	name = "Venus",
 	shipyard = { "llama", "vulture", "hydra" },
 	coordinates = { x = 122, y = 122 },
 	lawfulRating = 0.75,
-	code = 1
+	code = 2
 }, 
 {
 	name = "Earth",
 	shipyard = { "llama", "vulture", "hydra" },
 	coordinates = { x = 140, y = 140 },
 	lawfulRating = 0.9,
-	code = 2
+	code = 3
 },
 {
 	name = "Mars",
 	shipyard = { "llama", "vulture", "hydra" },
 	coordinates = { x = 174, y = 174 },
 	lawfulRating = 0.85,
-	code = 3
+	code = 4
 },
 {
 	name = "Jupiter",
 	shipyard = { "llama", "vulture", "hydra" },
 	coordinates = { x = 416, y = 416 },
 	lawfulRating = 0.5,
-	code = 4
+	code = 5
 },
 {
 	name = "Saturn",
 	shipyard = { "llama", "vulture", "hydra" },
 	coordinates = { x = 800, y = 800 },
 	lawfulRating = 0.3,
-	code = 5
+	code = 6
 }
 }
 

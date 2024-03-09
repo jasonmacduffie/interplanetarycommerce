@@ -91,6 +91,12 @@ function TIC()
 		gameLoaded = true
 	end
 
+	if (exitGame) then
+		exit()
+	end
+
+	renderPage()
+
 	if (warp ~= nil and page == nil) then
 		continueWarp(false)
 	elseif btnp(0) then
@@ -109,12 +115,6 @@ function TIC()
 		onButtonPress("x")
 	elseif btnp(7) then
 		onButtonPress("y")
-	end
-
-	renderPage()
-
-	if (exitGame) then
-		exit()
 	end
 
 	t=t+1

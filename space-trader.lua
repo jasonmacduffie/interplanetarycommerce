@@ -71,6 +71,10 @@ function performSystemAction()
 	local action = getSelection(page, 2)
 	if (action == "Save Game") then
 		writeSave()
+	elseif (action == "New Game") then
+		newGame()
+	elseif (action == "Exit Game") then
+		exitGame = true
 	end
 end
 
@@ -305,7 +309,7 @@ function changeCursor(pageId)
 			level = 1,
 			options = {
 				{ "Commodities", "Warp", "Services", "System" },
-				{ "Save Game", "Exit Game" }
+				{ "Save Game", "Exit Game", "New Game" }
 			},
 			selections = {
 				4,
