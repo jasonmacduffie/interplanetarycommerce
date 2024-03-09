@@ -39,12 +39,12 @@ function renderPage(pageId)
 		print("Stock: " .. player.planet.commodities[commodityId], 10, 10)
 		print("Unit Cost: " .. player.planet.commodityRates[commodityId] * commodity.baseCost, 10, 20)
 		print("In Inventory: " .. player.commodities[commodityId], 10, 30)
-		print("Credits: " .. player.credits, 10, 40)
+		print("Credits: " .. string.format("%d", math.floor(player.credits)), 10, 40)
 	elseif (page.id == "Warp") then
 		local id = getSelection(page, 3)
 		local targetPlanet = planetList[id]
 		local distance = calculatePlanetDistance(player.planet, targetPlanet)
-		print("Distance: " .. tostring(distance) .. " Miles", 10, 10)
+		print("Distance: " .. string.format("%d", math.floor(distance)) .. "m Miles", 10, 10)
 	elseif (page.id == "Services") then
 		local serviceId = getSelection(page, 2)
 		local serviceCost = serviceList[serviceId].cost
