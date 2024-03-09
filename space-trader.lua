@@ -281,6 +281,17 @@ function calculatePlanetDistance(planet1, planet2)
 	return math.sqrt((y2-y1)*(y2-y1)+(x2-x1)*(x2-x1))
 end
 
+function performPlanetAction()
+	local action = getSelection(page, 2)
+	local result, msg
+	if (action == "Warp Here") then
+		result, msg = initiateWarp()
+	else
+		result = true
+	end
+	return result, msg
+end
+
 function initiateWarp()
 	local planet = player.planet
 	local id = getSelection(page, 3)
@@ -316,7 +327,7 @@ function getNeighbors(planetId)
 end
 
 function changeCursor(pageId)
-	local planetOptions = { "Commodities", "Warp", "Services", "Shipyard", "System" }
+	local planetOptions = { "Commodities", "Planets", "Services", "Shipyard", "System" }
 
 	if (pageId == "Commodities") then
 		page = {
@@ -333,13 +344,13 @@ function changeCursor(pageId)
 				1
 			}
 		}
-	elseif (pageId == "Warp") then
+	elseif (pageId == "Planets") then
 		page = {
-			id = "Warp",
+			id = "Planets",
 			level = 1,
 			options = {
 				planetOptions,
-				{ "Warp Here" },
+				{ "Warp Here", "See News" },
 				getNeighbors(player.planet.name)
 			},
 			selections = {
@@ -479,8 +490,8 @@ function attemptAction()
 	local actionSuccessful, msg
 	if (page.id == "Commodities") then
 		actionSuccessful, msg = transactCommodity()
-	elseif (page.id == "Warp") then
-		actionSuccessful, msg = initiateWarp()
+	elseif (page.id == "Planets") then
+		actionSuccessful, msg = performPlanetAction()
 	elseif (page.id == "Services") then
 		actionSuccessful, msg = purchaseServices()
 	elseif (page.id == "Shipyard") then
