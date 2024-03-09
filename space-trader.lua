@@ -41,14 +41,27 @@ end
 function purchaseServices()
 	local action = getSelection(page, 2)
 	local cost = serviceList[action].cost
-	if (action == "Repair Ship") then
-		player.ship.hullHealth = player.ship.hullStrength
-		player.credits = player.credits - cost
-	elseif (action == "Refuel Ship") then
-		player.ship.fuel = player.ship.maxFuel
-		player.credits = player.credits - cost
+	if (player.credits >= cost) then
+		if (action == "Repair Ship") then
+			if (player.ship.hullHealth < player.ship.hullStrength) then
+				player.ship.hullHealth = player.ship.hullStrength
+				player.credits = player.credits - cost
+				return true
+			else
+				return false
+			end
+		elseif (action == "Refuel Ship") then
+			if (player.ship.fuel < player.ship.maxFuel) then
+				player.ship.fuel = player.ship.maxFuel
+				player.credits = player.credits - cost
+				return true
+			else
+				return false
+			end
+		end
+	else
+		return false
 	end
-	return true
 end
 
 function engageEnemy()
