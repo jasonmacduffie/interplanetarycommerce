@@ -16,13 +16,26 @@ function newGame()
 		planet = planetList[1]
 	}
 
-	for i, commodity in pairs(commodityList) do
+	for i, commodity in ipairs(commodityList) do
 		player.commodities[commodity.name] = 0
 	end
 
 	changeCursor("Commodities")
 
 	return true
+end
+
+function continueGame(initVals)
+	initializeGlobals()
+
+	player.credits = initVals[1]
+
+	for i, commodity in ipairs(commodityList) do
+		player.commodities[commodity.name] = initVals[i+1]
+	end
+
+	player.ship = newShip(shipIdFromCode(initVals[11])
+	player.planet = planetList[initVals[12]]
 end
 
 function performAttack(ship1, ship2)
@@ -110,7 +123,7 @@ function engageEnemy()
 end
 
 function hasContraband(player)
-	for i, stock in pairs(player.commodities) do
+	for i, stock in ipairs(player.commodities) do
 		if (stock > 0 and not commodityList[i].legal) then
 			return true
 		end
@@ -210,7 +223,7 @@ end
 
 function getNeighbors(planetId)
 	local result = {}
-	for i, con in pairs(planetConnections) do
+	for i, con in ipairs(planetConnections) do
 		if (con[1] == planetId) then
 			table.insert(result, con[2])
 		elseif (con[2] == planetId) then
