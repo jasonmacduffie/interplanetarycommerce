@@ -29,11 +29,11 @@ function renderPlanetWarpScreen()
 	print("Distance: " .. tostring(distance) .. " Miles")
 end
 
-function renderPlanetBuyScreen(page, planet, player)
+function renderPlanetBuyScreen()
 	local commodityId = getSelection(page, 3)
 	local commodity = commodityList[commodityId]
-	print("Stock: " .. planet.commodities[commodityId])
-	print("Unit Cost: " .. planet.commodityRates[commodityId] * commodity.baseCost)
+	print("Stock: " .. player.planet.commodities[commodityId])
+	print("Unit Cost: " .. player.planet.commodityRates[commodityId] * commodity.baseCost)
 	print("In Inventory: " .. player.commodities[commodityId])
 	print("Credits: " .. player.credits)
 end
@@ -44,7 +44,7 @@ function processInput()
 		print("===")
 	end
 	if (page.id == "buy") then
-		renderPlanetBuyScreen(page, player.planet, player)
+		renderPlanetBuyScreen()
 	elseif (page.id == "warp") then
 		renderPlanetWarpScreen()
 	elseif (page.id == "services") then
