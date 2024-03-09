@@ -17,19 +17,31 @@ function renderPage(pageId)
 	spr(480, 36, lrArrowHeight, 0, 2, 0, 0, 1, 1)
 	spr(480, 188, lrArrowHeight, 0, 2, 1, 0, 1, 1)
 
-	if (page.id == "buy") then
+	local maxOptions = #page.options
+	for i=maxOptions, 1, -1 do
+		local optionList = page.options[i]
+		if (i == 1) then
+			print(optionList[page.selections[i]], 68, 116)
+		elseif (i == 2) then
+			print(optionList[page.selections[i]], 68, 91)
+		elseif (i == 3) then
+			print(optionList[page.selections[i]], 68, 66)
+		end
+	end
+
+	if (page.id == "Commodities") then
 		local commodityId = getSelection(page, 3)
 		local commodity = commodityList[commodityId]
 		print("Stock: " .. player.planet.commodities[commodityId], 10, 10)
 		print("Unit Cost: " .. player.planet.commodityRates[commodityId] * commodity.baseCost, 10, 20)
 		print("In Inventory: " .. player.commodities[commodityId], 10, 30)
 		print("Credits: " .. player.credits, 10, 40)
-	elseif (page.id == "warp") then
+	elseif (page.id == "Warp") then
 		local id = getSelection(page, 3)
 		local targetPlanet = planetList[id]
 		local distance = calculatePlanetDistance(player.planet, targetPlanet)
 		print("Distance: " .. tostring(distance) .. " Miles", 10, 10)
-	elseif (page.id == "services") then
+	elseif (page.id == "Services") then
 		local serviceId = getSelection(page, 2)
 		local serviceCost = serviceList[serviceId].cost
 		print("Hull Condition: " .. string.format("%d", math.floor(100 * player.ship.hullHealth / player.ship.hullStrength)) .. "%", 10, 10)
