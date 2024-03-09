@@ -303,6 +303,7 @@ function initiateWarp()
 	if (player.ship.fuel >= maxIters) then
 		passDays(1)
 		page = nil
+		news = nil
 		warp = {
 			source=planet,
 			target=targetPlanet,
