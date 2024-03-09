@@ -49,7 +49,7 @@ function purchaseServices()
 				player.credits = player.credits - cost
 				return true
 			else
-				return false
+				return false, "Your ship is already fully repaired."
 			end
 		elseif (action == "Refuel Ship") then
 			if (player.ship.fuel < player.ship.maxFuel) then
@@ -57,11 +57,11 @@ function purchaseServices()
 				player.credits = player.credits - cost
 				return true
 			else
-				return false
+				return false, "Your ship is already full fueled."
 			end
 		end
 	else
-		return false
+		return false, "You do not have the required funds."
 	end
 end
 
@@ -191,7 +191,7 @@ function initiateWarp()
 		continueWarp(true)
 		return true
 	else
-		return false
+		return false, "You do not have the required fuel."
 	end
 end
 
@@ -296,7 +296,7 @@ function transactCommodity()
 		seller = planet
 		unitCost = planet.commodityRates[id] * commodityList[id].baseCost
 	elseif (action == "Buy All") then
-		amount = planet.commodities[id]
+		amount = math.max(1, planet.commodities[id])
 		buyer = player
 		seller = planet
 		unitCost = planet.commodityRates[id] * commodityList[id].baseCost
@@ -306,36 +306,38 @@ function transactCommodity()
 		seller = player
 		unitCost = planet.commodityRates[id] * commodityList[id].baseCost * commodityResaleFactor
 	else
-		amount = player.commodities[id]
+		amount = math.max(1, player.commodities[id])
 		buyer = planet
 		seller = player
 		unitCost = planet.commodityRates[id] * commodityList[id].baseCost * commodityResaleFactor
 	end
-	if (buyer.credits >= unitCost * amount and seller.commodities[id] >= amount) then
+	if (buyer.credits < unitCost * amount) then
+		return false, "You do not have the required credits."
+	elseif (seller.commodities[id] < amount) then
+		return false, "There is nothing to buy or sell."
+	else
 		buyer.commodities[id] = buyer.commodities[id] + amount
 		seller.commodities[id] = seller.commodities[id] - amount
 		buyer.credits = buyer.credits - unitCost * amount
 		seller.credits = seller.credits + unitCost * amount
 		return true
-	else
-		return false
 	end
 end
 
 function attemptAction()
-	local actionSuccessful
+	local actionSuccessful, msg
 	if (page.id == "Commodities") then
-		actionSuccessful = transactCommodity()
+		actionSuccessful, msg = transactCommodity()
 	elseif (page.id == "Warp") then
-		actionSuccessful = initiateWarp()
+		actionSuccessful, msg = initiateWarp()
 	elseif (page.id == "Pirate Encounter" or page.id == "Cop Encounter") then
-		actionSuccessful = engageEnemy()
+		actionSuccessful, msg = engageEnemy()
 	elseif (page.id == "Services") then
-		actionSuccessful = purchaseServices()
+		actionSuccessful, msg = purchaseServices()
 	elseif (page.id == "Game Over") then
-		actionSuccessful = newGame()
+		actionSuccessful, msg = newGame()
 	end
-	return actionSuccessful
+	return actionSuccessful, msg
 end
 
 function onButtonPress(inputCommand)
@@ -372,12 +374,8 @@ function onButtonPress(inputCommand)
 			changeCursor(page.options[1][page.selections[1]])
 		end
 	elseif (inputCommand == "a" and page ~= nil and page.level == 2) then
-		local actionSuccessful = attemptAction()
-		if (actionSuccessful) then
-			actionError = nil
-		else
-			actionError = "Action in error."
-		end
+		local actionSuccessful, msg = attemptAction()
+		actionError = msg
 	elseif (inputCommand == "b") then
 		exitGame = false
 	elseif (inputCommand == "x") then
