@@ -1,17 +1,36 @@
 
 t=0
-x=96
-y=24
 
 function TIC()
+	if btnp(0) then
+		onButtonpress("up")
+	elseif btnp(1) then
+		onButtonpress("down")
+	elseif btnp(2) then
+		onButtonpress("left")
+	elseif btnp(3) then
+		onButtonpress("right")
+	elseif btnp(4) then
+		onButtonpress("a")
+	elseif btnp(5) then
+		onButtonpress("b")
+	elseif btnp(6) then
+		onButtonpress("x")
+	elseif btnp(7) then
+		onButtonpress("y")
+	end
 
-	if btn(0) then y=y-1 end
-	if btn(1) then y=y+1 end
-	if btn(2) then x=x-1 end
-	if btn(3) then x=x+1 end
+	if (page.id == "buy") then
+		renderPlanetBuyScreen()
+	elseif (page.id == "warp") then
+		renderPlanetWarpScreen()
+	elseif (page.id == "services") then
+		renderPlanetServicesScreen()
+	end
 
-	cls(13)
-	spr(1+t%60//30*2,x,y,14,3,0,0,2,2)
-	print("HELLO WORLD!",84,84)
+	if (exitGame) then
+		exit()
+	end
+
 	t=t+1
 end
