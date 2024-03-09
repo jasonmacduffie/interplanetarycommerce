@@ -43,11 +43,11 @@ function processInput()
 		print(player.planet.name)
 		print("===")
 	end
-	if (page.id == "buy") then
+	if (page.id == "Commodities") then
 		renderPlanetBuyScreen()
-	elseif (page.id == "warp") then
+	elseif (page.id == "Warp") then
 		renderPlanetWarpScreen()
-	elseif (page.id == "services") then
+	elseif (page.id == "Services") then
 		renderPlanetServicesScreen()
 	end
 	printCursor(page)
