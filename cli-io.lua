@@ -17,7 +17,7 @@ function renderPlanetShipyardScreen()
 	local shipId = getSelection(page, 3)
 	local cost = shipList[shipId].cost
 	local tradeInCredit = shipResaleFactor * player.ship.cost
-	print("Current ship: " .. shipId)
+	print("Current ship: " .. player.ship.model)
 	print("Current ship trade-in credit: " .. string.format("%d", tradeInCredit))
 	print("New ship cost: " .. string.format("%d", cost))
 	if (tradeInCredit - cost <= 0) then
@@ -25,6 +25,7 @@ function renderPlanetShipyardScreen()
 	else
 		print("Total credit: " .. string.format("%d", tradeInCredit - cost))
 	end
+	print("Credits: " .. player.credits)
 end
 
 function renderPlanetServicesScreen()

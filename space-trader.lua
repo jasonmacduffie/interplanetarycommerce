@@ -131,7 +131,7 @@ function tradeInShip()
 	local tradeInCredit = shipResaleFactor * player.ship.cost
 	if (player.credits >= cost - tradeInCredit) then
 		player.ship = newShip(shipId)
-		player.credits = player.credits - costs + tradeInCredit
+		player.credits = player.credits - cost + tradeInCredit
 		return true
 	else
 		return false, "You do not have enough credits to trade in."
