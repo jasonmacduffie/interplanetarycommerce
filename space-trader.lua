@@ -13,7 +13,7 @@ function newGame()
 	player = {
 		credits = 1000,
 		commodities = {},
-		ship = newShip("llama"),
+		ship = newShip("Llama"),
 		planet = planetList[1]
 	}
 
@@ -199,7 +199,7 @@ function hasContraband(player)
 end
 
 function enterPirateCheck()
-	warp.enemyShip = newShip("llama")
+	warp.enemyShip = newShip("Llama")
 	page = {
 		id = "Pirate Encounter",
 		level = 2,
