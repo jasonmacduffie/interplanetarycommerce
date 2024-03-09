@@ -69,9 +69,11 @@ function revolvePlanet(planet, days)
 	planet.coordinates.y = y2
 end
 
-function passOneDay()
-	for i, planet in ipairs(planetList) do
-		revolvePlanet(planet, 1)
+function passDays(numDays)
+	for j=1,numDays do
+		for i, planet in ipairs(planetList) do
+			revolvePlanet(planet, 1)
+		end
 	end
 end
 
@@ -119,6 +121,14 @@ function purchaseServices()
 			else
 				return false, "Your ship is already full fueled."
 			end
+		elseif (action == "Sleep 1 Night") then
+			passDays(1)
+			player.credits = player.credits - cost
+			return true
+		elseif (action == "Sleep 10 Nights") then
+			passDays(10)
+			player.credits = player.credits - cost
+			return true
 		end
 	else
 		return false, "You do not have the required funds."
@@ -241,7 +251,7 @@ function initiateWarp()
 	local distance = calculatePlanetDistance(planet, targetPlanet)
 	local maxIters = math.ceil(distance / 10)
 	if (player.ship.fuel >= maxIters) then
-		passOneDay()
+		passDays(1)
 		page = nil
 		warp = {
 			source=planet,
@@ -305,7 +315,7 @@ function changeCursor(pageId)
 			level = 1,
 			options = {
 				{ "Commodities", "Warp", "Services", "System" },
-				{ "Repair Ship", "Refuel Ship" }
+				{ "Repair Ship", "Refuel Ship", "Sleep 1 Night", "Sleep 10 Nights" }
 			},
 			selections = {
 				3,

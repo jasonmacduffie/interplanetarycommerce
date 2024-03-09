@@ -79,6 +79,14 @@ serviceList = {
 	{
 		name = "Refuel Ship",
 		cost = 102
+	},
+	{
+		name = "Sleep 1 Night",
+		cost = 1
+	},
+	{
+		name = "Sleep 10 Nights",
+		cost = 10
 	}
 }
 
@@ -95,7 +103,7 @@ planetList = {
 {
 	name = "Mercury",
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 100, y = 100 },
+	startingCoordinates = { x = 100, y = 100 },
 	lawfulRating = 0.5,
 	code = 1,
 	yearTime = 88
@@ -103,7 +111,7 @@ planetList = {
 {
 	name = "Venus",
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 122, y = 122 },
+	startingCoordinates = { x = 122, y = 122 },
 	lawfulRating = 0.75,
 	code = 2,
 	yearTime = 225
@@ -111,7 +119,7 @@ planetList = {
 {
 	name = "Earth",
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 140, y = 140 },
+	startingCoordinates = { x = 140, y = 140 },
 	lawfulRating = 0.9,
 	code = 3,
 	yearTime = 365
@@ -119,7 +127,7 @@ planetList = {
 {
 	name = "Mars",
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 174, y = 174 },
+	startingCoordinates = { x = 174, y = 174 },
 	lawfulRating = 0.85,
 	code = 4,
 	yearTime = 687
@@ -127,7 +135,7 @@ planetList = {
 {
 	name = "Jupiter",
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 416, y = 416 },
+	startingCoordinates = { x = 416, y = 416 },
 	lawfulRating = 0.5,
 	code = 5,
 	yearTime = 4333
@@ -135,7 +143,7 @@ planetList = {
 {
 	name = "Saturn",
 	shipyard = { "llama", "vulture", "hydra" },
-	coordinates = { x = 800, y = 800 },
+	startingCoordinates = { x = 800, y = 800 },
 	lawfulRating = 0.3,
 	code = 6,
 	yearTime = 10756
@@ -145,6 +153,9 @@ planetList = {
 for i, planet in ipairs(planetList) do
 	planetList[planet.name] = planet
 	planet.credits = 1e100
+	planet.coordinates = {}
+	planet.coordinates.x = planet.startingCoordinates.x
+	planet.coordinates.y = planet.startingCoordinates.y
 	planet.commodityList = {}
 	planet.commodities = {}
 	planet.commodityRates = {}
