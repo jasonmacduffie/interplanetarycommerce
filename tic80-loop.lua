@@ -68,17 +68,28 @@ function renderPage(pageId)
 		local commodityId = getSelection(page, 3)
 		local commodity = commodityList[commodityId]
 		print("Stock: " .. player.planet.commodities[commodityId], 10, 10)
-		print("Unit Cost: " .. player.planet.commodityRates[commodityId] * commodity.baseCost, 10, 20)
+		print("Unit Cost: " .. math.floor(player.planet.commodityRates[commodityId] * commodity.baseCost), 10, 20)
 		print("In Inventory: " .. player.commodities[commodityId], 10, 30)
 		print("Credits: " .. string.format("%d", math.floor(player.credits)), 10, 40)
 		spr(getCommoditySprite(commodity.code), 138, 60, 0, 1, 0, 0, 2, 2)
-	elseif (page.id == "Warp") then
+	elseif (page.id == "Planets") then
 		local id = getSelection(page, 3)
 		local targetPlanet = planetList[id]
 		local distance = calculatePlanetDistance(player.planet, targetPlanet)
 		print("Distance: " .. string.format("%d", math.floor(distance)) .. "m Miles", 10, 10)
 		print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel), 10, 20)
 		print("Fuel Cost: " .. string.format("%d", math.floor(distance / 10)), 10, 30)
+		if (news ~= nil and news[id] ~= nil) then
+			for i, article in pairs(news[id]) do
+				if (i == 1) then
+					print(article, 10, 40)
+				elseif (i == 2) then
+					print(article, 10, 50)
+				elseif (i == 3) then
+					print(article, 10, 60)
+				end
+			end
+		end
 	elseif (page.id == "Services") then
 		local serviceId = getSelection(page, 2)
 		local serviceCost = serviceList[serviceId].cost
@@ -86,6 +97,20 @@ function renderPage(pageId)
 		print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel), 10, 20)
 		print("Service Cost: " .. tostring(serviceCost), 10, 30)
 		print("Credits: " .. string.format("%d", math.floor(player.credits)), 10, 40)
+	elseif (page.id == "Shipyard") then
+		local shipId = getSelection(page, 3)
+		local ship = shipList[shipId]
+		local cost = shipList[shipId].cost
+		local tradeInCredit = shipResaleFactor * player.ship.cost
+		print("Current ship: " .. player.ship.model, 10, 10)
+		print("Current ship trade-in credit: " .. string.format("%d", tradeInCredit), 10, 20)
+		print("New ship cost: " .. string.format("%d", cost), 10, 30)
+		if (tradeInCredit - cost <= 0) then
+			print("Total cost: " .. string.format("%d", cost - tradeInCredit), 10, 40)
+		else
+			print("Total credit: " .. string.format("%d", tradeInCredit - cost), 10, 40)
+		end
+		print("Credits: " .. player.credits, 10, 50)
 	end
 end
 
@@ -94,7 +119,7 @@ t=0
 function TIC()
 	if (not gameLoaded) then
 		local initVals = {}
-		for i=1,13 do
+		for i=1,14 do
 			initVals[i] = pmem(i)
 		end
 		tryContinueGame(initVals)
