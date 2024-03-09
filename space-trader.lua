@@ -373,8 +373,10 @@ function onButtonPress(inputCommand)
 		end
 	elseif (inputCommand == "a" and page ~= nil and page.level == 2) then
 		local actionSuccessful = attemptAction()
-		if (not actionSuccessful) then
-			print("BAD ACTION")
+		if (actionSuccessful) then
+			actionError = nil
+		else
+			actionError = "Action in error."
 		end
 	elseif (inputCommand == "b") then
 		exitGame = false
