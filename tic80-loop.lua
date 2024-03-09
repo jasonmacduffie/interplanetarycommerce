@@ -1,11 +1,28 @@
 
 function renderPage(pageId)
+	cls(13)
+
+	if (page == nil) then return end
+
 	if (page.id == "buy") then
-		return 1
+		local commodityId = getSelection(page, 3)
+		local commodity = commodityList[commodityId]
+		print("Stock: " .. player.planet.commodities[commodityId], 10, 10)
+		print("Unit Cost: " .. player.planet.commodityRates[commodityId] * commodity.baseCost, 10, 20)
+		print("In Inventory: " .. player.commodities[commodityId], 10, 30)
+		print("Credits: " .. player.credits, 10, 40)
 	elseif (page.id == "warp") then
-		return 2
+		local id = getSelection(page, 3)
+		local targetPlanet = planetList[id]
+		local distance = calculatePlanetDistance(player.planet, targetPlanet)
+		print("Distance: " .. tostring(distance) .. " Miles", 10, 10)
 	elseif (page.id == "services") then
-		return 3
+		local serviceId = getSelection(page, 2)
+		local serviceCost = serviceList[serviceId].cost
+		print("Hull Condition: " .. string.format("%d", math.floor(100 * player.ship.hullHealth / player.ship.hullStrength)) .. "%", 10, 10)
+		print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel), 10, 20)
+		print("Service Cost: " .. tostring(serviceCost), 10, 30)
+		print("Credits: " .. player.credits, 10, 40)
 	end
 end
 

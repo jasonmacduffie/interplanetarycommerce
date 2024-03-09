@@ -358,7 +358,7 @@ function onButtonPress(inputCommand)
 		if (page.level == 1) then
 			changeCursor(page.options[1][page.selections[1]])
 		end
-	elseif (inputCommand == "a" and page.level == 2) then
+	elseif (inputCommand == "a" and page ~= nil and page.level == 2) then
 		local actionSuccessful = attemptAction()
 		if (not actionSuccessful) then
 			print("BAD ACTION")
