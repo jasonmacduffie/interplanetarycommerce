@@ -104,6 +104,7 @@ function newShip(shipId)
 	local result = {}
 	local proto = shipList[shipId]
 	result.model = shipId
+	result.cost = proto.cost
 	result.hullHealth = proto.hullStrength
 	result.hullStrength = proto.hullStrength
 	result.attack = proto.attack
@@ -121,6 +122,19 @@ function performSystemAction()
 		newGame()
 	elseif (action == "Exit Game") then
 		exitGame = true
+	end
+end
+
+function tradeInShip()
+	local shipId = getSelection(page, 3)
+	local cost = shipList[shipId].cost
+	local tradeInCredit = shipResaleFactor * player.ship.cost
+	if (player.credits >= cost - tradeInCredit) then
+		player.ship = newShip(shipId)
+		player.credits = player.credits - costs + tradeInCredit
+		return true
+	else
+		return false, "You do not have enough credits to trade in."
 	end
 end
 
@@ -448,6 +462,8 @@ function attemptAction()
 		actionSuccessful, msg = initiateWarp()
 	elseif (page.id == "Services") then
 		actionSuccessful, msg = purchaseServices()
+	elseif (page.id == "Shipyard") then
+		actionSuccessful, msg = tradeInShip()
 	elseif (page.id == "System") then
 		actionSuccessful, msg = performSystemAction()
 	elseif (page.id == "Pirate Encounter" or page.id == "Cop Encounter") then
