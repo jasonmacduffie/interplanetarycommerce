@@ -45,6 +45,8 @@ function renderPage(pageId)
 		local targetPlanet = planetList[id]
 		local distance = calculatePlanetDistance(player.planet, targetPlanet)
 		print("Distance: " .. string.format("%d", math.floor(distance)) .. "m Miles", 10, 10)
+		print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel), 10, 20)
+		print("Fuel Cost: " .. string.format("%d", math.floor(distance / 10)), 10, 30)
 	elseif (page.id == "Services") then
 		local serviceId = getSelection(page, 2)
 		local serviceCost = serviceList[serviceId].cost
