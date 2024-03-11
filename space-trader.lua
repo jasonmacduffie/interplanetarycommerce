@@ -119,6 +119,9 @@ function performSystemAction()
 	elseif (action == "Exit Game") then
 		exitGame = true
 		return true
+	elseif (action == "High Scores") then
+		printHighScores()
+		return true
 	end
 end
 
@@ -416,7 +419,7 @@ function changeCursor(pageId)
 			level = 1,
 			options = {
 				planetOptions,
-				{ "Exit Game", "New Game" }
+				{ "Exit Game", "New Game", "High Scores" }
 			},
 			selections = {
 				5,

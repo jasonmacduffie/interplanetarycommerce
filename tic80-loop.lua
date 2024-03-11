@@ -8,6 +8,8 @@ function loadHighScores()
 	} }
 end
 
+loadHighScores()
+
 alphaNumMap = { " ", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "!", "?", "." }
 
 function charToNum(c)
@@ -27,8 +29,8 @@ function printHighScores()
 	for i=1, 5 do
 		if (highScores[i] ~= nil) then
 			local name = highScores[i].name[1] .. highScores[i].name[2] .. highScores[i].name[3]
-			local score = highScores.score
-			table.add(name .. " - " .. score)
+			local score = highScores[i].score
+			table.insert(result, name .. " - " .. score)
 		end
 	end
 	addPopUp(result)
