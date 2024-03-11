@@ -111,13 +111,13 @@ function renderPage(pageId)
 		print("Fuel Cost: " .. string.format("%d", math.ceil(distance / 10)), 10, 30, 12)
 		
 		local sunRelativeX, sunRelativeY = getDistortedRelativeCoordinates(sun, player.planet)
-		if (sunRelativeX > -116 and sunRelativeX < 116 and sunRelativeY > -28 and sunRelativeY < 28) then
-			spr(getPlanetSprite(0), 116 + math.floor(sunRelativeX), 60 - math.floor(sunRelativeY), 0, 1, 0, 0, 1, 1)
+		if (sunRelativeX > -112 and sunRelativeX < 112 and sunRelativeY > -28 and sunRelativeY < 28) then
+			spr(getPlanetSprite(0), 112 + math.floor(sunRelativeX), 60 - math.floor(sunRelativeY), 0, 1, 0, 0, 1, 1)
 		end
 		for i, planet in ipairs(planetList) do
 			local relativeX, relativeY = getDistortedRelativeCoordinates(planet, player.planet)
-			if (relativeX > -116 and relativeX < 116 and relativeY > -28 and relativeY < 28) then
-				spr(getPlanetSprite(planet.code), 116 + math.floor(relativeX), 60 - math.floor(relativeY), 0, 1, 0, 0, 1, 1)
+			if (relativeX > -112 and relativeX < 112 and relativeY > -28 and relativeY < 28) then
+				spr(getPlanetSprite(planet.code), 112 + math.floor(relativeX), 60 - math.floor(relativeY), 0, 1, 0, 0, 1, 1)
 			end
 		end
 	elseif (page.id == "Services") then

@@ -280,8 +280,17 @@ end
 function getDistortedRelativeCoordinates(planet1, planet2)
 	local deltaX = planet1.coordinates.x - planet2.coordinates.x
 	local deltaY = planet1.coordinates.y - planet2.coordinates.y
-	local scaleFactorX = 0.1 * math.abs(deltaX) / math.pow(math.abs(deltaX), 0.75)
-	local scaleFactorY = 0.1 * math.abs(deltaY) / math.pow(math.abs(deltaY), 0.75)
+	local scaleFactorX, scaleFactorY
+	if (deltaX == 0) then
+		scaleFactorX = 0
+	else
+		scaleFactorX = math.max(0, 12 * math.log(math.abs(deltaX) / 16)) / math.abs(deltaX)
+	end
+	if (deltaY == 0) then
+		scaleFactorY = 0
+	else
+		scaleFactorY = math.max(0, 3 * math.log(math.abs(deltaY) / 16)) / math.abs(deltaY)
+	end
 	return deltaX * scaleFactorX, deltaY * scaleFactorY
 end
 
