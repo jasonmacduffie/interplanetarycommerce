@@ -1,9 +1,20 @@
 
 function loadHighScores()
-	highScores = { {
-		name = {"J", "K", "M"},
-		score = 10
-	} }
+	result = {}
+	for i=1,5 do
+		local nameInt = pmem(i-1)
+		local i1 = nameInt % 32
+		local i2 = math.floor(nameInt / 32) % 32
+		local i3 = math.floor(nameInt / 1024) % 32
+		local score = pmem(i)
+		if (score ~= 0) then
+			table.insert(result, {
+				name = {numToChar(i1), numToChar(i2), numToChar(i3)},
+				score = score
+			})
+		end
+	end
+	highScores = result
 end
 
 function saveHighScores()
