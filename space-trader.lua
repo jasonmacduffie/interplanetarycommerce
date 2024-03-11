@@ -198,7 +198,8 @@ function engageEnemy()
 	if (action == "Flee") then
 		local flightChance = 1 - math.min(0.8, player.ship.speed / warp.enemyShip.speed)
 		if (math.random() < flightChance) then
-			continueWarp(true)
+			warp.guaranteeSafe = true
+			continueWarp()
 		else
 			performAttack(warp.enemyShip, player.ship)
 			if (player.ship.hullHealth <= 0) then
@@ -211,11 +212,13 @@ function engageEnemy()
 		for i, commodity in ipairs(commodityList) do
 			player.commodities[commodity.name] = 0
 		end
-		continueWarp(true)
+		warp.guaranteeSafe = true
+		continueWarp()
 	else
 		performAttack(player.ship, warp.enemyShip)
 		if (warp.enemyShip.hullHealth <= 0) then
-			continueWarp(true)
+			warp.guaranteeSafe = true
+			continueWarp()
 		else
 			performAttack(warp.enemyShip, player.ship)
 			if (player.ship.hullHealth <= 0) then
@@ -250,7 +253,8 @@ function enterCopCheck()
 	changeCursor("Cop Encounter")
 end
 
-function continueWarp(guaranteeSafe)
+function continueWarp()
+	local guaranteeSafe = warp.guaranteeSafe
 	local source = warp.source
 	local target = warp.target
 	local copCheckChance
@@ -338,9 +342,11 @@ function initiateWarp()
 			target=targetPlanet,
 			maxIters=maxIters,
 			iter=1,
-			hasEncounter=false
+			hasEncounter=false,
+			guaranteeSafe = true
 		}
-		continueWarp(true)
+		warp.guaranteeSafe = true
+		continueWarp()
 		return true
 	else
 		return false, { "You do not have the required fuel." }
