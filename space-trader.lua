@@ -198,7 +198,8 @@ function engageEnemy()
 	if (action == "Flee") then
 		local flightChance = 1 - math.min(0.8, player.ship.speed / warp.enemyShip.speed)
 		if (math.random() < flightChance) then
-			warp.guaranteeSafe = true
+			clearWarpEncounter()
+			return true, { "You escaped successfully." }
 		else
 			performAttack(warp.enemyShip, player.ship)
 			if (player.ship.hullHealth <= 0) then
@@ -211,11 +212,13 @@ function engageEnemy()
 		for i, commodity in ipairs(commodityList) do
 			player.commodities[commodity.name] = 0
 		end
-		warp.guaranteeSafe = true
+		clearWarpEncounter()
+		return true, { "You surrendered." }
 	else
 		performAttack(player.ship, warp.enemyShip)
 		if (warp.enemyShip.hullHealth <= 0) then
-			warp.guaranteeSafe = true
+			clearWarpEncounter()
+			return true, { "You defeated the enemy." }
 		else
 			performAttack(warp.enemyShip, player.ship)
 			if (player.ship.hullHealth <= 0) then
@@ -248,6 +251,12 @@ function enterCopCheck()
 	warp.enemyShip = newShip(enemyShipType)
 	addPopUp({ "You encounter a cop ship,", "demanding credits." })
 	changeCursor("Cop Encounter")
+end
+
+function clearWarpEncounter()
+	warp.enemyShip = nil
+	warp.guaranteeSafe = true
+	page = nil
 end
 
 function continueWarp()
