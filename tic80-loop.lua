@@ -116,6 +116,9 @@ function renderPage(pageId)
 			if (relativeX > -112 and relativeX < 112 and relativeY > -28 and relativeY < 28) then
 				spr(getPlanetSprite(planet.code), 112 + math.floor(relativeX), 60 - math.floor(relativeY), 0, 1, 0, 0, 1, 1)
 			end
+			if (targetPlanet == planet) then
+				spr(447, 112 + math.floor(relativeX), 60 - math.floor(relativeY), 0, 1, 0, 0, 1, 1)
+			end
 		end
 	elseif (page.id == "Services") then
 		local serviceId = getSelection(page, 2)
