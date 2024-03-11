@@ -78,6 +78,9 @@ function getPlanetNews(planetId)
 			table.insert(result, commodity.expensiveText)
 		end
 	end
+	if (#result == 0) then
+		table.insert(result, "I haven't heard news from here.")
+	end
 	return result
 end
 

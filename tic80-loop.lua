@@ -1,6 +1,6 @@
 
 function printPopUpBackground(stackAmount)
-	local iMax = 24
+	local iMax = 26
 	local jMax = 13
 	for i=1,iMax do
 		for j=1,jMax do
