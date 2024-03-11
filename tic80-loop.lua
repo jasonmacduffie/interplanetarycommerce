@@ -46,6 +46,8 @@ function writeSave()
 	for i, val in ipairs(saveVals) do
 		pmem(i, val)
 	end
+
+	return true, { "Save was successful." }
 end
 
 function getCommoditySprite(code)

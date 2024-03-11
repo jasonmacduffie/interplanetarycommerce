@@ -136,11 +136,13 @@ end
 function performSystemAction()
 	local action = getSelection(page, 2)
 	if (action == "Save Game") then
-		writeSave()
+		return writeSave()
 	elseif (action == "New Game") then
 		newGame()
+		return true
 	elseif (action == "Exit Game") then
 		exitGame = true
+		return true
 	end
 end
 
@@ -153,7 +155,7 @@ function tradeInShip()
 		player.credits = player.credits - cost + tradeInCredit
 		return true
 	else
-		return false, "You do not have enough credits to trade in."
+		return false, { "You do not have enough credits to trade in." }
 	end
 end
 
@@ -167,7 +169,7 @@ function purchaseServices()
 				player.credits = player.credits - cost
 				return true
 			else
-				return false, "Your ship is already fully repaired."
+				return false, { "Your ship is already fully repaired." }
 			end
 		elseif (action == "Refuel Ship") then
 			if (player.ship.fuel < player.ship.maxFuel) then
@@ -175,7 +177,7 @@ function purchaseServices()
 				player.credits = player.credits - cost
 				return true
 			else
-				return false, "Your ship is already fully fueled."
+				return false, { "Your ship is already fully fueled." }
 			end
 		elseif (action == "Sleep 1 Night") then
 			passDays(1)
@@ -187,7 +189,7 @@ function purchaseServices()
 			return true
 		end
 	else
-		return false, "You do not have the required funds."
+		return false, { "You do not have the required funds." }
 	end
 end
 
@@ -310,7 +312,7 @@ function performPlanetAction()
 	if (action == "Warp Here") then
 		result, msg = initiateWarp()
 	else
-		addPopUp(getPlanetNews(target))
+		msg = getPlanetNews(target)
 		result = true
 	end
 	return result, msg
@@ -335,7 +337,7 @@ function initiateWarp()
 		continueWarp(true)
 		return true
 	else
-		return false, "You do not have the required fuel."
+		return false, { "You do not have the required fuel." }
 	end
 end
 
@@ -519,9 +521,9 @@ function transactCommodity()
 		end
 	end
 	if (buyer.credits < unitCost * amount) then
-		return false, "You do not have the required credits."
+		return false, { "You do not have the required credits." }
 	elseif (seller.commodities[id] < amount) then
-		return false, "There is nothing to buy or sell."
+		return false, { "There is nothing to buy or sell." }
 	else
 		buyer.commodities[id] = buyer.commodities[id] + amount
 		seller.commodities[id] = seller.commodities[id] - amount
@@ -605,8 +607,8 @@ function onButtonPress(inputCommand)
 	elseif (inputCommand == "a" and page ~= nil) then
 		if (page.level == 2) then
 			local actionSuccessful, msg = attemptAction()
-			if (not actionSuccessful) then
-				addPopUp({ msg })
+			if (msg ~= nil) then
+				addPopUp(msg)
 			end
 		else
 			page.level = 2
