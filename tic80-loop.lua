@@ -90,10 +90,6 @@ function renderPage(pageId)
 		print("Planet: " .. player.planet.name, 150, 10)
 	end
 
-	if (actionError ~= nil) then
-		print("Error: " .. actionError, 68, 48)
-	end
-
 	if (page.id == "Commodities") then
 		local commodityId = getSelection(page, 3)
 		local commodity = commodityList[commodityId]

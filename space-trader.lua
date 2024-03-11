@@ -175,7 +175,7 @@ function purchaseServices()
 				player.credits = player.credits - cost
 				return true
 			else
-				return false, "Your ship is already full fueled."
+				return false, "Your ship is already fully fueled."
 			end
 		elseif (action == "Sleep 1 Night") then
 			passDays(1)
@@ -289,10 +289,7 @@ function performPlanetAction()
 	if (action == "Warp Here") then
 		result, msg = initiateWarp()
 	else
-		if (popUps == nil) then
-			popUps = {}
-		end
-		table.insert(popUps, getPlanetNews(target))
+		addPopUp(getPlanetNews(target))
 		result = true
 	end
 	return result, msg
@@ -521,6 +518,20 @@ function attemptAction()
 	return actionSuccessful, msg
 end
 
+function addPopUp(msgList)
+	if (popUps == nil) then
+		popUps = {}
+	end
+	table.insert(popUps, msgList)
+end
+
+function removePopUp()
+	table.remove(popUps)
+	if (#popUps == 0) then
+		popUps = nil
+	end
+end
+
 function onButtonPress(inputCommand)
 	if (inputCommand == "exit") then
 		exitGame = true
@@ -561,7 +572,9 @@ function onButtonPress(inputCommand)
 	elseif (inputCommand == "a" and page ~= nil) then
 		if (page.level == 2) then
 			local actionSuccessful, msg = attemptAction()
-			actionError = msg
+			if (not actionSuccessful) then
+				addPopUp({ msg })
+			end
 		else
 			page.level = 2
 		end
