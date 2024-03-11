@@ -275,6 +275,11 @@ function continueWarp(guaranteeSafe)
 	else
 		changeCursor("Commodities")
 		player.planet = target
+		if (warp.hasEncounter) then
+			addPopUp({ "The rest of your trip is uneventful." })
+		else
+			addPopUp({ "Your trip is uneventful." })
+		end
 		warp = nil
 	end
 end
@@ -332,7 +337,8 @@ function initiateWarp()
 			source=planet,
 			target=targetPlanet,
 			maxIters=maxIters,
-			iter=1
+			iter=1,
+			hasEncounter=false
 		}
 		continueWarp(true)
 		return true
