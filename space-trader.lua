@@ -277,6 +277,12 @@ function continueWarp(guaranteeSafe)
 	end
 end
 
+function getRelativeCoordinates(planet1, planet2)
+	local deltaX = planet1.coordinates.x - planet2.coordinates.x
+	local deltaY = planet1.coordinates.y - planet2.coordinates.y
+	return deltaX, deltaY
+end
+
 function calculatePlanetDistance(planet1, planet2)
 	local x1, y1, x2, y2
 	x1 = planet1.coordinates.x

@@ -61,7 +61,7 @@ function getPlanetSprite(code)
 end
 
 function renderPage(pageId)
-	cls(13)
+	cls(0)
 
 	if (page == nil) then return end
 
@@ -82,68 +82,73 @@ function renderPage(pageId)
 	for i=maxOptions, 1, -1 do
 		local optionList = page.options[i]
 		if (i == 1) then
-			print(optionList[page.selections[i]], 68, 116)
+			print(optionList[page.selections[i]], 68, 116, 12)
 		elseif (i == 2) then
-			print(optionList[page.selections[i]], 68, 106)
+			print(optionList[page.selections[i]], 68, 106, 12)
 		elseif (i == 3) then
-			print(optionList[page.selections[i]], 68, 96)
+			print(optionList[page.selections[i]], 68, 96, 12)
 		end
 	end
 
 	if (warp == nil) then
-		print("Planet: " .. player.planet.name, 150, 10)
+		print("Planet: " .. player.planet.name, 150, 10, 12)
 	end
 
 	if (page.id == "Commodities") then
 		local commodityId = getSelection(page, 3)
 		local commodity = commodityList[commodityId]
-		print("Stock: " .. player.planet.commodities[commodityId], 10, 10)
-		print("Unit Cost: " .. math.floor(player.planet.commodityRates[commodityId] * commodity.baseCost), 10, 20)
-		print("In Inventory: " .. player.commodities[commodityId], 10, 30)
-		print("Credits: " .. string.format("%d", math.floor(player.credits)), 10, 40)
+		print("Stock: " .. player.planet.commodities[commodityId], 10, 10, 12)
+		print("Unit Cost: " .. math.floor(player.planet.commodityRates[commodityId] * commodity.baseCost), 10, 20, 12)
+		print("In Inventory: " .. player.commodities[commodityId], 10, 30, 12)
+		print("Credits: " .. string.format("%d", math.floor(player.credits)), 10, 40, 12)
 		spr(getCommoditySprite(commodity.code), 138, 60, 0, 1, 0, 0, 2, 2)
 	elseif (page.id == "Planets") then
 		local id = getSelection(page, 3)
 		local targetPlanet = planetList[id]
 		local distance = calculatePlanetDistance(player.planet, targetPlanet)
-		print("Distance: " .. string.format("%d", math.ceil(distance)) .. "m Miles", 10, 10)
-		print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel), 10, 20)
-		print("Fuel Cost: " .. string.format("%d", math.ceil(distance / 10)), 10, 30)
+		print("Distance: " .. string.format("%d", math.ceil(distance)) .. "m Miles", 10, 10, 12)
+		print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel), 10, 20, 12)
+		print("Fuel Cost: " .. string.format("%d", math.ceil(distance / 10)), 10, 30, 12)
 		
-		spr(getPlanetSprite(0), 138, 60, 0, 1, 0, 0, 2, 2)
+		local sunRelativeX, sunRelativeY = getRelativeCoordinates(sun, player.planet)
+		spr(getPlanetSprite(0), 116 + math.floor(0.1*sunRelativeX), 60 - math.floor(0.1*sunRelativeY), 0, 1, 0, 0, 1, 1)
+		for i, planet in ipairs(planetList) do
+			local relativeX, relativeY = getRelativeCoordinates(planet, player.planet)
+			spr(getPlanetSprite(planet.code), 166 + math.floor(0.1*relativeX), 60 - math.floor(0.1*relativeY), 0, 1, 0, 0, 1, 1)
+		end
 	elseif (page.id == "Services") then
 		local serviceId = getSelection(page, 2)
 		local serviceCost = serviceList[serviceId].cost
-		print("Hull Condition: " .. string.format("%d", math.floor(100 * player.ship.hullHealth / player.ship.hullStrength)) .. "%", 10, 10)
-		print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel), 10, 20)
-		print("Service Cost: " .. tostring(serviceCost), 10, 30)
-		print("Credits: " .. string.format("%d", math.floor(player.credits)), 10, 40)
+		print("Hull Condition: " .. string.format("%d", math.floor(100 * player.ship.hullHealth / player.ship.hullStrength)) .. "%", 10, 10, 12)
+		print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel), 10, 20, 12)
+		print("Service Cost: " .. tostring(serviceCost), 10, 30, 12)
+		print("Credits: " .. string.format("%d", math.floor(player.credits)), 10, 40, 12)
 	elseif (page.id == "Shipyard") then
 		local shipId = getSelection(page, 3)
 		local ship = shipList[shipId]
 		local cost = shipList[shipId].cost
 		local tradeInCredit = shipResaleFactor * player.ship.cost
-		print("Current ship: " .. player.ship.model, 10, 10)
-		print("Current ship trade-in credit: " .. string.format("%d", tradeInCredit), 10, 20)
-		print("New ship cost: " .. string.format("%d", cost), 10, 30)
+		print("Current ship: " .. player.ship.model, 10, 10, 12)
+		print("Current ship trade-in credit: " .. string.format("%d", tradeInCredit), 10, 20, 12)
+		print("New ship cost: " .. string.format("%d", cost), 10, 30, 12)
 		if (tradeInCredit - cost <= 0) then
-			print("Total cost: " .. string.format("%d", cost - tradeInCredit), 10, 40)
+			print("Total cost: " .. string.format("%d", cost - tradeInCredit), 10, 40, 12)
 		else
-			print("Total credit: " .. string.format("%d", tradeInCredit - cost), 10, 40)
+			print("Total credit: " .. string.format("%d", tradeInCredit - cost), 10, 40, 12)
 		end
-		print("Credits: " .. player.credits, 10, 50)
+		print("Credits: " .. player.credits, 10, 50, 12)
 	elseif (page.id == "Pirate Encounter" or page.id == "Cop Encounter" and warp ~= nil) then
 		local intDistance = 10 * (warp.maxIters - warp.iter + 1)
-		print("Distance to destination: " .. string.format("%d", intDistance) .. "m Miles", 10, 10)
-		print("Hull Condition: " .. string.format("%d", math.floor(100 * player.ship.hullHealth / player.ship.hullStrength)) .. "%", 10, 20)
-		print("Surrender Cost: " .. string.format("%d", math.floor(player.credits * 0.9)), 10, 30)
+		print("Distance to destination: " .. string.format("%d", intDistance) .. "m Miles", 10, 10, 12)
+		print("Hull Condition: " .. string.format("%d", math.floor(100 * player.ship.hullHealth / player.ship.hullStrength)) .. "%", 10, 20, 12)
+		print("Surrender Cost: " .. string.format("%d", math.floor(player.credits * 0.9)), 10, 30, 12)
 	end
 
 	if (popUps ~= nil) then
 		for i, popUpItem in ipairs(popUps) do
 			printPopUpBackground(i)
 			for j, lineItem in ipairs(popUpItem) do
-				print(lineItem, 8 + i * 4, 10 * j + i * 4 - 2)
+				print(lineItem, 8 + i * 4, 10 * j + i * 4 - 2, 12)
 			end
 		end
 	end
