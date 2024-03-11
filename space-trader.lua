@@ -83,6 +83,9 @@ function getPlanetNews(planetId)
 	if (#result == 0) then
 		table.insert(result, "I haven't heard news from here.")
 	end
+	while (#result > 3) do
+		table.remove(result, math.ceil(math.random() * #result))
+	end
 	return result
 end
 
