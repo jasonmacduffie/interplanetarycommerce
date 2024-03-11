@@ -2,7 +2,8 @@
 all: build/interplanetarycommerce.lua
 
 clean:
-	rm build/interplanetarycommerce.lua
+	rm -f build/interplanetarycommerce.lua
+	rm -f build/cli-game.lua
 
 build/interplanetarycommerce.lua: header.lua constants.lua space-trader.lua tic80-loop.lua data.lua
 	echo "Building interplanetarycommerce.lua"
