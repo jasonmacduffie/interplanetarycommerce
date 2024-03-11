@@ -1,4 +1,57 @@
 
+highScores = {}
+
+function loadHighScores()
+	highScores = { {
+		name = {"J", "K", "M"},
+		score = 10
+	} }
+end
+
+alphaNumMap = { " ", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "!", "?", "." }
+
+function charToNum(c)
+	for i,c2 in ipairs(alphaNumMap) do
+		if (c == c2) then
+			return i
+		end
+	end
+end
+
+function numToChar(n)
+	return alphaNumMap[n]
+end
+
+function printHighScores()
+	local result = {}
+	for i=1, 5 do
+		if (highScores[i] ~= nil) then
+			local name = highScores[i].name[1] .. highScores[i].name[2] .. highScores[i].name[3]
+			local score = highScores.score
+			table.add(name .. " - " .. score)
+		end
+	end
+	addPopUp(result)
+end
+
+function sortHighScores()
+	return
+end
+
+function saveHighScores()
+	sortHighScores()
+	for i=1,5 do
+		if (highScores[i] ~= nil) then
+			local i1 = charToNum(highScores[i].name[1])
+			local i2 = charToNum(highScores[i].name[2])
+			local i3 = charToNum(highScores[i].name[3])
+			local nameInt = i3 * 1024 + i2 * 32 + i1
+			pmem(i-1, nameInt)
+			pmem(i, highScores[i].score)
+		end
+	end
+end
+
 function printPopUpBackground(stackAmount)
 	local iMax = 26
 	local jMax = 13
