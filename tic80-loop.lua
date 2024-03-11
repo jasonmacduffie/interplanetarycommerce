@@ -56,6 +56,10 @@ function getCommoditySprite(code)
 	end
 end
 
+function getPlanetSprite(code)
+	return code + 435
+end
+
 function renderPage(pageId)
 	cls(13)
 
@@ -63,16 +67,16 @@ function renderPage(pageId)
 
 	local lrArrowHeight
 	if (page.level == 1) then
-		lrArrowHeight = 110
+		lrArrowHeight = 114
 	elseif (page.level == 2) then
-		lrArrowHeight = 85
+		lrArrowHeight = 104
 	else
-		lrArrowHeight = 60
+		lrArrowHeight = 94
 	end
 
-	spr(481, 20, lrArrowHeight, 0, 2, 0, 0, 1, 1)
-	spr(480, 36, lrArrowHeight, 0, 2, 0, 0, 1, 1)
-	spr(480, 188, lrArrowHeight, 0, 2, 1, 0, 1, 1)
+	spr(481, 40, lrArrowHeight, 0, 1, 0, 0, 1, 1)
+	spr(480, 54, lrArrowHeight, 0, 1, 0, 0, 1, 1)
+	spr(480, 160, lrArrowHeight, 0, 1, 1, 0, 1, 1)
 
 	local maxOptions = #page.options
 	for i=maxOptions, 1, -1 do
@@ -80,9 +84,9 @@ function renderPage(pageId)
 		if (i == 1) then
 			print(optionList[page.selections[i]], 68, 116)
 		elseif (i == 2) then
-			print(optionList[page.selections[i]], 68, 91)
+			print(optionList[page.selections[i]], 68, 106)
 		elseif (i == 3) then
-			print(optionList[page.selections[i]], 68, 66)
+			print(optionList[page.selections[i]], 68, 96)
 		end
 	end
 
@@ -105,6 +109,8 @@ function renderPage(pageId)
 		print("Distance: " .. string.format("%d", math.ceil(distance)) .. "m Miles", 10, 10)
 		print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel), 10, 20)
 		print("Fuel Cost: " .. string.format("%d", math.ceil(distance / 10)), 10, 30)
+		
+		spr(getPlanetSprite(0), 138, 60, 0, 1, 0, 0, 2, 2)
 	elseif (page.id == "Services") then
 		local serviceId = getSelection(page, 2)
 		local serviceCost = serviceList[serviceId].cost
