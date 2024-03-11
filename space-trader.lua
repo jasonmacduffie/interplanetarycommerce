@@ -123,6 +123,18 @@ function numToChar(n)
 	return alphaNumMap[n]
 end
 
+function checkHighScore()
+	sortHighScores()
+	if (#highScores < 5 or player.credits > highScores[#highScores].score) then
+		newHighScore = {
+			name = { " ", " ", " " },
+			score = player.credits,
+			x = 1,
+			y = 1
+		}
+	end
+end
+
 function printHighScores()
 	local result = {}
 	for i=1, 5 do
@@ -601,6 +613,40 @@ end
 function onButtonPress(inputCommand)
 	if (inputCommand == "exit") then
 		exitGame = true
+	elseif (newHighScore ~= nil) then
+		if (inputCommand == "up") then
+			if (newHighScore.y == 1) then
+				newHighScore.name[newHighScore.x] = (newHighScore.name[newHighScore.x] + 1) % #alphaNumMap
+			else
+				newHighScore.y = 2
+			end
+		elseif (inputCommand == "down") then
+			if (newHighScore.y == 1) then
+				newHighScore.name[newHighScore.x] = (newHighScore.name[newHighScore.x] - 1 + #alphaNumMap) % #alphaNumMap
+			end
+		elseif (inputCommand == "left") then
+			if (newHighScore.y == 1) then
+				newHighScore.x = newHighScore.x + 2 % 3
+			end
+		elseif (inputCommand == "right") then
+			if (newHighScore.y == 1) then
+				newHighScore.x = newHighScore.x + 1 % 3
+			end
+		elseif (inputCommand == "a") then
+			if (newHighScore.y == 1) then
+				newHighScore.x = newHighScore.x + 1 % 3
+			else
+				table.insert(highScores, newHighScore)
+				sortHighScores()
+				saveHighScores()
+			end
+		elseif (inputCommand == "b") then
+			if (newHighScore.y == 1) then
+				newHighScore.x = newHighScore.x + 2 % 3
+			else
+				newHighScore.y = 2
+			end
+		end
 	elseif (popUps ~= nil and #popUps > 0) then
 		if (inputCommand == "a") then
 			table.remove(popUps)
