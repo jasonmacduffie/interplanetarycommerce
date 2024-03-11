@@ -76,20 +76,9 @@ function renderPage(pageId)
 		local id = getSelection(page, 3)
 		local targetPlanet = planetList[id]
 		local distance = calculatePlanetDistance(player.planet, targetPlanet)
-		print("Distance: " .. string.format("%d", math.floor(distance)) .. "m Miles", 10, 10)
+		print("Distance: " .. string.format("%d", math.ceil(distance)) .. "m Miles", 10, 10)
 		print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel), 10, 20)
-		print("Fuel Cost: " .. string.format("%d", math.floor(distance / 10)), 10, 30)
-		if (news ~= nil and news[id] ~= nil) then
-			for i, article in pairs(news[id]) do
-				if (i == 1) then
-					print(article, 10, 40)
-				elseif (i == 2) then
-					print(article, 10, 50)
-				elseif (i == 3) then
-					print(article, 10, 60)
-				end
-			end
-		end
+		print("Fuel Cost: " .. string.format("%d", math.ceil(distance / 10)), 10, 30)
 	elseif (page.id == "Services") then
 		local serviceId = getSelection(page, 2)
 		local serviceCost = serviceList[serviceId].cost
@@ -116,6 +105,14 @@ function renderPage(pageId)
 		print("Distance to destination: " .. string.format("%d", intDistance) .. "m Miles", 10, 10)
 		print("Hull Condition: " .. string.format("%d", math.floor(100 * player.ship.hullHealth / player.ship.hullStrength)) .. "%", 10, 20)
 		print("Surrender Cost: " .. string.format("%d", math.floor(player.credits * 0.9)), 10, 30)
+	end
+
+	if (popUps ~= nil) then
+		for i, popUpItem in ipairs(popUps) do
+			for j, lineItem in ipairs(popUpItem) do
+				print(lineItem, 10, 30 + 10 * j)
+			end
+		end
 	end
 end
 

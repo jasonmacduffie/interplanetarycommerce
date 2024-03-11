@@ -3,7 +3,7 @@ function initializeGlobals()
 	player = { commodities = {} }
 
 	warp = nil
-	news = nil
+	popUps = nil
 	page = nil
 	absoluteDay = nil
 end
@@ -203,6 +203,9 @@ function engageEnemy()
 		end
 	elseif (action == "Surrender") then
 		player.credits = math.ceil(player.credits * 0.1)
+		for i, commodity in ipairs(commodityList) do
+			player.commodities[commodity.name] = 0
+		end
 		continueWarp(true)
 	else
 		performAttack(player.ship, warp.enemyShip)
@@ -283,12 +286,10 @@ function performPlanetAction()
 	if (action == "Warp Here") then
 		result, msg = initiateWarp()
 	else
-		if (news == nil) then
-			news = {}
+		if (popUps == nil) then
+			popUps = {}
 		end
-		if (news[target] == nil) then
-			news[target] = getPlanetNews(target)
-		end
+		table.insert(popUps, getPlanetNews(target))
 		result = true
 	end
 	return result, msg
@@ -303,7 +304,7 @@ function initiateWarp()
 	if (player.ship.fuel >= maxIters) then
 		passDays(1)
 		page = nil
-		news = nil
+		popUps = nil
 		warp = {
 			source=planet,
 			target=targetPlanet,
