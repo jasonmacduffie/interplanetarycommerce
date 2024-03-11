@@ -29,27 +29,6 @@ function printPopUpBackground(stackAmount)
 	end
 end
 
-function writeSave()
-	local saveVals = {}
-
-	saveVals[1] = 101
-	saveVals[2] = player.credits
-	for i=3,11 do
-		local commodityId = commodityList[i-2].name
-		saveVals[i] = player.commodities[commodityId]
-	end
-
-	saveVals[12] = shipList[player.ship.model].code
-	saveVals[13] = player.planet.code
-	saveVals[14] = absoluteDay
-
-	for i, val in ipairs(saveVals) do
-		pmem(i, val)
-	end
-
-	return true, { "Save was successful." }
-end
-
 function getCommoditySprite(code)
 	if (code >= 1 and code <= 8) then
 		return 2 * code + 254
@@ -169,11 +148,7 @@ t=0
 
 function TIC()
 	if (not gameLoaded) then
-		local initVals = {}
-		for i=1,14 do
-			initVals[i] = pmem(i)
-		end
-		tryContinueGame(initVals)
+		newGame()
 		gameLoaded = true
 	end
 

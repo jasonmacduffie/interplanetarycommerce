@@ -36,33 +36,6 @@ function newGame()
 	return true
 end
 
-function tryContinueGame(initVals)
-	initializeGlobals()
-
-	if (initVals[1] ~= 101) then
-		newGame()
-		return
-	end
-
-	player.credits = initVals[2]
-
-	for i, commodity in ipairs(commodityList) do
-		player.commodities[commodity.name] = initVals[i+2]
-	end
-
-	player.ship = newShip(shipList[initVals[12]].model)
-	player.planet = planetList[initVals[13]]
-
-	absoluteDay = 1
-
-	local days = initVals[14]
-	passDays(days)
-
-	changeCursor("Commodities")
-
-	return true
-end
-
 function performAttack(ship1, ship2)
 	local hitChance = 0.75
 	if (math.random() < hitChance) then
@@ -140,9 +113,7 @@ end
 
 function performSystemAction()
 	local action = getSelection(page, 2)
-	if (action == "Save Game") then
-		return writeSave()
-	elseif (action == "New Game") then
+	if (action == "New Game") then
 		newGame()
 		return true
 	elseif (action == "Exit Game") then
@@ -445,7 +416,7 @@ function changeCursor(pageId)
 			level = 1,
 			options = {
 				planetOptions,
-				{ "Save Game", "Exit Game", "New Game" }
+				{ "Exit Game", "New Game" }
 			},
 			selections = {
 				5,
