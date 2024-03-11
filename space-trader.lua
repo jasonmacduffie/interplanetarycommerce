@@ -521,6 +521,10 @@ end
 function onButtonPress(inputCommand)
 	if (inputCommand == "exit") then
 		exitGame = true
+	elseif (popUps ~= nil and #popUps > 0) then
+		if (inputCommand == "a") then
+			table.remove(popUps)
+		end
 	elseif (inputCommand == "up") then
 		if (page.level < #page.options) then
 			page.level = page.level + 1
