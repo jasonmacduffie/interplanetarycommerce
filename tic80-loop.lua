@@ -1,4 +1,34 @@
 
+function printPopUpBackground(stackAmount)
+	local iMax = 5
+	local jMax = 5
+	for i=1,iMax do
+		for j=1,jMax do
+			local sprKey
+			if (i == 1 and j == 1) then
+				sprKey = 432
+			elseif (i == 1 and j == jMax) then
+				sprKey = 464
+			elseif (i == iMax and j == 1) then
+				sprKey = 434
+			elseif (i == iMax and j == jMax) then
+				sprKey = 466
+			elseif (i == 1) then
+				sprKey = 448
+			elseif (j == 1) then
+				sprKey = 433
+			elseif (i == iMax) then
+				sprKey = 450
+			elseif (j == jMax) then
+				sprKey = 465
+			else
+				sprKey = 449
+			end
+			spr(sprKey, i*8, j*8)
+		end
+	end
+end
+
 function writeSave()
 	local saveVals = {}
 
@@ -109,6 +139,7 @@ function renderPage(pageId)
 
 	if (popUps ~= nil) then
 		for i, popUpItem in ipairs(popUps) do
+			printPopUpBackground(i)
 			for j, lineItem in ipairs(popUpItem) do
 				print(lineItem, 10, 30 + 10 * j)
 			end
