@@ -635,18 +635,17 @@ function onButtonPress(inputCommand)
 			end
 		elseif (inputCommand == "a") then
 			if (newHighScore.y == 1) then
-				newHighScore.x = newHighScore.x % 3 + 1
+				newHighScore.y = 2
 			else
 				table.insert(highScores, newHighScore)
+				newHighScore = nil
 				sortHighScores()
 				saveHighScores()
 				printHighScores()
 			end
 		elseif (inputCommand == "b") then
-			if (newHighScore.y == 1) then
-				newHighScore.x = newHighScore.x + 1 % 3 + 1
-			else
-				newHighScore.y = 2
+			if (newHighScore.y == 2) then
+				newHighScore.y = 1
 			end
 		end
 	elseif (popUps ~= nil and #popUps > 0) then
