@@ -1,43 +1,9 @@
 
-highScores = {}
-
 function loadHighScores()
 	highScores = { {
 		name = {"J", "K", "M"},
 		score = 10
 	} }
-end
-
-loadHighScores()
-
-alphaNumMap = { " ", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "!", "?", "." }
-
-function charToNum(c)
-	for i,c2 in ipairs(alphaNumMap) do
-		if (c == c2) then
-			return i
-		end
-	end
-end
-
-function numToChar(n)
-	return alphaNumMap[n]
-end
-
-function printHighScores()
-	local result = {}
-	for i=1, 5 do
-		if (highScores[i] ~= nil) then
-			local name = highScores[i].name[1] .. highScores[i].name[2] .. highScores[i].name[3]
-			local score = highScores[i].score
-			table.insert(result, name .. " - " .. score)
-		end
-	end
-	addPopUp(result)
-end
-
-function sortHighScores()
-	return
 end
 
 function saveHighScores()
@@ -203,6 +169,7 @@ t=0
 
 function TIC()
 	if (not gameLoaded) then
+		loadHighScores()
 		newGame()
 		gameLoaded = true
 	end
