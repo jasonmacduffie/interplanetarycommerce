@@ -1,7 +1,7 @@
 
 function printPopUpBackground(stackAmount)
-	local iMax = 5
-	local jMax = 5
+	local iMax = 24
+	local jMax = 13
 	for i=1,iMax do
 		for j=1,jMax do
 			local sprKey
@@ -24,7 +24,7 @@ function printPopUpBackground(stackAmount)
 			else
 				sprKey = 449
 			end
-			spr(sprKey, i*8, j*8)
+			spr(sprKey, i*8 + stackAmount * 4 - 4, j*8 + stackAmount * 4 - 4)
 		end
 	end
 end
