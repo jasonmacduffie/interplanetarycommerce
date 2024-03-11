@@ -12,10 +12,10 @@ function newGame()
 	initializeGlobals()
 
 	player = {
-		credits = 1000,
+		credits = 1500,
 		commodities = {},
 		ship = newShip("Llama"),
-		planet = planetList[1]
+		planet = planetList[3]
 	}
 
 	for i, commodity in ipairs(commodityList) do
@@ -30,6 +30,8 @@ function newGame()
 	end
 
 	absoluteDay = 1
+	local days = 366
+	passDays(366)
 
 	return true
 end

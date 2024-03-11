@@ -5,3 +5,4 @@
 -- license: GNU GPLv3+
 -- version: 0.1
 -- script:  lua
+-- saveid:  spacetradersaveidAZZZZZZZZZ0000
