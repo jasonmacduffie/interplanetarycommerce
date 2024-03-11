@@ -132,7 +132,9 @@ function checkHighScore()
 			x = 1,
 			y = 1
 		}
+		return true
 	end
+	return false
 end
 
 function printHighScores()
@@ -149,10 +151,6 @@ end
 
 function sortHighScores()
 	table.sort(highScores, function(k1, k2) return k1.score < k2.score end)
-end
-
-function checkHighScore()
-	return player.credits > highScores[5]
 end
 
 function performSystemAction()
@@ -509,6 +507,9 @@ function changeCursor(pageId)
 				1
 			}
 		}
+		if (not checkHighScore()) then
+			printHighScores()
+		end
 	end
 end
 
@@ -616,13 +617,13 @@ function onButtonPress(inputCommand)
 	elseif (newHighScore ~= nil) then
 		if (inputCommand == "up") then
 			if (newHighScore.y == 1) then
-				newHighScore.name[newHighScore.x] = (newHighScore.name[newHighScore.x] + 1) % #alphaNumMap
+				newHighScore.name[newHighScore.x] = numToChar((charToNum(newHighScore.name[newHighScore.x]) + 1) % #alphaNumMap)
 			else
 				newHighScore.y = 2
 			end
 		elseif (inputCommand == "down") then
 			if (newHighScore.y == 1) then
-				newHighScore.name[newHighScore.x] = (newHighScore.name[newHighScore.x] - 1 + #alphaNumMap) % #alphaNumMap
+				newHighScore.name[newHighScore.x] = numToChar((charToNum(newHighScore.name[newHighScore.x]) - 1 + #alphaNumMap) % #alphaNumMap)
 			end
 		elseif (inputCommand == "left") then
 			if (newHighScore.y == 1) then
@@ -639,6 +640,7 @@ function onButtonPress(inputCommand)
 				table.insert(highScores, newHighScore)
 				sortHighScores()
 				saveHighScores()
+				printHighScores()
 			end
 		elseif (inputCommand == "b") then
 			if (newHighScore.y == 1) then

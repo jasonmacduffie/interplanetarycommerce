@@ -31,6 +31,20 @@ function saveHighScores()
 	end
 end
 
+function renderHighScoreEntry()
+	if (newHighScore == nil) then return end
+
+	print(newHighScore.name[1], 100, 100, 12)
+	print(newHighScore.name[2], 110, 100, 12)
+	print(newHighScore.name[3], 120, 100, 12)
+
+	print("OK", 110, 140, 12)
+
+	if (newHighScore.y == 2) then
+		print("YOU ARE ON OK", 120, 150, 12)
+	end
+end
+
 function printPopUpBackground(stackAmount)
 	local iMax = 26
 	local jMax = 13
@@ -74,7 +88,7 @@ function getPlanetSprite(code)
 end
 
 function renderPage(pageId)
-	if (page == nil) then return end
+	if (page == nil or newHighScore ~= nil) then return end
 
 	local lrArrowHeight
 	if (page.level == 1) then
@@ -166,7 +180,7 @@ function renderPage(pageId)
 end
 
 function renderPopUps()
-	if (popUps == nil) then return end
+	if (popUps == nil or newHighScore ~= nil) then return end
 
 	for i, popUpItem in ipairs(popUps) do
 		printPopUpBackground(i)
@@ -192,8 +206,9 @@ function TIC()
 	cls(0)
 	renderPage()
 	renderPopUps()
+	renderHighScoreEntry()
 
-	if (warp ~= nil and page == nil and (popUps == nil or #popUps == 0)) then
+	if (warp ~= nil and page == nil and (popUps == nil or #popUps == 0) and newHighScore == nil) then
 		continueWarp()
 	elseif btnp(0) then
 		onButtonPress("up")
