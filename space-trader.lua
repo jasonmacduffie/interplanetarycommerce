@@ -93,10 +93,10 @@ function revolvePlanet(planet, days)
 	local deltaTheta = 6.283185307179586 * (days / planet.yearTime)
 	local theta1 = math.atan((y1 - centerY) / (x1 - centerX))
 	local theta2 = theta1 + deltaTheta
-	local y2 = distance * math.sin(theta2)
-	local x2 = distance * math.cos(theta2)
-	planet.coordinates.x = x2
-	planet.coordinates.y = y2
+	local deltaY2 = distance * math.sin(theta2)
+	local deltaX2 = distance * math.cos(theta2)
+	planet.coordinates.x = centerX + deltaX2
+	planet.coordinates.y = centerY + deltaY2
 end
 
 function updateCommodityRates(planet, days)
