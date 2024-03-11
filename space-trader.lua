@@ -277,10 +277,10 @@ function continueWarp(guaranteeSafe)
 	end
 end
 
-function getRelativeCoordinates(planet1, planet2)
+function getDistortedRelativeCoordinates(planet1, planet2)
 	local deltaX = planet1.coordinates.x - planet2.coordinates.x
 	local deltaY = planet1.coordinates.y - planet2.coordinates.y
-	return deltaX, deltaY
+	return math.pow(deltaX, 0.75), math.sqrt(deltaY) / 10
 end
 
 function calculatePlanetDistance(planet1, planet2)
