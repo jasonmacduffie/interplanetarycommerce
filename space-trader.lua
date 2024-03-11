@@ -360,7 +360,7 @@ function changeCursor(pageId)
 			level = 1,
 			options = {
 				planetOptions,
-				{ "Buy Max", "Buy 1", "Sell Max", "Sell 1" },
+				{ "Buy 1", "Buy 5", "Buy 10", "Buy Max", "Sell 1", "Sell 5", "Sell 10", "Sell Max" },
 				player.planet.commodityList
 			},
 			selections = {
@@ -477,8 +477,14 @@ function transactCommodity()
 	local id = getSelection(page, 3)
 	local action = getSelection(page, 2)
 	local amount, buyer, seller, unitCost
-	if (action == "Buy 1") then
-		amount = 1
+	if (action == "Buy 1" or action == "Buy 5" or action == "Buy 10") then
+		if (action == "Buy 1") then
+			amount = 1
+		elseif (action == "Buy 5") then
+			amount = 5
+		else
+			amount = 10
+		end
 		buyer = player
 		seller = planet
 		unitCost = math.floor(planet.commodityRates[id] * commodityList[id].baseCost)
@@ -491,8 +497,14 @@ function transactCommodity()
 		else
 			amount = seller.commodities[id]
 		end
-	elseif (action == "Sell 1") then
-		amount = 1
+	elseif (action == "Sell 1" or action == "Sell 5" or action == "Sell 10") then
+		if (action == "Sell 1") then
+			amount = 1
+		elseif (action == "Sell 5") then
+			amount = 5
+		else
+			amount = 10
+		end
 		buyer = planet
 		seller = player
 		unitCost = math.floor(planet.commodityRates[id] * commodityList[id].baseCost * commodityResaleFactor)
