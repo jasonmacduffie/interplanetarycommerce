@@ -280,7 +280,9 @@ end
 function getDistortedRelativeCoordinates(planet1, planet2)
 	local deltaX = planet1.coordinates.x - planet2.coordinates.x
 	local deltaY = planet1.coordinates.y - planet2.coordinates.y
-	return math.pow(deltaX, 0.75), math.sqrt(deltaY) / 10
+	local scaleFactorX = 0.1 * math.abs(deltaX) / math.pow(math.abs(deltaX), 0.75)
+	local scaleFactorY = 0.1 * math.abs(deltaY) / math.pow(math.abs(deltaY), 0.75)
+	return deltaX * scaleFactorX, deltaY * scaleFactorY
 end
 
 function calculatePlanetDistance(planet1, planet2)
