@@ -136,13 +136,17 @@ function printHighScores()
 end
 
 function sortHighScores()
-	return
+	table.sort(highScores, function(k1, k2) return k1.score < k2.score end)
+end
+
+function checkHighScore()
+	return player.credits > highScores[5]
 end
 
 function performSystemAction()
 	local action = getSelection(page, 2)
-	if (action == "New Game") then
-		newGame()
+	if (action == "Retire Pilot") then
+		changeCursor("Game Over")
 		return true
 	elseif (action == "Exit Game") then
 		exitGame = true
@@ -447,7 +451,7 @@ function changeCursor(pageId)
 			level = 1,
 			options = {
 				planetOptions,
-				{ "Exit Game", "New Game", "High Scores" }
+				{ "Exit Game", "Retire Pilot", "High Scores" }
 			},
 			selections = {
 				5,
