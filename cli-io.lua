@@ -42,11 +42,6 @@ function renderPlanetPlanetsScreen()
 	local targetPlanet = planetList[id]
 	local distance = calculatePlanetDistance(player.planet, targetPlanet)
 	print("Distance: " .. tostring(distance) .. " Miles")
-	if (news ~= nil and news[id] ~= nil) then
-		for i, article in pairs(news[id]) do
-			print(article)
-		end
-	end
 end
 
 function renderPlanetBuyScreen()
@@ -67,6 +62,14 @@ function processInput()
 	if (warp == nil and player ~= nil and player.planet ~= nil) then
 		print(player.planet.name)
 		print("===")
+	end
+	if (popUps ~= nil and #popUps > 0) then
+		for i, popUp in ipairs(popUps) do
+			for j, lineItem in ipairs(popUp) do
+				print(lineItem)
+			end
+		end
+		print("Press A to close pop up")
 	end
 	if (page == nil) then
 		return
