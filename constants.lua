@@ -10,7 +10,7 @@ shipList = {
 		code = 1
 },
 {
-		model = "Schroedinger",
+		model = "Pigeon",
 		cost = 15000,
 		hullStrength = 25,
 		attack = 5,
@@ -21,8 +21,8 @@ shipList = {
 {
 		model = "Hyena",
 		cost = 21000,
-		hullStrength = 64,
-		attack = 3,
+		hullStrength = 25,
+		attack = 4,
 		speed = 0,
 		maxFuel = 10,
 		code = 3
@@ -30,50 +30,50 @@ shipList = {
 {
 		model = "Shark",
 		cost = 25000,
-		hullStrength = 77,
+		hullStrength = 80,
 		attack = 4,
 		speed = 0,
 		maxFuel = 10,
 		code = 4
 },
 {
-		model = "Vendetta",
+		model = "Mammoth",
 		cost = 30000,
-		hullStrength = 93,
+		hullStrength = 120,
 		attack = 5,
 		speed = 0,
-		maxFuel = 10,
+		maxFuel = 8,
 		code = 5
 },
 {
 		model = "Koala",
 		cost = 37000,
-		hullStrength = 112,
-		attack = 6,
+		hullStrength = 80,
+		attack = 3,
 		speed = 0,
-		maxFuel = 10,
+		maxFuel = 20,
 		code = 6
 },
 {
-		model = "Lancelot",
+		model = "Spider",
 		cost = 45000,
-		hullStrength = 135,
-		attack = 7,
+		hullStrength = 50,
+		attack = 4,
 		speed = 0,
-		maxFuel = 10,
+		maxFuel = 100,
 		code = 7
 },
 {
-		model = "Ancestor",
+		model = "Gorilla",
 		cost = 53000,
-		hullStrength = 163,
-		attack = 9,
+		hullStrength = 70,
+		attack = 5,
 		speed = 0,
-		maxFuel = 10,
+		maxFuel = 120,
 		code = 8
 },
 {
-		model = "Gawain",
+		model = "Giraffe",
 		cost = 64000,
 		hullStrength = 196,
 		attack = 10,
@@ -82,7 +82,7 @@ shipList = {
 		code = 9
 },
 {
-		model = "Quicksilver",
+		model = "Stork",
 		cost = 78000,
 		hullStrength = 237,
 		attack = 13,
@@ -91,7 +91,7 @@ shipList = {
 		code = 10
 },
 {
-		model = "Phalanx",
+		model = "Elephant",
 		cost = 94000,
 		hullStrength = 285,
 		attack = 15,
@@ -109,7 +109,7 @@ shipList = {
 		code = 12
 },
 {
-		model = "Admonisher",
+		model = "Tiger",
 		cost = 130000,
 		hullStrength = 414,
 		attack = 22,
@@ -127,7 +127,7 @@ shipList = {
 		code = 14
 },
 {
-		model = "Starbridge",
+		model = "Pelican",
 		cost = 200000,
 		hullStrength = 601,
 		attack = 33,
@@ -136,7 +136,7 @@ shipList = {
 		code = 15
 },
 {
-		model = "Pacifier",
+		model = "Penguin",
 		cost = 240000,
 		hullStrength = 724,
 		attack = 40,
@@ -145,7 +145,7 @@ shipList = {
 		code = 16
 },
 {
-		model = "Vigilance",
+		model = "Moose",
 		cost = 290000,
 		hullStrength = 873,
 		attack = 48,
@@ -296,7 +296,7 @@ sun = {
 planetList = {
 {
 	name = "Mercury",
-	shipyard = { "Llama", "Hyena", "Shark" },
+	shipyard = { "Llama", "Hyena", "Shark", "Pigeon" },
 	startingCoordinates = { x = 100, y = 100 },
 	lawfulRating = 0.5,
 	code = 1,
@@ -320,7 +320,7 @@ planetList = {
 },
 {
 	name = "Mars",
-	shipyard = { "Llama", "Hyena", "Shark" },
+	shipyard = { "Llama", "Hyena", "Shark", "Koala", "Spider", "Gorilla" },
 	startingCoordinates = { x = 174, y = 174 },
 	lawfulRating = 0.85,
 	code = 4,
@@ -328,7 +328,7 @@ planetList = {
 },
 {
 	name = "Jupiter",
-	shipyard = { "Llama", "Hyena", "Shark" },
+	shipyard = { "Llama", "Hyena", "Shark", "Koala", "Spider", "Gorilla" },
 	startingCoordinates = { x = 416, y = 416 },
 	lawfulRating = 0.5,
 	code = 5,
@@ -336,7 +336,7 @@ planetList = {
 },
 {
 	name = "Saturn",
-	shipyard = { "Llama", "Hyena", "Shark" },
+	shipyard = { "Koala", "Spider", "Gorilla" },
 	startingCoordinates = { x = 800, y = 800 },
 	lawfulRating = 0.3,
 	code = 6,
@@ -371,5 +371,5 @@ local planetConnections = {
 	{ "Jupiter", "Saturn" }
 }
 
-commodityResaleFactor = 0.5
-shipResaleFactor = 0.5
+commodityResaleFactor = 0.72
+shipResaleFactor = 0.63
