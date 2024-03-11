@@ -617,25 +617,25 @@ function onButtonPress(inputCommand)
 	elseif (newHighScore ~= nil) then
 		if (inputCommand == "up") then
 			if (newHighScore.y == 1) then
-				newHighScore.name[newHighScore.x] = numToChar((charToNum(newHighScore.name[newHighScore.x]) + 1) % #alphaNumMap)
+				newHighScore.name[newHighScore.x] = numToChar((charToNum(newHighScore.name[newHighScore.x])) % #alphaNumMap + 1)
 			else
 				newHighScore.y = 2
 			end
 		elseif (inputCommand == "down") then
 			if (newHighScore.y == 1) then
-				newHighScore.name[newHighScore.x] = numToChar((charToNum(newHighScore.name[newHighScore.x]) - 1 + #alphaNumMap) % #alphaNumMap)
+				newHighScore.name[newHighScore.x] = numToChar((charToNum(newHighScore.name[newHighScore.x]) - 2 + #alphaNumMap) % #alphaNumMap + 1)
 			end
 		elseif (inputCommand == "left") then
 			if (newHighScore.y == 1) then
-				newHighScore.x = newHighScore.x + 2 % 3
+				newHighScore.x = newHighScore.x + 1 % 3 + 1
 			end
 		elseif (inputCommand == "right") then
 			if (newHighScore.y == 1) then
-				newHighScore.x = newHighScore.x + 1 % 3
+				newHighScore.x = newHighScore.x % 3 + 1
 			end
 		elseif (inputCommand == "a") then
 			if (newHighScore.y == 1) then
-				newHighScore.x = newHighScore.x + 1 % 3
+				newHighScore.x = newHighScore.x % 3 + 1
 			else
 				table.insert(highScores, newHighScore)
 				sortHighScores()
@@ -644,7 +644,7 @@ function onButtonPress(inputCommand)
 			end
 		elseif (inputCommand == "b") then
 			if (newHighScore.y == 1) then
-				newHighScore.x = newHighScore.x + 2 % 3
+				newHighScore.x = newHighScore.x + 1 % 3 + 1
 			else
 				newHighScore.y = 2
 			end
