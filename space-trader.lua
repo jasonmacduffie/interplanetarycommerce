@@ -203,7 +203,7 @@ function engageEnemy()
 			performAttack(warp.enemyShip, player.ship)
 			if (player.ship.hullHealth <= 0) then
 				changeCursor("Game Over")
-				return true
+				return true, { "You were killed while fleeing." }
 			end
 		end
 	elseif (action == "Surrender") then
@@ -220,7 +220,7 @@ function engageEnemy()
 			performAttack(warp.enemyShip, player.ship)
 			if (player.ship.hullHealth <= 0) then
 				changeCursor("Game Over")
-				return true
+				return true, { "You were killed in the fight." }
 			end
 		end
 	end
