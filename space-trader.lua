@@ -242,6 +242,7 @@ end
 function enterPirateCheck()
 	local enemyShipType = "Llama"
 	warp.enemyShip = newShip(enemyShipType)
+	warp.hasEncounter = true
 	addPopUp({ "You encounter a pirate ship,", "demanding credits." })
 	changeCursor("Pirate Encounter")
 end
@@ -249,6 +250,7 @@ end
 function enterCopCheck()
 	local enemyShipType = "Llama"
 	warp.enemyShip = newShip(enemyShipType)
+	warp.hasEncounter = true
 	addPopUp({ "You encounter a cop ship,", "demanding credits." })
 	changeCursor("Cop Encounter")
 end

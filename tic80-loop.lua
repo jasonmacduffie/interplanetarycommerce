@@ -63,8 +63,6 @@ function getPlanetSprite(code)
 end
 
 function renderPage(pageId)
-	cls(0)
-
 	if (page == nil) then return end
 
 	local lrArrowHeight
@@ -149,13 +147,15 @@ function renderPage(pageId)
 		print("Hull Condition: " .. string.format("%d", math.floor(100 * player.ship.hullHealth / player.ship.hullStrength)) .. "%", 10, 20, 12)
 		print("Surrender Cost: " .. string.format("%d", math.floor(player.credits * 0.9)), 10, 30, 12)
 	end
+end
 
-	if (popUps ~= nil) then
-		for i, popUpItem in ipairs(popUps) do
-			printPopUpBackground(i)
-			for j, lineItem in ipairs(popUpItem) do
-				print(lineItem, 8 + i * 4, 10 * j + i * 4 - 2, 0)
-			end
+function renderPopUps()
+	if (popUps == nil) then return end
+
+	for i, popUpItem in ipairs(popUps) do
+		printPopUpBackground(i)
+		for j, lineItem in ipairs(popUpItem) do
+			print(lineItem, 8 + i * 4, 10 * j + i * 4 - 2, 0)
 		end
 	end
 end
@@ -176,9 +176,11 @@ function TIC()
 		exit()
 	end
 
+	cls(0)
 	renderPage()
+	renderPopUps()
 
-	if (warp ~= nil and page == nil) then
+	if (warp ~= nil and page == nil and (popUps == nil or #popUps == 0)) then
 		continueWarp()
 	elseif btnp(0) then
 		onButtonPress("up")
