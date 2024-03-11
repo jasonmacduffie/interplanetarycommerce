@@ -558,9 +558,13 @@ function onButtonPress(inputCommand)
 		if (page.level == 1) then
 			changeCursor(page.options[1][page.selections[1]])
 		end
-	elseif (inputCommand == "a" and page ~= nil and page.level == 2) then
-		local actionSuccessful, msg = attemptAction()
-		actionError = msg
+	elseif (inputCommand == "a" and page ~= nil) then
+		if (page.level == 2) then
+			local actionSuccessful, msg = attemptAction()
+			actionError = msg
+		else
+			page.level = 2
+		end
 	elseif (inputCommand == "b") then
 		exitGame = false
 	elseif (inputCommand == "x") then
