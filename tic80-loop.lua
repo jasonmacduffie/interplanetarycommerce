@@ -179,7 +179,6 @@ function TIC()
 	renderPage()
 
 	if (warp ~= nil and page == nil) then
-		warp.guaranteeSafe = false
 		continueWarp()
 	elseif btnp(0) then
 		onButtonPress("up")
