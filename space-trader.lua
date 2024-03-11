@@ -235,12 +235,16 @@ function hasContraband(player)
 end
 
 function enterPirateCheck()
-	warp.enemyShip = newShip("Llama")
+	local enemyShipType = "Llama"
+	warp.enemyShip = newShip(enemyShipType)
+	addPopUp({ "You encounter a pirate ship,", "demanding credits." })
 	changeCursor("Pirate Encounter")
 end
 
 function enterCopCheck()
-	warp.enemyShip = newShip("Llama")
+	local enemyShipType = "Llama"
+	warp.enemyShip = newShip(enemyShipType)
+	addPopUp({ "You encounter a cop ship,", "demanding credits." })
 	changeCursor("Cop Encounter")
 end
 
