@@ -152,7 +152,7 @@ function renderPage(pageId)
 		for i, popUpItem in ipairs(popUps) do
 			printPopUpBackground(i)
 			for j, lineItem in ipairs(popUpItem) do
-				print(lineItem, 8 + i * 4, 10 * j + i * 4 - 2, 12)
+				print(lineItem, 8 + i * 4, 10 * j + i * 4 - 2, 0)
 			end
 		end
 	end
