@@ -1,7 +1,7 @@
--- title:   game title
--- author:  game developer, email, etc.
--- desc:    short description
+-- title:   Interplanetary Commerce
+-- author:  Jason K. MacDuffie <taknamay@gmail.com>
+-- desc:    Game of interplanetary commerce
 -- site:    website link
--- license: MIT License (change this to your license of choice)
+-- license: GNU GPLv3+
 -- version: 0.1
 -- script:  lua
