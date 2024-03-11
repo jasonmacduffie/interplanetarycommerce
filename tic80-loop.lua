@@ -110,14 +110,19 @@ function renderPage(pageId)
 		print("Fuel: " .. tostring(player.ship.fuel) .. " / " .. tostring(player.ship.maxFuel), 10, 20, 12)
 		print("Fuel Cost: " .. string.format("%d", math.ceil(distance / 10)), 10, 30, 12)
 		
-		spr(getPlanetSprite(0), 112, 60, 0, 1, 0, 0, 1, 1)
+		for i, planetId in ipairs(getNeighbors(player.planet.name)) do
+			local relativeX1, relativeY1 = getDistortedRelativeCoordinates(player.planet, sun)
+			local relativeX2, relativeY2 = getDistortedRelativeCoordinates(planetList[planetId], sun)
+			line(108 + math.floor(relativeX1), 52 - math.floor(relativeY1), 108 + math.floor(relativeX2), 52 - math.floor(relativeY2), 12)
+		end
+		spr(getPlanetSprite(0), 104, 48, 0, 1, 0, 0, 1, 1)
 		for i, planet in ipairs(planetList) do
 			local relativeX, relativeY = getDistortedRelativeCoordinates(planet, sun)
 			if (relativeX > -112 and relativeX < 112 and relativeY > -28 and relativeY < 28) then
-				spr(getPlanetSprite(planet.code), 112 + math.floor(relativeX), 60 - math.floor(relativeY), 0, 1, 0, 0, 1, 1)
+				spr(getPlanetSprite(planet.code), 104 + math.floor(relativeX), 48 - math.floor(relativeY), 0, 1, 0, 0, 1, 1)
 			end
 			if (targetPlanet == planet) then
-				spr(447, 112 + math.floor(relativeX), 60 - math.floor(relativeY), 0, 1, 0, 0, 1, 1)
+				spr(447, 104 + math.floor(relativeX), 48 - math.floor(relativeY), 0, 1, 0, 0, 1, 1)
 			end
 		end
 	elseif (page.id == "Services") then
