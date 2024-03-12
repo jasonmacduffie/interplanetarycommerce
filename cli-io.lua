@@ -1,4 +1,8 @@
 
+function saveHighScores()
+	print("High scores saved!")
+end
+
 function printCursor(page)
 	local maxOptions = #page.options
 	for i=maxOptions, 1, -1 do
