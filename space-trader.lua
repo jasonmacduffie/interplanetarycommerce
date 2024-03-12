@@ -114,13 +114,13 @@ end
 function charToNum(c)
 	for i,c2 in ipairs(alphaNumMap) do
 		if (c == c2) then
-			return i
+			return i - 1
 		end
 	end
 end
 
 function numToChar(n)
-	return alphaNumMap[n]
+	return alphaNumMap[n + 1]
 end
 
 function checkHighScore()
