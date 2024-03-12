@@ -637,7 +637,11 @@ function onButtonPress(inputCommand)
 			if (newHighScore.y == 1) then
 				newHighScore.y = 2
 			else
-				table.insert(highScores, newHighScore)
+				if (#highScores == 5) then
+					highScores[5] = newHighScore
+				else
+					table.insert(highScores, newHighScore)
+				end
 				newHighScore = nil
 				sortHighScores()
 				saveHighScores()
