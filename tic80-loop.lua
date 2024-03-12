@@ -34,14 +34,22 @@ end
 function renderHighScoreEntry()
 	if (newHighScore == nil) then return end
 
-	print(newHighScore.name[1], 100, 100, 12)
-	print(newHighScore.name[2], 110, 100, 12)
-	print(newHighScore.name[3], 120, 100, 12)
+	print(newHighScore.name[1], 100, 50, 12)
+	print(newHighScore.name[2], 110, 50, 12)
+	print(newHighScore.name[3], 120, 50, 12)
+	print(newHighScore.score, 150, 50, 12)
+	print("OK", 110, 100, 12)
 
-	print("OK", 110, 140, 12)
-
-	if (newHighScore.y == 2) then
-		print("YOU ARE ON OK", 120, 150, 12)
+	if (newHighScore.y == 1) then
+		if (newHighScore.x == 1) then
+			print("_", 100, 54, 12)
+		elseif (newHighScore.x == 2) then
+			print("_", 110, 54, 12)
+		else
+			print("_", 120, 54, 12)
+		end
+	else
+		print("_", 110, 104, 12)
 	end
 end
 
