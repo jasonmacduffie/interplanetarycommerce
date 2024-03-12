@@ -627,7 +627,7 @@ function onButtonPress(inputCommand)
 			end
 		elseif (inputCommand == "left") then
 			if (newHighScore.y == 1) then
-				newHighScore.x = newHighScore.x + 1 % 3 + 1
+				newHighScore.x = (newHighScore.x + 1) % 3 + 1
 			end
 		elseif (inputCommand == "right") then
 			if (newHighScore.y == 1) then
