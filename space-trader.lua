@@ -150,7 +150,7 @@ function printHighScores()
 end
 
 function sortHighScores()
-	table.sort(highScores, function(k1, k2) return k1.score < k2.score end)
+	table.sort(highScores, function(k1, k2) return k1.score > k2.score end)
 end
 
 function performSystemAction()

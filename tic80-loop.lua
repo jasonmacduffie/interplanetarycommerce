@@ -15,6 +15,7 @@ function loadHighScores()
 		end
 	end
 	highScores = result
+	sortHighScores()
 end
 
 function saveHighScores()
